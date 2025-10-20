@@ -20,7 +20,7 @@ export default function SignupPage() {
     const handleSignup = (e: React.FormEvent) => {
         e.preventDefault();
         // Mock signup logic
-        router.push("/");
+        router.push("/home");
     };
 
   return (
