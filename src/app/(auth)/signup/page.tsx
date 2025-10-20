@@ -10,17 +10,42 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { CircleUser, Lock, Mail } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/firebase";
+import { initiateEmailSignUp } from "@/firebase/non-blocking-login";
+import React from "react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function SignupPage() {
     const router = useRouter();
+    const auth = useAuth();
+    const { toast } = useToast();
 
-    const handleSignup = (e: React.FormEvent) => {
+    const handleSignup = async (e: React.FormEvent) => {
         e.preventDefault();
-        router.push("/dashboard");
+        const form = e.target as HTMLFormElement;
+        const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+        const password = (form.elements.namedItem("password") as HTMLInputElement).value;
+        
+        if (auth) {
+          try {
+            // We use await here to catch potential errors during creation
+            await initiateEmailSignUp(auth, email, password);
+            toast({
+              title: "Success!",
+              description: "Your account has been created. Please log in.",
+            });
+            router.push("/");
+          } catch (error: any) {
+             toast({
+                variant: "destructive",
+                title: "Uh oh! Something went wrong.",
+                description: error.message || "Could not create account.",
+            });
+          }
+        }
     };
 
   return (

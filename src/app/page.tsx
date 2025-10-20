@@ -17,13 +17,30 @@ import { CircleUser, Lock } from "lucide-react";
 import Link from "next/link";
 import Logo from "@/components/logo";
 import { useRouter } from "next/navigation";
+import { useAuth, useUser } from "@/firebase";
+import { initiateEmailSignIn } from "@/firebase/non-blocking-login";
+import React, { useEffect } from "react";
 
 export default function WelcomePage() {
   const router = useRouter();
+  const auth = useAuth();
+  const { user, isUserLoading } = useUser();
+
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      router.push("/dashboard");
+    }
+  }, [user, isUserLoading, router]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    router.push("/dashboard");
+    const form = e.target as HTMLFormElement;
+    const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+    const password = (form.elements.namedItem("password") as HTMLInputElement).value;
+
+    if (auth) {
+      initiateEmailSignIn(auth, email, password);
+    }
   };
 
   return (
@@ -42,7 +59,7 @@ export default function WelcomePage() {
               <CardContent className="grid gap-6 p-0">
                 <div className="relative">
                   <CircleUser className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                  <Input id="email" type="email" placeholder="Username" className="pl-10" required />
+                  <Input id="email" type="email" placeholder="Email" className="pl-10" required />
                 </div>
                 <div className="relative">
                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />

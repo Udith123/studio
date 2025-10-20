@@ -13,13 +13,25 @@ import { Input } from "@/components/ui/input";
 import { CircleUser, Lock } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/firebase";
+import { initiateEmailSignIn } from "@/firebase/non-blocking-login";
+import React from "react";
 
 export default function LoginPage() {
   const router = useRouter();
+  const auth = useAuth();
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    router.push("/dashboard");
+    const form = e.target as HTMLFormElement;
+    const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+    const password = (form.elements.namedItem("password") as HTMLInputElement).value;
+
+    if (auth) {
+      initiateEmailSignIn(auth, email, password);
+      // The onAuthStateChanged listener in FirebaseProvider will handle the redirect
+      router.push("/dashboard");
+    }
   };
 
   return (
