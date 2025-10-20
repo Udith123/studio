@@ -1,14 +1,14 @@
 import { Home, Compass, Trophy, Wallet, User, Swords } from "lucide-react";
 
 export const NAV_LINKS = [
-  { name: "Home", href: "/home", icon: Home },
+  { name: "Home", href: "/", icon: Home },
   { name: "Explore Battles", href: "/battles", icon: Compass },
   { name: "Leaderboard", href: "/leaderboard", icon: Trophy },
   { name: "Wallet", href: "/wallet", icon: Wallet },
 ];
 
 export const MOBILE_NAV_LINKS = [
-  { name: "Home", href: "/home", icon: Home },
+  { name: "Home", href: "/", icon: Home },
   { name: "Battles", href: "/battles", icon: Swords },
   { name: "Leaderboard", href: "/leaderboard", icon: Trophy },
   { name: "Wallet", href: "/wallet", icon: Wallet },
