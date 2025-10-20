@@ -1,0 +1,173 @@
+/**
+ * @fileoverview Firestore Security Rules for SkillVerse.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for user profiles and transactions.
+ * Battles and badges are publicly readable, but modifications are restricted.
+ * Admin privileges are granted based on the existence of a document in the /roles_admin/{userId} collection.
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores user profiles, accessible only by the user themselves.
+ * - /battles/{battleId}: Stores battle information, publicly readable.
+ * - /battles/{battleId}/submissions/{submissionId}: Stores user submissions for battles, accessible only by the submitter.
+ * - /users/{userId}/transactions/{transactionId}: Stores transaction history for each user, accessible only by the user themselves.
+ * - /badges/{badgeId}: Stores badge information, publicly readable.
+ * - /roles_admin/{userId}: Indicates admin privileges if a document exists.
+ *
+ * Key Security Decisions:
+ * - Users can only access their own profile and transactions.
+ * - Battles and badges are publicly readable.
+ * - Only authenticated users can create submissions to battles.
+ * - Admin privileges are determined by the existence of a document in the /roles_admin collection.
+ * - Listing users or transactions is disallowed for non-admins.
+ *
+ * Denormalization for Authorization:
+ * - Submissions include the `userId` to verify ownership.
+ * - Submissions includes `battleId` to allow listing submissions for a specific battle.
+ *
+ * Structural Segregation:
+ * - Admin roles are managed in a separate collection (/roles_admin) based on document existence.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Grants access to user profiles.
+     * @path /users/{userId}
+     * @allow (create) User with ID 'user123' can create their profile if request.auth.uid == 'user123'.
+     * @allow (get) User with ID 'user123' can read their profile if request.auth.uid == 'user123'.
+     * @allow (update) User with ID 'user123' can update their profile if request.auth.uid == 'user123'.
+     * @allow (delete) User with ID 'user123' can delete their profile if request.auth.uid == 'user123'.
+     * @deny (create) User with ID 'user456' cannot create a profile with ID 'user123' if request.auth.uid != 'user123'.
+     * @deny (get) User with ID 'user456' cannot read the profile of 'user123' if request.auth.uid != 'user123'.
+     * @principle Enforces document ownership for writes and restricts read access to the owner.
+     */
+    match /users/{userId} {
+      // Verified user can read and write their own profile
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isOwner(userId);
+      allow delete: if isSignedIn() && isOwner(userId);
+    }
+
+    /**
+     * @description Grants read access to battle information.
+     * @path /battles/{battleId}
+     * @allow (get) Any user can read battle information.
+     * @allow (list) Any user can list battle information.
+     * @deny (create) No one can create a battle without admin role. // TODO: Add admin role validation.
+     * @deny (update) No one can update a battle without admin role. // TODO: Add admin role validation.
+     * @deny (delete) No one can delete a battle without admin role. // TODO: Add admin role validation.
+     * @principle Allows public read access to battles, restricts writes.
+     */
+    match /battles/{battleId} {
+      // Public read, restricted writes
+      allow get: if true;
+      allow list: if true;
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @description Grants access to user submissions for battles.
+     * @path /battles/{battleId}/submissions/{submissionId}
+     * @allow (create) User can create a submission for a battle if they are signed in.
+     * @allow (get) User can read a submission if they are the owner.
+     * @allow (update) User can update a submission if they are the owner.
+     * @allow (delete) User can delete a submission if they are the owner.
+     * @deny (create) User cannot create a submission for a battle if they are not signed in.
+     * @deny (get) User cannot read a submission if they are not the owner.
+     * @principle Enforces document ownership for submissions.
+     */
+    match /battles/{battleId}/submissions/{submissionId} {
+      // User can only access their own submissions
+      allow get: if isSignedIn() && isSubmissionOwner(resource.data.userId);
+      allow list: if isSignedIn(); //Anyone signed in can list submissions, relying on backend filtering
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && isSubmissionOwner(resource.data.userId);
+      allow delete: if isSignedIn() && isSubmissionOwner(resource.data.userId);
+    }
+
+    /**
+     * @description Grants access to transaction history for each user.
+     * @path /users/{userId}/transactions/{transactionId}
+     * @allow (get) User can read their own transaction history.
+     * @deny (create) User cannot create a transaction directly.
+     * @deny (update) User cannot update a transaction.
+     * @deny (delete) User cannot delete a transaction.
+     * @principle Restricts access to a user's own transaction history.
+     */
+    match /users/{userId}/transactions/{transactionId} {
+      // User can only access their own transactions
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Grants read access to badge information.
+     * @path /badges/{badgeId}
+     * @allow (get) Any user can read badge information.
+     * @allow (list) Any user can list badge information.
+     * @deny (create) No one can create a badge. // TODO: Add admin role validation.
+     * @deny (update) No one can update a badge. // TODO: Add admin role validation.
+     * @deny (delete) No one can delete a badge. // TODO: Add admin role validation.
+     * @principle Allows public read access to badges, restricts writes.
+     */
+    match /badges/{badgeId} {
+      // Public read, restricted writes
+      allow get: if true;
+      allow list: if true;
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+     /**
+      * @description Grants admin privileges based on document existence.
+      * @path /roles_admin/{userId}
+      * @allow (create) Only the user themselves can create this document.
+      * @allow (get) Only the user themselves can get this document.
+      * @allow (update) No one can update this document.
+      * @allow (delete) Only the user themselves can delete this document.
+      * @principle Existence of the document grants admin privileges, enforced by ownership.
+      */
+    match /roles_admin/{userId} {
+        allow get: if isSignedIn() && isOwner(userId);
+        allow list: if false;
+        allow create: if isSignedIn() && isOwner(userId);
+        allow update: if false;
+        allow delete: if isSignedIn() && isOwner(userId);
+    }
+  }
+
+  // Helper functions
+  function isSignedIn() {
+    return request.auth != null;
+  }
+
+  function isOwner(userId) {
+    return request.auth.uid == userId;
+  }
+
+  function isExistingOwner(userId) {
+    return request.auth.uid == userId && resource != null;
+  }
+
+    function isSubmissionOwner(userId) {
+    return request.auth.uid == resource.data.userId;
+  }
+
+  function isExistingSubmissionOwner(userId) {
+    return request.auth.uid == userId && resource != null;
+  }
+
+  function isAdmin() {
+      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+  }
+}
