@@ -27,7 +27,7 @@ export default function LoginPage() {
     <Card className="w-full max-w-sm border-border/20 bg-card/80 backdrop-blur-sm">
       <CardHeader className="space-y-1 text-center">
         <CardTitle className="text-3xl font-headline">Login</CardTitle>
-        <CardDescription>Welcome back to SkillVerse</CardDescription>
+        <CardDescription>Welcome back to Skiller</CardDescription>
       </CardHeader>
       <form onSubmit={handleLogin}>
         <CardContent className="grid gap-6 pt-2">

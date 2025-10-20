@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'SkillVerse - India\'s Skill Battle Arena',
+  title: 'Skiller - India\'s Skill Battle Arena',
   description: 'Show your talent. Win real rewards. Earn respect.',
 };
 

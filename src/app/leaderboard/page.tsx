@@ -35,7 +35,7 @@ export default function LeaderboardPage() {
     <div className="container mx-auto px-4 md:px-6 py-8">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight">Leaderboard</h1>
-        <p className="mt-4 text-lg text-muted-foreground">See who is climbing the ranks in the SkillVerse arena.</p>
+        <p className="mt-4 text-lg text-muted-foreground">See who is climbing the ranks in the Skiller arena.</p>
       </div>
 
       <Tabs defaultValue="all-time" className="w-full">

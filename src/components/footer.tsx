@@ -63,7 +63,7 @@ export default function Footer() {
         </div>
         <div className="mt-12 pt-8 border-t">
           <p className="text-center text-sm text-muted-foreground">
-            © {new Date().getFullYear()} SkillVerse. Built for creators.
+            © {new Date().getFullYear()} Skiller. Built for creators.
           </p>
         </div>
       </div>

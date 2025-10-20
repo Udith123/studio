@@ -32,7 +32,7 @@ export default function WelcomePage() {
               <Play className="h-5 w-5 fill-primary text-primary" />
               <div className="h-2 w-2 rounded-full bg-primary ml-[-4px]" />
             </div>
-            <span className="text-lg font-semibold tracking-wider">TEMPLATE DSGN</span>
+            <span className="text-lg font-semibold tracking-wider">SKILLER</span>
           </div>
           <nav className="hidden items-center gap-8 md:flex">
             <NavLink href="#">ABOUT</NavLink>

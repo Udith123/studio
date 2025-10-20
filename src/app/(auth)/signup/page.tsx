@@ -27,7 +27,7 @@ export default function SignupPage() {
     <Card className="w-full max-w-sm border-border/20 bg-card/80 backdrop-blur-sm">
       <CardHeader className="space-y-1 text-center">
         <CardTitle className="text-3xl font-headline">Create Account</CardTitle>
-        <CardDescription>Join the SkillVerse arena</CardDescription>
+        <CardDescription>Join the Skiller arena</CardDescription>
       </CardHeader>
       <form onSubmit={handleSignup}>
         <CardContent className="grid gap-6 pt-2">
