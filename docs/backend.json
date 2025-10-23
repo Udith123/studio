@@ -19,10 +19,6 @@
           "description": "The user's email address.",
           "format": "email"
         },
-        "walletBalance": {
-          "type": "number",
-          "description": "The user's wallet balance."
-        },
         "xp": {
           "type": "number",
           "description": "The user's experience points."
@@ -52,12 +48,33 @@
         "id",
         "name",
         "email",
-        "walletBalance",
         "xp",
         "wins",
         "level",
         "joinedDate"
       ]
+    },
+    "Wallet": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Wallet",
+      "type": "object",
+      "description": "Represents a user's wallet.",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user this wallet belongs to."
+        },
+        "balance": {
+          "type": "number",
+          "description": "The current balance of the wallet."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The last time the wallet was updated."
+        }
+      },
+      "required": ["userId", "balance"]
     },
     "Battle": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -274,6 +291,22 @@
         }
       },
       {
+        "path": "/wallets/{userId}",
+        "definition": {
+          "entityName": "Wallet",
+          "schema": {
+            "$ref": "#/backend/entities/Wallet"
+          },
+          "description": "Stores user wallet information. Path-based ownership for security.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
         "path": "/battles/{battleId}",
         "definition": {
           "entityName": "Battle",
@@ -362,6 +395,6 @@
         }
       }
     ],
-    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability for the SkillVerse platform.  The core principle is to avoid using `get()` calls in security rules by denormalizing authorization data, enabling atomic operations and simplifying debugging.  We're leveraging the design strategy of Structural Segregation, ensuring that all documents within a collection share identical security needs, and Access Modeling, focusing on clear ownership patterns.\n\nUsers:\nUser data is stored under `/users/{userId}`. This adheres to the Path-Based ownership model, providing a straightforward way to secure user-specific data.\n\nBattles:\nBattles are stored in the `/battles/{battleId}` collection. While battles are not directly user-owned, admin-level access to create/moderate battles will rely on a separate `/roles_admin/{userId}` collection, enabling existence-based global role checks.\n\nSubmissions:\nSubmissions are nested under `/battles/{battleId}/submissions/{submissionId}`.  This reflects the 1:N relationship between Battles and Submissions. Each submission contains the `userId` to easily verify ownership. Also each submission stores `battleId` to easily list submission for a specific battle.\n\nTransactions:\nTransactions are stored under `/users/{userId}/transactions/{transactionId}`, reflecting the 1:N relationship between Users and Transactions.\n\nBadges:\nBadges are stored in the `/badges/{badgeId}` collection. User-specific badges are stored as an array of badge IDs in the user document.\n\nRoles:\nAdmin roles are managed via the `/roles_admin/{userId}` collection.  The *existence* of a document at this path grants admin privileges.\n\nThis structure allows us to implement QAPs (Rules are not Filters) efficiently. Listing operations are secured using the structure, making it easy to scope queries to specific users or battles without requiring complex filtering logic in the rules. For instance, listing all submissions for a battle is done directly on `/battles/{battleId}/submissions`. Listing battles are global, but admin operations are restricted using the `/roles_admin/{userId}` collection. The Submissions subcollection includes the `userId`, fulfilling the DBAC (Database Authentication and Control) principle and avoiding reliance on custom claims."
+    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability for the SkillVerse platform.  The core principle is to avoid using `get()` calls in security rules by denormalizing authorization data, enabling atomic operations and simplifying debugging.  We're leveraging the design strategy of Structural Segregation, ensuring that all documents within a collection share identical security needs, and Access Modeling, focusing on clear ownership patterns.\n\nUsers:\nUser data is stored under `/users/{userId}`. This adheres to the Path-Based ownership model, providing a straightforward way to secure user-specific data.\n\nWallets:\nWallet data is stored under `/wallets/{userId}`. This separates sensitive financial data from the main user profile, allowing for more granular security rules and better data organization.\n\nBattles:\nBattles are stored in the `/battles/{battleId}` collection. While battles are not directly user-owned, admin-level access to create/moderate battles will rely on a separate `/roles_admin/{userId}` collection, enabling existence-based global role checks.\n\nSubmissions:\nSubmissions are nested under `/battles/{battleId}/submissions/{submissionId}`.  This reflects the 1:N relationship between Battles and Submissions. Each submission contains the `userId` to easily verify ownership. Also each submission stores `battleId` to easily list submission for a specific battle.\n\nTransactions:\nTransactions are stored under `/users/{userId}/transactions/{transactionId}`, reflecting the 1:N relationship between Users and Transactions.\n\nBadges:\nBadges are stored in the `/badges/{badgeId}` collection. User-specific badges are stored as an array of badge IDs in the user document.\n\nRoles:\nAdmin roles are managed via the `/roles_admin/{userId}` collection.  The *existence* of a document at this path grants admin privileges.\n\nThis structure allows us to implement QAPs (Rules are not Filters) efficiently. Listing operations are secured using the structure, making it easy to scope queries to specific users or battles without requiring complex filtering logic in the rules. For instance, listing all submissions for a battle is done directly on `/battles/{battleId}/submissions`. Listing battles are global, but admin operations are restricted using the `/roles_admin/{userId}` collection. The Submissions subcollection includes the `userId`, fulfilling the DBAC (Database Authentication and Control) principle and avoiding reliance on custom claims."
   }
 }

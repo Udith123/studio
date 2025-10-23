@@ -20,6 +20,9 @@ export default function WalletPage() {
     const xpToNextLevel = 500; // Mock data
     const xpProgress = (user.xp % xpToNextLevel) / xpToNextLevel * 100;
 
+    // This would also come from the wallet collection in a real app
+    const walletBalance = 480;
+
     return (
         <div className="container mx-auto px-4 md:px-6 py-8">
             <div className="text-center mb-12">
@@ -34,7 +37,7 @@ export default function WalletPage() {
                             <CardTitle>Wallet Balance</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <p className="text-5xl font-bold">₹{user.walletBalance.toLocaleString()}</p>
+                            <p className="text-5xl font-bold">₹{walletBalance.toLocaleString()}</p>
                             <div className="flex gap-2 mt-6">
                                 <Button className="w-full bg-primary-foreground text-primary hover:bg-primary-foreground/90">Deposit ₹</Button>
                                 <Button className="w-full" variant="secondary">Withdraw ₹</Button>

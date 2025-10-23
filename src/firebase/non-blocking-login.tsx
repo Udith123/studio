@@ -21,20 +21,27 @@ export async function initiateEmailSignUp(authInstance: Auth, name: string, emai
     const userCredential = await createUserWithEmailAndPassword(authInstance, email, password);
     const user = userCredential.user;
     
-    // Create user document in Firestore
     const { firestore } = initializeFirebase();
-    const userRef = doc(firestore, "users", user.uid);
     
+    // Create user document in 'users' collection
+    const userRef = doc(firestore, "users", user.uid);
     await setDoc(userRef, {
         id: user.uid,
         name: name,
         email: user.email,
-        walletBalance: 0,
         xp: 0,
         wins: 0,
         level: 'Bronze',
         badges: [],
         joinedDate: serverTimestamp(),
+    });
+
+    // Create wallet document in 'wallets' collection
+    const walletRef = doc(firestore, "wallets", user.uid);
+    await setDoc(walletRef, {
+        userId: user.uid,
+        balance: 0,
+        updatedAt: serverTimestamp(),
     });
 
     return userCredential;
@@ -55,18 +62,26 @@ export function initiateGoogleSignIn(authInstance: Auth): void {
         if (additionalInfo?.isNewUser) {
             const user = result.user;
             const { firestore } = initializeFirebase();
+            
+            // Create user document in 'users' collection
             const userRef = doc(firestore, "users", user.uid);
-
             await setDoc(userRef, {
                 id: user.uid,
                 name: user.displayName,
                 email: user.email,
-                walletBalance: 0,
                 xp: 0,
                 wins: 0,
                 level: 'Bronze',
                 badges: [],
                 joinedDate: serverTimestamp(),
+            });
+
+            // Create wallet document in 'wallets' collection
+            const walletRef = doc(firestore, "wallets", user.uid);
+            await setDoc(walletRef, {
+                userId: user.uid,
+                balance: 0,
+                updatedAt: serverTimestamp(),
             });
         }
     });

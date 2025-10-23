@@ -1,7 +1,7 @@
 'use client';
 
-import { useUser, useAuth } from '@/firebase';
-import { getBattles } from '@/lib/mock-data';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { getBattles, getWalletByUserId } from '@/lib/mock-data';
 import BattleCard from '@/components/battle-card';
 import {
   Card,
@@ -15,16 +15,29 @@ import { Wallet, Trophy, Swords, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { getUserById } from '@/lib/mock-data';
 import { Progress } from '@/components/ui/progress';
+import { doc } from 'firebase/firestore';
 
 export default function DashboardPage() {
   const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
   const trendingBattles = getBattles({ sortBy: 'Prize Pool' }).slice(0, 3);
+  
+  const userDocRef = useMemoFirebase(() => {
+      if (!firestore || !user) return null;
+      return doc(firestore, 'users', user.uid);
+  }, [firestore, user]);
 
-  // In a real app, you would fetch the user's full profile from Firestore
-  // For now, we use the mock data as a fallback.
-  const userProfile = user ? getUserById('user-1') : null; // Mocking user-1 for stats
+  const walletDocRef = useMemoFirebase(() => {
+    if (!firestore || !user) return null;
+    return doc(firestore, 'wallets', user.uid);
+  }, [firestore, user]);
 
-  if (isUserLoading || !userProfile) {
+  const { data: userProfile, isLoading: isUserDocLoading } = useDoc(userDocRef);
+  const { data: wallet, isLoading: isWalletLoading } = useDoc(walletDocRef);
+
+  const isLoading = isUserLoading || isUserDocLoading || isWalletLoading;
+
+  if (isLoading || !userProfile) {
     return (
       <div className="flex justify-center items-center h-screen">
         <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-primary"></div>
@@ -107,7 +120,7 @@ export default function DashboardPage() {
             <Wallet className="w-12 h-12 text-primary mb-4" />
             <h3 className="font-bold font-headline text-lg">My Wallet</h3>
             <p className="text-3xl font-bold mt-1">
-              ₹{userProfile.walletBalance.toLocaleString()}
+              ₹{wallet ? wallet.balance.toLocaleString() : '0'}
             </p>
             <Button asChild className="mt-4 w-full">
               <Link href="/wallet">Manage Funds</Link>

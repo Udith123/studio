@@ -4,13 +4,18 @@ export type User = {
   email: string;
   avatarUrl: string;
   coverBannerUrl: string;
-  walletBalance: number;
   xp: number;
   wins: number;
   level: string;
   badges: string[];
   joinedDate: string;
 };
+
+export type Wallet = {
+  userId: string;
+  balance: number;
+  updatedAt: string;
+}
 
 export type Battle = {
   id: string;

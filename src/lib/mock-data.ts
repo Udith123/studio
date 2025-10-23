@@ -8,7 +8,6 @@ const users: User[] = [
     email: 'aarav.sharma@example.com',
     avatarUrl: PlaceHolderImages.find(p => p.id === 'user-1')?.imageUrl || '',
     coverBannerUrl: PlaceHolderImages.find(p => p.id === 'profile-cover-1')?.imageUrl || '',
-    walletBalance: 480,
     xp: 2800,
     wins: 15,
     level: 'Gold',
@@ -21,7 +20,6 @@ const users: User[] = [
     email: 'priya.patel@example.com',
     avatarUrl: PlaceHolderImages.find(p => p.id === 'user-2')?.imageUrl || '',
     coverBannerUrl: PlaceHolderImages.find(p => p.id === 'profile-cover-1')?.imageUrl || '',
-    walletBalance: 1250,
     xp: 2550,
     wins: 12,
     level: 'Gold',
@@ -34,7 +32,6 @@ const users: User[] = [
     email: 'rohan.gupta@example.com',
     avatarUrl: PlaceHolderImages.find(p => p.id === 'user-3')?.imageUrl || '',
     coverBannerUrl: PlaceHolderImages.find(p => p.id === 'profile-cover-1')?.imageUrl || '',
-    walletBalance: 300,
     xp: 2100,
     wins: 8,
     level: 'Silver',
@@ -47,7 +44,6 @@ const users: User[] = [
     email: 'sneha.reddy@example.com',
     avatarUrl: PlaceHolderImages.find(p => p.id === 'user-4')?.imageUrl || '',
     coverBannerUrl: PlaceHolderImages.find(p => p.id === 'profile-cover-1')?.imageUrl || '',
-    walletBalance: 750,
     xp: 1800,
     wins: 5,
     level: 'Silver',
@@ -60,7 +56,6 @@ const users: User[] = [
     email: 'vikram.singh@example.com',
     avatarUrl: PlaceHolderImages.find(p => p.id === 'user-5')?.imageUrl || '',
     coverBannerUrl: PlaceHolderImages.find(p => p.id === 'profile-cover-1')?.imageUrl || '',
-    walletBalance: 150,
     xp: 1500,
     wins: 3,
     level: 'Bronze',
@@ -68,6 +63,15 @@ const users: User[] = [
     joinedDate: '2024-05-01',
   },
 ];
+
+// MOCK WALLET DATA - IN A REAL APP THIS COMES FROM FIRESTORE
+const wallets = [
+    { userId: 'user-1', balance: 480 },
+    { userId: 'user-2', balance: 1250 },
+    { userId: 'user-3', balance: 300 },
+    { userId: 'user-4', balance: 750 },
+    { userId: 'user-5', balance: 150 },
+]
 
 const categories: Category[] = [
     { id: 'cat-1', name: 'Design' },
@@ -242,3 +246,5 @@ export const getSubmissionsForBattle = (battleId: string): Submission[] => submi
 export const getSubmissionsForUser = (userId: string): Submission[] => submissions.filter(s => s.userId === userId);
 
 export const getTransactionsForUser = (userId: string): Transaction[] => transactions.filter(t => t.userId === userId);
+
+export const getWalletByUserId = (userId: string) => wallets.find(w => w.userId === userId);
