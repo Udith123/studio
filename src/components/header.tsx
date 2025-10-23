@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { NAV_LINKS } from "@/lib/constants";
+import { NAV_LINKS, LOGGED_OUT_NAV_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import Logo from "./logo";
 import { Button } from "./ui/button";
@@ -36,13 +36,19 @@ export default function Header() {
   }
 
   const isAuthenticated = !isUserLoading && !!user;
+  const links = isAuthenticated ? NAV_LINKS : LOGGED_OUT_NAV_LINKS;
+
+  // Don't show header on the root welcome page for unauthenticated users
+  if (!isAuthenticated && pathname === '/') {
+    return null;
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
         <Logo />
         <nav className="hidden md:flex items-center space-x-6 ml-10">
-          {NAV_LINKS.map((link) => (
+          {links.map((link) => (
             <Link
               key={link.name}
               href={link.href}
@@ -113,7 +119,7 @@ export default function Header() {
                 <SheetContent side="right">
                     <nav className="grid gap-6 text-lg font-medium mt-8">
                         <Logo />
-                        {NAV_LINKS.map((link) => (
+                        {links.map((link) => (
                             <Link key={link.href} href={link.href} className="text-muted-foreground hover:text-foreground">
                                 {link.name}
                             </Link>

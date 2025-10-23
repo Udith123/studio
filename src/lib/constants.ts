@@ -1,4 +1,4 @@
-import { Home, Compass, Trophy, Wallet, User, Swords, LayoutDashboard } from "lucide-react";
+import { Home, Compass, Trophy, Wallet, User, Swords, LayoutDashboard, Info, Download, Phone, Book } from "lucide-react";
 
 export const NAV_LINKS = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -6,6 +6,14 @@ export const NAV_LINKS = [
   { name: "Leaderboard", href: "/leaderboard", icon: Trophy },
   { name: "Wallet", href: "/wallet", icon: Wallet },
 ];
+
+export const LOGGED_OUT_NAV_LINKS = [
+  { name: "About", href: "/about", icon: Info },
+  { name: "Contact Us", href: "/contact", icon: Phone },
+  { name: "Download", href: "/download", icon: Download },
+  { name: "Documents", href: "/docs", icon: Book },
+];
+
 
 export const MOBILE_NAV_LINKS = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
