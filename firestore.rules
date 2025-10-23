@@ -1,223 +1,274 @@
 /**
- * @fileoverview Firestore Security Rules for SkillVerse.
+ * @fileoverview Firestore Security Rules for SkillVerse platform.
  *
  * Core Philosophy:
- * This ruleset enforces a user-ownership model for user profiles, wallets, and transactions.
- * Submissions are linked to battles and users, with ownership validated via denormalized fields.
- * Admin privileges are granted based on the existence of a document in the `/roles_admin/{userId}` collection.
+ * This ruleset enforces a strict user-ownership model for user profiles, wallets, and submissions.
+ * Battles and transactions are publicly readable but require specific authorization for modifications.
+ * Admin privileges are managed via the `/roles_admin/{userId}` collection.
  *
  * Data Structure:
- * - /users/{userId}: User profiles, owned by the user.
- * - /wallets/{userId}: User wallets, owned by the user.
- * - /battles/{battleId}: Battle metadata.
- * - /battles/{battleId}/submissions/{submissionId}: User submissions for battles, owned by the user.
- * - /users/{userId}/transactions/{transactionId}: Transaction history, owned by the user.
- * - /badges/{badgeId}: Badge metadata.
- * - /roles_admin/{userId}: Admin role assignments (document existence grants admin).
+ * - /users/{userId}: Stores user profiles.
+ * - /users/{userId}/wallet/{walletId}: Stores the user's wallet (walletId must match userId).
+ * - /users/{userId}/submissions/{submissionId}: Stores a user's own submissions.
+ * - /battles/{battleId}: Stores information about each battle.
+ * - /battles/{battleId}/participants/{userId}: Stores which users have joined a battle.
+ * - /battles/{battleId}/submissions/{submissionId}: Stores all submissions for a specific battle for public voting.
+ * - /transactions/{transactionId}: Stores all financial transactions on the platform.
+ * - /leaderboards/{categoryId}: Top-level collection for leaderboards.
+ * - /roles_admin/{userId}: Admin role management (document existence grants admin privileges).
  *
  * Key Security Decisions:
- * - Users can only read and write their own profile data, wallet, and transactions.
- * - Battles are publicly readable, but creation/modification is restricted to admins.
- * - Submissions can only be created by the user participating in the battle.
- * - Admin privileges are determined by the existence of a document in the `/roles_admin/{userId}` collection.
- * - Listing users, wallets, badges, and transactions is disallowed.
+ * - Users can only read/write their own profile data, wallet, and submissions.
+ * - Battles and transactions are publicly readable.
+ * - Only admins can create, update, or delete battles and transactions.
+ * - Listing of all users is disallowed for privacy reasons.
+ * - Wallet and submission IDs under `/users/{userId}` must match the `userId` for data integrity.
  *
  * Denormalization for Authorization:
- * - Submissions include both `userId` and `battleId` to allow for independent authorization checks without needing to perform `get()` calls on the parent documents.
+ * - For simplicity and performance, all document access is based on the authenticated user's UID.
+ *   No complex queries or external lookups are performed during authorization.
  *
  * Structural Segregation:
- * - User-owned data (profiles, wallets, transactions) is stored under `/users/{userId}` for clear ownership.
- * - Admin roles are managed in a separate `/roles_admin/{userId}` collection to avoid mixing role data with user profiles.
+ * - User-specific data (profiles, wallets, submissions) is stored under the `/users/{userId}` path,
+ *   ensuring that only the owner has access. Public data (battles, transactions) is stored at the top level.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Secure user profiles.  Users can only read and write their own profiles.
+     * @description Checks if the user is signed in.
+     * @path N/A (Helper function)
+     * @allow N/A (Helper function)
+     * @deny N/A (Helper function)
+     * @principle Authentication required for most operations.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the authenticated user's UID matches the provided userId.
+     * @path N/A (Helper function)
+     * @allow N/A (Helper function)
+     * @deny N/A (Helper function)
+     * @principle Enforces user ownership for data access.
+     */
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+     /**
+      * @description Checks if the authenticated user's UID matches the provided userId and the document exists.
+      * @path N/A (Helper function)
+      * @allow N/A (Helper function)
+      * @deny N/A (Helper function)
+      * @principle Enforces user ownership and document existence for updates and deletes.
+      */
+    function isExistingOwner(userId) {
+       return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Checks if the user is an administrator.
+     * @path N/A (Helper function)
+     * @allow N/A (Helper function)
+     * @deny N/A (Helper function)
+     * @principle Restricts administrative access to authorized users.
+     */
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /**
+     * @description Rules for user profiles.
      * @path /users/{userId}
-     * @allow (create) - User abc can create their profile if request.auth.uid == 'abc'.
-     * @allow (get) - User abc can read their profile if request.auth.uid == 'abc'.
-     * @allow (update) - User abc can update their profile if request.auth.uid == 'abc' and the document exists.
-     * @allow (delete) - User abc can delete their profile if request.auth.uid == 'abc' and the document exists.
-     * @deny (create) - User xyz cannot create a profile for user abc.
-     * @deny (update) - User xyz cannot update user abc's profile.
-     * @deny (delete) - User xyz cannot delete user abc's profile.
-     * @principle Enforces document ownership for all operations.
+     * @allow (create) If the user is creating their own profile.
+     * @allow (get) If the user is getting their own profile.
+     * @allow (update) If the user is updating their own profile.
+     * @allow (delete) If the user is deleting their own profile.
+     * @deny (create) If the user is creating a profile for someone else.
+     * @deny (get) If the user is getting someone else's profile.
+     * @deny (update) If the user is updating someone else's profile.
+     * @deny (delete) If the user is deleting someone else's profile.
+     * @principle Enforces document ownership for writes.
      */
     match /users/{userId} {
-      function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
       allow get: if isOwner(userId);
-      allow list: if false;
+      allow list: if false; // No listing of users allowed
+
       allow create: if isOwner(userId) && request.resource.data.id == userId;
       allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Secure user wallets.  Users can only read and write their own wallets.
-     * @path /wallets/{userId}
-     * @allow (create) - User abc can create their wallet if request.auth.uid == 'abc'.
-     * @allow (get) - User abc can read their wallet if request.auth.uid == 'abc'.
-     * @allow (update) - User abc can update their wallet if request.auth.uid == 'abc' and the document exists.
-     * @allow (delete) - User abc can delete their wallet if request.auth.uid == 'abc' and the document exists.
-     * @deny (create) - User xyz cannot create a wallet for user abc.
-     * @deny (update) - User xyz cannot update user abc's wallet.
-     * @deny (delete) - User xyz cannot delete user abc's wallet.
-     * @principle Enforces document ownership for all operations.
+     * @description Rules for user wallets.
+     * @path /users/{userId}/wallet/{walletId}
+     * @allow (get) If the user is getting their own wallet.
+     * @allow (create) If the user is creating their own wallet.
+     * @allow (update) If the user is updating their own wallet.
+     * @allow (delete) If the user is deleting their own wallet.
+     * @deny (get) If the user is getting someone else's wallet.
+     * @deny (create) If the user is creating a wallet for someone else.
+     * @deny (update) If the user is updating someone else's wallet.
+     * @deny (delete) If the user is deleting someone else's wallet.
+     * @principle Enforces document ownership for writes and requires walletId to match userId.
      */
-    match /wallets/{userId} {
-      function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-      allow get: if isOwner(userId);
+    match /users/{userId}/wallet/{walletId} {
+      allow get: if isOwner(userId) && walletId == userId;
       allow list: if false;
-      allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
-      allow delete: if isExistingOwner(userId);
+
+      allow create: if isOwner(userId) && walletId == userId;
+      allow update: if isExistingOwner(userId) && walletId == userId;
+      allow delete: if isExistingOwner(userId) && walletId == userId;
     }
 
     /**
-     * @description Secure battles. Battles are publicly readable, but creation/modification is restricted to admins.
-     * @path /battles/{battleId}
-     * @allow (get) - Any user can read battle data.
-     * @allow (list) - Any user can list battles.
-     * @allow (create) - Only admins can create battles.
-     * @allow (update) - Only admins can update battles and the document exists.
-     * @allow (delete) - Only admins can delete battles and the document exists.
-     * @deny (create) - Non-admins cannot create battles.
-     * @deny (update) - Non-admins cannot update battles.
-     * @deny (delete) - Non-admins cannot delete battles.
-     * @principle Public read, admin-only write access.
+     * @description Rules for user submissions.
+     * @path /users/{userId}/submissions/{submissionId}
+     * @allow (get) If the user is getting their own submission.
+     * @allow (create) If the user is creating their own submission.
+     * @allow (update) If the user is updating their own submission.
+     * @allow (delete) If the user is deleting their own submission.
+     * @deny (get) If the user is getting someone else's submission.
+     * @deny (create) If the user is creating a submission for someone else.
+     * @deny (update) If the user is updating someone else's submission.
+     * @deny (delete) If the user is deleting someone else's submission.
+     * @principle Enforces document ownership for writes.
      */
-    match /battles/{battleId} {
-      function isAdmin() {
-        return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
-      }
-      function isExistingAdmin() {
-          return isAdmin() && resource != null;
-      }
-      allow get: if true;
-      allow list: if true;
-      allow create: if isAdmin();
-      allow update: if isExistingAdmin();
-      allow delete: if isExistingAdmin();
-    }
-
-    /**
-     * @description Secure submissions. Users can only create submissions for battles they are participating in.
-     * @path /battles/{battleId}/submissions/{submissionId}
-     * @allow (create) - User abc can create a submission if request.auth.uid == 'abc' and request.resource.data.userId == 'abc' and request.resource.data.battleId == battleId.
-     * @allow (get) - Any user can read a submission
-     * @allow (update) - User abc can update their submission if request.auth.uid == 'abc' and request.resource.data.userId == 'abc' and request.resource.data.battleId == battleId, and the document exists.
-     * @allow (delete) - User abc can delete their submission if request.auth.uid == 'abc' and request.resource.data.userId == 'abc' and request.resource.data.battleId == battleId, and the document exists.
-     * @deny (create) - User xyz cannot create a submission for user abc.
-     * @deny (update) - User xyz cannot update user abc's submission.
-     * @deny (delete) - User xyz cannot delete user abc's submission.
-     * @principle Enforces document ownership and battle participation for submissions.
-     */
-    match /battles/{battleId}/submissions/{submissionId} {
-      function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-      allow get: if true;
-      allow list: if true;
-      allow create: if isOwner(request.resource.data.userId) && request.resource.data.battleId == battleId;
-      allow update: if isExistingOwner(request.resource.data.userId) && request.resource.data.battleId == battleId && request.resource.data.userId == resource.data.userId;
-      allow delete: if isExistingOwner(request.resource.data.userId) && request.resource.data.battleId == battleId && request.resource.data.userId == resource.data.userId;
-    }
-
-    /**
-     * @description Secure user transactions. Users can only read and write their own transactions.
-     * @path /users/{userId}/transactions/{transactionId}
-     * @allow (create) - User abc can create a transaction if request.auth.uid == 'abc'.
-     * @allow (get) - User abc can read their transaction if request.auth.uid == 'abc'.
-     * @allow (update) - User abc can update their transaction if request.auth.uid == 'abc' and the document exists.
-     * @allow (delete) - User abc can delete their transaction if request.auth.uid == 'abc' and the document exists.
-     * @deny (create) - User xyz cannot create a transaction for user abc.
-     * @deny (update) - User xyz cannot update user abc's transaction.
-     * @deny (delete) - User xyz cannot delete user abc's transaction.
-     * @principle Enforces document ownership for all operations.
-     */
-    match /users/{userId}/transactions/{transactionId} {
-      function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
+    match /users/{userId}/submissions/{submissionId} {
       allow get: if isOwner(userId);
       allow list: if isOwner(userId);
+
       allow create: if isOwner(userId) && request.resource.data.userId == userId;
       allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Secure badges. Badges are publicly readable.
-     * @path /badges/{badgeId}
-     * @allow (get) - Any user can read badge data.
-     * @allow (list) - Any user can list badges.
-     * @allow (create) - Not allowed for anyone
-     * @allow (update) - Not allowed for anyone and the document exists.
-     * @allow (delete) - Not allowed for anyone and the document exists.
-     * @principle Public read, no write access.
+     * @description Rules for battles.
+     * @path /battles/{battleId}
+     * @allow (get) Anyone can read battles.
+     * @allow (list) Anyone can list battles.
+     * @allow (create) Only admins can create battles.
+     * @allow (update) Only admins can update battles.
+     * @allow (delete) Only admins can delete battles.
+     * @deny (create) If the user is not an admin.
+     * @deny (update) If the user is not an admin.
+     * @deny (delete) If the user is not an admin.
+     * @principle Public read, admin-only write.
      */
-    match /badges/{badgeId} {
+    match /battles/{battleId} {
       allow get: if true;
       allow list: if true;
-      allow create: if false;
+
+      allow create: if isAdmin();
+      allow update: if isAdmin() && resource != null;
+      allow delete: if isAdmin() && resource != null;
+    }
+
+    /**
+     * @description Rules for battle participants.
+     * @path /battles/{battleId}/participants/{userId}
+     * @allow (get) Anyone can get participants.
+     * @allow (list) Anyone can list participants.
+     * @allow (create) If the user is creating their own participant entry.
+     * @allow (update) if false; // no updates to participants
+     * @allow (delete) if false; // no deletions
+     * @deny (create) If the user is creating a participant entry for someone else.
+     * @principle Public read, owner-only create, no updates or deletes.
+     */
+    match /battles/{battleId}/participants/{userId} {
+      allow get: if true;
+      allow list: if true;
+
+      allow create: if isSignedIn() && userId == request.auth.uid && request.resource.data.userId == userId;
       allow update: if false;
       allow delete: if false;
     }
 
-     /**
-      * @description Admin role management. The existence of a document at this path grants admin privileges.
-      * @path /roles_admin/{userId}
-      * @allow (create) - Only existing admins can assign other admins.
-      * @allow (get) - Any user can read if someone is an admin.
-      * @allow (update) - Not allowed
-      * @allow (delete) - Only existing admins can revoke another admin.
-      * @principle Existence-based role assignment with admin-only management.
-      */
-     match /roles_admin/{userId} {
-        function isAdmin() {
-            return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
-        }
-        allow get: if true;
-        allow list: if false;
-        allow create: if isAdmin();
-        allow update: if false;
-        allow delete: if isAdmin();
-     }
-
     /**
-     * @description Catch-all for any other paths that are not explicitly defined.  All access is denied.
-     * @path /{path=**}
-     * @allow (get) - Denied.
-     * @allow (list) - Denied.
-     * @allow (create) - Denied.
-     * @allow (update) - Denied.
-     * @allow (delete) - Denied.
-     * @principle Explicit denial for undefined paths.
+     * @description Rules for battle submissions.
+     * @path /battles/{battleId}/submissions/{submissionId}
+     * @allow (get) Anyone can read battle submissions.
+     * @allow (list) Anyone can list battle submissions.
+     * @allow (create) If the user is creating their own battle submission.
+     * @allow (update) if false; // no updates to submissions
+     * @allow (delete) if false; // no deletions
+     * @deny (create) If the user is creating a battle submission for someone else.
+     * @principle Public read, owner-only create, no updates or deletes.
      */
-    match /{path=**} {
-      allow get: if false;
-      allow list: if false;
-      allow create: if false;
+    match /battles/{battleId}/submissions/{submissionId} {
+      allow get: if true;
+      allow list: if true;
+
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
       allow update: if false;
       allow delete: if false;
+    }
+
+    /**
+     * @description Rules for transactions.
+     * @path /transactions/{transactionId}
+     * @allow (get) Anyone can read transactions.
+     * @allow (list) Anyone can list transactions.
+     * @allow (create) Only admins can create transactions.
+     * @allow (update) Only admins can update transactions.
+     * @allow (delete) Only admins can delete transactions.
+     * @deny (create) If the user is not an admin.
+     * @deny (update) If the user is not an admin.
+     * @deny (delete) If the user is not an admin.
+     * @principle Public read, admin-only write.
+     */
+    match /transactions/{transactionId} {
+      allow get: if true;
+      allow list: if true;
+
+      allow create: if isAdmin();
+      allow update: if isAdmin() && resource != null;
+      allow delete: if isAdmin() && resource != null;
+    }
+
+       /**
+        * @description Rules for leaderboards.
+        * @path /leaderboards/{categoryId}
+        * @allow (get) Anyone can read leaderboards.
+        * @allow (list) Anyone can list leaderboards.
+        * @allow (create) Only admins can create leaderboards.
+        * @allow (update) Only admins can update leaderboards.
+        * @allow (delete) Only admins can delete leaderboards.
+        * @deny (create) If the user is not an admin.
+        * @deny (update) If the user is not an admin.
+        * @deny (delete) If the user is not an admin.
+        * @principle Public read, admin-only write.
+        */
+    match /leaderboards/{categoryId} {
+        allow get: if true;
+        allow list: if true;
+        allow create: if isAdmin();
+        allow update: if isAdmin() && resource != null;
+        allow delete: if isAdmin() && resource != null;
+    }
+
+    /**
+     * @description Rules for admin roles.
+     * @path /roles_admin/{userId}
+     * @allow (get) Only admins can read roles.
+     * @allow (list) Only admins can list roles.
+     * @allow (create) Only admins can create roles.
+     * @allow (update) Only admins can update roles.
+     * @allow (delete) Only admins can delete roles.
+     * @deny (create) If the user is not an admin.
+     * @deny (update) If the user is not an admin.
+     * @deny (delete) If the user is not an admin.
+     */
+    match /roles_admin/{userId} {
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin();
+      allow update: if isAdmin() && resource != null;
+      allow delete: if isAdmin() && resource != null;
     }
   }
 }
