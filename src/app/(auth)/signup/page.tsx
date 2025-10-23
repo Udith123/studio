@@ -34,13 +34,14 @@ export default function SignupPage() {
     const handleSignup = async (e: React.FormEvent) => {
         e.preventDefault();
         const form = e.target as HTMLFormElement;
+        const name = (form.elements.namedItem("name") as HTMLInputElement).value;
         const email = (form.elements.namedItem("email") as HTMLInputElement).value;
         const password = (form.elements.namedItem("password") as HTMLInputElement).value;
         
         if (auth) {
           try {
             // We use await here to catch potential errors during creation
-            await initiateEmailSignUp(auth, email, password);
+            await initiateEmailSignUp(auth, name, email, password);
             toast({
               title: "Success!",
               description: "Your account has been created. Please log in.",
