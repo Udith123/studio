@@ -42,6 +42,11 @@ export default function Header() {
   if (!isAuthenticated && pathname === '/') {
     return null;
   }
+  
+  // Hide header on auth pages like /login and /signup
+  if (pathname.startsWith("/login") || pathname.startsWith("/signup")) {
+    return null;
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
