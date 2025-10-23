@@ -4,10 +4,7 @@
 import { Button } from "@/components/ui/button";
 import {
   Card,
-  CardContent,
   CardDescription,
-  CardFooter,
-  CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -55,6 +52,14 @@ export default function WelcomePage() {
     if (auth) {
       initiateGoogleSignIn(auth);
     }
+  }
+  
+  if (isUserLoading || user) {
+     return (
+      <div className="flex justify-center items-center h-screen">
+        <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-primary"></div>
+      </div>
+    );
   }
 
   return (
