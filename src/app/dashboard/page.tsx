@@ -1,7 +1,7 @@
 'use client';
 
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { getBattles, getWalletByUserId } from '@/lib/mock-data';
+import { getBattles } from '@/lib/mock-data';
 import BattleCard from '@/components/battle-card';
 import {
   Card,
@@ -13,7 +13,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { Wallet, Trophy, Swords, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { getUserById } from '@/lib/mock-data';
 import { Progress } from '@/components/ui/progress';
 import { doc } from 'firebase/firestore';
 
@@ -37,7 +36,7 @@ export default function DashboardPage() {
 
   const isLoading = isUserLoading || isUserDocLoading || isWalletLoading;
 
-  if (isLoading || !userProfile) {
+  if (isLoading || !userProfile || !wallet) {
     return (
       <div className="flex justify-center items-center h-screen">
         <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-primary"></div>
