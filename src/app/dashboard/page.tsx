@@ -28,7 +28,8 @@ export default function DashboardPage() {
 
   const walletDocRef = useMemoFirebase(() => {
     if (!firestore || !user) return null;
-    return doc(firestore, 'wallets', user.uid);
+    // Path to the wallet document within the user's wallet subcollection
+    return doc(firestore, 'users', user.uid, 'wallet', user.uid);
   }, [firestore, user]);
 
   const { data: userProfile, isLoading: isUserDocLoading } = useDoc(userDocRef);
@@ -36,8 +37,17 @@ export default function DashboardPage() {
 
   const isLoading = isUserLoading || isUserDocLoading || isWalletLoading;
 
-  if (isLoading || !userProfile || !wallet) {
+  if (isLoading || !user) {
     return (
+      <div className="flex justify-center items-center h-screen">
+        <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+  
+  if (!userProfile || !wallet) {
+    // This can happen briefly while documents are being created for a new user
+     return (
       <div className="flex justify-center items-center h-screen">
         <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-primary"></div>
       </div>

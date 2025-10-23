@@ -8,7 +8,7 @@ import {
   GoogleAuthProvider,
   getAdditionalUserInfo,
 } from 'firebase/auth';
-import { getFirestore, doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { getFirestore, doc, setDoc, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { initializeFirebase } from '@/firebase';
 
 /** Initiate anonymous sign-in (non-blocking). */
@@ -22,10 +22,11 @@ export async function initiateEmailSignUp(authInstance: Auth, name: string, emai
     const user = userCredential.user;
     
     const { firestore } = initializeFirebase();
+    const batch = writeBatch(firestore);
     
     // Create user document in 'users' collection
     const userRef = doc(firestore, "users", user.uid);
-    await setDoc(userRef, {
+    batch.set(userRef, {
         id: user.uid,
         name: name,
         email: user.email,
@@ -36,13 +37,14 @@ export async function initiateEmailSignUp(authInstance: Auth, name: string, emai
         joinedDate: serverTimestamp(),
     });
 
-    // Create wallet document in 'wallets' collection
-    const walletRef = doc(firestore, "wallets", user.uid);
-    await setDoc(walletRef, {
-        userId: user.uid,
+    // Create wallet document in 'users/{userId}/wallet' subcollection
+    const walletRef = doc(firestore, "users", user.uid, "wallet", user.uid);
+    batch.set(walletRef, {
         balance: 0,
         updatedAt: serverTimestamp(),
     });
+
+    await batch.commit();
 
     return userCredential;
 }
@@ -62,10 +64,11 @@ export function initiateGoogleSignIn(authInstance: Auth): void {
         if (additionalInfo?.isNewUser) {
             const user = result.user;
             const { firestore } = initializeFirebase();
+            const batch = writeBatch(firestore);
             
             // Create user document in 'users' collection
             const userRef = doc(firestore, "users", user.uid);
-            await setDoc(userRef, {
+            batch.set(userRef, {
                 id: user.uid,
                 name: user.displayName,
                 email: user.email,
@@ -76,13 +79,14 @@ export function initiateGoogleSignIn(authInstance: Auth): void {
                 joinedDate: serverTimestamp(),
             });
 
-            // Create wallet document in 'wallets' collection
-            const walletRef = doc(firestore, "wallets", user.uid);
-            await setDoc(walletRef, {
-                userId: user.uid,
+            // Create wallet document in 'users/{userId}/wallet' subcollection
+            const walletRef = doc(firestore, "users", user.uid, "wallet", user.uid);
+            batch.set(walletRef, {
                 balance: 0,
                 updatedAt: serverTimestamp(),
             });
+            
+            await batch.commit();
         }
     });
 }

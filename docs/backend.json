@@ -6,53 +6,16 @@
       "type": "object",
       "description": "Represents a user of the SkillVerse platform.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the user."
-        },
-        "name": {
-          "type": "string",
-          "description": "The user's full name."
-        },
-        "email": {
-          "type": "string",
-          "description": "The user's email address.",
-          "format": "email"
-        },
-        "xp": {
-          "type": "number",
-          "description": "The user's experience points."
-        },
-        "wins": {
-          "type": "number",
-          "description": "The number of battles the user has won."
-        },
-        "level": {
-          "type": "string",
-          "description": "The user's level (e.g., Bronze, Silver, Gold)."
-        },
-        "badges": {
-          "type": "array",
-          "description": "An array of badge IDs the user has earned.",
-          "items": {
-            "type": "string"
-          }
-        },
-        "joinedDate": {
-          "type": "string",
-          "description": "The date and time the user joined the platform.",
-          "format": "date-time"
-        }
+        "id": { "type": "string", "description": "Unique identifier for the user." },
+        "name": { "type": "string", "description": "The user's full name." },
+        "email": { "type": "string", "description": "The user's email address.", "format": "email" },
+        "xp": { "type": "number", "description": "The user's experience points." },
+        "wins": { "type": "number", "description": "The number of battles the user has won." },
+        "level": { "type": "string", "description": "The user's level (e.g., Bronze, Silver, Gold)." },
+        "badges": { "type": "array", "description": "An array of badge IDs the user has earned.", "items": { "type": "string" } },
+        "joinedDate": { "type": "string", "description": "The date and time the user joined the platform.", "format": "date-time" }
       },
-      "required": [
-        "id",
-        "name",
-        "email",
-        "xp",
-        "wins",
-        "level",
-        "joinedDate"
-      ]
+      "required": ["id", "name", "email", "xp", "wins", "level", "joinedDate"]
     },
     "Wallet": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -60,21 +23,10 @@
       "type": "object",
       "description": "Represents a user's wallet.",
       "properties": {
-        "userId": {
-          "type": "string",
-          "description": "The ID of the user this wallet belongs to."
-        },
-        "balance": {
-          "type": "number",
-          "description": "The current balance of the wallet."
-        },
-        "updatedAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The last time the wallet was updated."
-        }
+        "balance": { "type": "number", "description": "The current balance of the wallet." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "The last time the wallet was updated." }
       },
-      "required": ["userId", "balance"]
+      "required": ["balance"]
     },
     "Battle": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -82,56 +34,17 @@
       "type": "object",
       "description": "Represents a skill-based battle on the platform.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the battle."
-        },
-        "title": {
-          "type": "string",
-          "description": "The title of the battle."
-        },
-        "category": {
-          "type": "string",
-          "description": "The category of skill for the battle (e.g., Design, Coding, Music)."
-        },
-        "entryFee": {
-          "type": "number",
-          "description": "The entry fee for the battle."
-        },
-        "prizePool": {
-          "type": "number",
-          "description": "The total prize pool for the battle."
-        },
-        "maxParticipants": {
-          "type": "number",
-          "description": "The maximum number of participants allowed in the battle."
-        },
-        "startDate": {
-          "type": "string",
-          "description": "The date and time the battle starts.",
-          "format": "date-time"
-        },
-        "endDate": {
-          "type": "string",
-          "description": "The date and time the battle ends.",
-          "format": "date-time"
-        },
-        "status": {
-          "type": "string",
-          "description": "The status of the battle (e.g., Open, In Progress, Completed)."
-        }
+        "id": { "type": "string", "description": "Unique identifier for the battle." },
+        "title": { "type": "string", "description": "The title of the battle." },
+        "category": { "type": "string", "description": "The category of skill for the battle." },
+        "entryFee": { "type": "number", "description": "The entry fee for the battle." },
+        "prizePool": { "type": "number", "description": "The total prize pool for the battle." },
+        "maxParticipants": { "type": "number", "description": "The maximum number of participants allowed." },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "description": "The status of the battle (e.g., Open, In Progress, Completed)." }
       },
-      "required": [
-        "id",
-        "title",
-        "category",
-        "entryFee",
-        "prizePool",
-        "maxParticipants",
-        "startDate",
-        "endDate",
-        "status"
-      ]
+      "required": ["id", "title", "category", "entryFee", "prizePool", "maxParticipants", "startDate", "endDate", "status"]
     },
     "Submission": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -139,55 +52,17 @@
       "type": "object",
       "description": "Represents a user's submission to a battle.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the submission."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N Submission)"
-        },
-        "battleId": {
-          "type": "string",
-          "description": "Reference to Battle. (Relationship: Battle 1:N Submission)"
-        },
-        "fileURL": {
-          "type": "string",
-          "description": "URL of the submitted file."
-        },
-        "description": {
-          "type": "string",
-          "description": "A short description of the submission."
-        },
-        "votes": {
-          "type": "number",
-          "description": "The number of votes the submission has received."
-        },
-        "aiScore": {
-          "type": "number",
-          "description": "The AI score assigned to the submission."
-        },
-        "rank": {
-          "type": "number",
-          "description": "The rank of the submission in the battle."
-        },
-        "timestamp": {
-          "type": "string",
-          "description": "The date and time the submission was created.",
-          "format": "date-time"
-        }
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "battleId": { "type": "string" },
+        "fileURL": { "type": "string" },
+        "description": { "type": "string" },
+        "votes": { "type": "number" },
+        "aiScore": { "type": "number" },
+        "rank": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
       },
-      "required": [
-        "id",
-        "userId",
-        "battleId",
-        "fileURL",
-        "description",
-        "votes",
-        "aiScore",
-        "rank",
-        "timestamp"
-      ]
+      "required": ["id", "userId", "battleId", "fileURL", "description", "votes", "timestamp"]
     },
     "Transaction": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -195,206 +70,65 @@
       "type": "object",
       "description": "Represents a transaction in the user's wallet.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the transaction."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N Transaction)"
-        },
-        "type": {
-          "type": "string",
-          "description": "The type of transaction (e.g., Deposit, Entry, Prize)."
-        },
-        "amount": {
-          "type": "number",
-          "description": "The amount of the transaction."
-        },
-        "reference": {
-          "type": "string",
-          "description": "A reference or description for the transaction."
-        },
-        "date": {
-          "type": "string",
-          "description": "The date and time of the transaction.",
-          "format": "date-time"
-        },
-        "status": {
-          "type": "string",
-          "description": "The status of the transaction (e.g., Pending, Completed, Failed)."
-        }
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "amount": { "type": "number" },
+        "reference": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "status": { "type": "string" }
       },
-      "required": [
-        "id",
-        "userId",
-        "type",
-        "amount",
-        "reference",
-        "date",
-        "status"
-      ]
+      "required": ["id", "userId", "type", "amount", "reference", "date", "status"]
     },
-    "Badge": {
+     "Participant": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Badge",
+      "title": "Participant",
       "type": "object",
-      "description": "Represents a badge that a user can earn.",
+      "description": "Represents a user's participation in a battle.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the badge."
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the badge."
-        },
-        "description": {
-          "type": "string", "description": "A description of the badge."
-        },
-        "imageUrl": {
-          "type": "string",
-          "description": "URL of the badge image."
-        }
+        "userId": { "type": "string" },
+        "joinedAt": { "type": "string", "format": "date-time" }
       },
-      "required": [
-        "id",
-        "name",
-        "description",
-        "imageUrl"
-      ]
+      "required": ["userId", "joinedAt"]
     }
   },
-  "auth": {
-    "providers": [
-      "password",
-      "anonymous",
-      "google.com"
-    ]
-  },
+  "auth": { "providers": ["password", "anonymous", "google.com"] },
   "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "User",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Stores user profiles.  Uses path-based ownership for simple security rules.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/wallets/{userId}",
-        "definition": {
-          "entityName": "Wallet",
-          "schema": {
-            "$ref": "#/backend/entities/Wallet"
-          },
-          "description": "Stores user wallet information. Path-based ownership for security.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/battles/{battleId}",
-        "definition": {
-          "entityName": "Battle",
-          "schema": {
-            "$ref": "#/backend/entities/Battle"
-          },
-          "description": "Stores information about each battle.",
-          "params": [
-            {
-              "name": "battleId",
-              "description": "The unique identifier for the battle."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/battles/{battleId}/submissions/{submissionId}",
-        "definition": {
-          "entityName": "Submission",
-          "schema": {
-            "$ref": "#/backend/entities/Submission"
-          },
-          "description": "Stores user submissions for battles. Includes denormalized 'userId' and 'battleId' for authorization independence.",
-          "params": [
-            {
-              "name": "battleId",
-              "description": "The unique identifier for the battle."
-            },
-            {
-              "name": "submissionId",
-              "description": "The unique identifier for the submission."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/transactions/{transactionId}",
-        "definition": {
-          "entityName": "Transaction",
-          "schema": {
-            "$ref": "#/backend/entities/Transaction"
-          },
-          "description": "Stores transaction history for each user.  Uses path-based ownership.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "transactionId",
-              "description": "The unique identifier for the transaction."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/badges/{badgeId}",
-        "definition": {
-          "entityName": "Badge",
-          "schema": {
-            "$ref": "#/backend/entities/Badge"
-          },
-          "description": "Stores information about badges.",
-          "params": [
-            {
-              "name": "badgeId",
-              "description": "The unique identifier for the badge."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/roles_admin/{userId}",
-        "definition": {
-          "entityName": "role",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Admin role management using document existence. If a document exists at this path for a given `userId`, the user has admin privileges.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user with admin privileges."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability for the SkillVerse platform.  The core principle is to avoid using `get()` calls in security rules by denormalizing authorization data, enabling atomic operations and simplifying debugging.  We're leveraging the design strategy of Structural Segregation, ensuring that all documents within a collection share identical security needs, and Access Modeling, focusing on clear ownership patterns.\n\nUsers:\nUser data is stored under `/users/{userId}`. This adheres to the Path-Based ownership model, providing a straightforward way to secure user-specific data.\n\nWallets:\nWallet data is stored under `/wallets/{userId}`. This separates sensitive financial data from the main user profile, allowing for more granular security rules and better data organization.\n\nBattles:\nBattles are stored in the `/battles/{battleId}` collection. While battles are not directly user-owned, admin-level access to create/moderate battles will rely on a separate `/roles_admin/{userId}` collection, enabling existence-based global role checks.\n\nSubmissions:\nSubmissions are nested under `/battles/{battleId}/submissions/{submissionId}`.  This reflects the 1:N relationship between Battles and Submissions. Each submission contains the `userId` to easily verify ownership. Also each submission stores `battleId` to easily list submission for a specific battle.\n\nTransactions:\nTransactions are stored under `/users/{userId}/transactions/{transactionId}`, reflecting the 1:N relationship between Users and Transactions.\n\nBadges:\nBadges are stored in the `/badges/{badgeId}` collection. User-specific badges are stored as an array of badge IDs in the user document.\n\nRoles:\nAdmin roles are managed via the `/roles_admin/{userId}` collection.  The *existence* of a document at this path grants admin privileges.\n\nThis structure allows us to implement QAPs (Rules are not Filters) efficiently. Listing operations are secured using the structure, making it easy to scope queries to specific users or battles without requiring complex filtering logic in the rules. For instance, listing all submissions for a battle is done directly on `/battles/{battleId}/submissions`. Listing battles are global, but admin operations are restricted using the `/roles_admin/{userId}` collection. The Submissions subcollection includes the `userId`, fulfilling the DBAC (Database Authentication and Control) principle and avoiding reliance on custom claims."
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Stores user profiles."
+    },
+    "/users/{userId}/wallet/{walletId}": {
+      "schema": { "$ref": "#/entities/Wallet" },
+      "description": "Stores the user's wallet. There should be only one document per user, with walletId matching userId."
+    },
+    "/users/{userId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "A user's own copy of their submissions for easy retrieval."
+    },
+    "/battles/{battleId}": {
+      "schema": { "$ref": "#/entities/Battle" },
+      "description": "Stores information about each battle."
+    },
+    "/battles/{battleId}/participants/{userId}": {
+      "schema": { "$ref": "#/entities/Participant" },
+      "description": "Tracks which users have joined a battle."
+    },
+    "/battles/{battleId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Stores all submissions for a specific battle for public voting."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Stores all financial transactions on the platform."
+    },
+    "/leaderboards/{categoryId}": {
+        "schema": {},
+        "description": "Top-level collection for leaderboards, perhaps document per category."
+    },
+    "/roles_admin/{userId}": {
+      "schema": { "type": "object", "properties": { "isAdmin": {"type": "boolean"} } },
+      "description": "Admin role management using document existence. If a document exists at this path for a given `userId`, the user has admin privileges."
+    }
   }
 }
