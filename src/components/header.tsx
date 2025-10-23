@@ -38,11 +38,6 @@ export default function Header() {
   const isAuthenticated = !isUserLoading && !!user;
   const links = isAuthenticated ? NAV_LINKS : LOGGED_OUT_NAV_LINKS;
 
-  // Don't show header on the root welcome page for unauthenticated users
-  if (!isAuthenticated && pathname === '/') {
-    return null;
-  }
-  
   // Hide header on auth pages like /login and /signup
   if (pathname.startsWith("/login") || pathname.startsWith("/signup")) {
     return null;

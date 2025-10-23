@@ -63,7 +63,7 @@ export default function WelcomePage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4 bg-background">
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center p-4 bg-background">
       <div className="w-full max-w-6xl">
         <Card className="grid md:grid-cols-2 overflow-hidden border-border/20 bg-card/80 backdrop-blur-sm">
           {/* Left Side: Login Form */}
