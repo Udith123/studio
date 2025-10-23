@@ -233,8 +233,7 @@
           "description": "The name of the badge."
         },
         "description": {
-          "type": "string",
-          "description": "A description of the badge."
+          "type": "string", "description": "A description of the badge."
         },
         "imageUrl": {
           "type": "string",
@@ -252,7 +251,8 @@
   "auth": {
     "providers": [
       "password",
-      "anonymous"
+      "anonymous",
+      "google.com"
     ]
   },
   "firestore": {

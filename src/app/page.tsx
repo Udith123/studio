@@ -18,8 +18,16 @@ import Link from "next/link";
 import Logo from "@/components/logo";
 import { useRouter } from "next/navigation";
 import { useAuth, useUser } from "@/firebase";
-import { initiateEmailSignIn } from "@/firebase/non-blocking-login";
+import { initiateEmailSignIn, initiateGoogleSignIn } from "@/firebase/non-blocking-login";
 import React, { useEffect } from "react";
+
+function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
+    return (
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+            <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3l-.5 3h-2.5v6.95c5.06-.98 8.5-5.32 8.5-9.95z"/>
+        </svg>
+    )
+}
 
 export default function WelcomePage() {
   const router = useRouter();
@@ -43,6 +51,12 @@ export default function WelcomePage() {
     }
   };
 
+  const handleGoogleSignIn = () => {
+    if (auth) {
+      initiateGoogleSignIn(auth);
+    }
+  }
+
   return (
     <div className="flex min-h-screen items-center justify-center p-4 bg-background">
       <div className="w-full max-w-6xl">
@@ -52,33 +66,48 @@ export default function WelcomePage() {
             <div className="mb-8">
               <Logo className="text-white" />
             </div>
-            <div className="flex justify-center mb-6">
-                 <CircleUser className="w-24 h-24 text-primary" />
+            <div className="mb-6 space-y-4">
+                <CardTitle className="text-3xl font-headline">Welcome to Skiller</CardTitle>
+                <CardDescription>Login or create an account to start.</CardDescription>
             </div>
-            <form onSubmit={handleLogin}>
-              <CardContent className="grid gap-6 p-0">
+            
+            <div className="grid gap-6">
+                 <Button variant="outline" onClick={handleGoogleSignIn}>
+                    <GoogleIcon className="mr-2 h-4 w-4" />
+                    Sign in with Google
+                </Button>
                 <div className="relative">
-                  <CircleUser className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                  <Input id="email" type="email" placeholder="Email" className="pl-10" required />
-                </div>
-                <div className="relative">
-                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                  <Input id="password" type="password" placeholder="Password" className="pl-10" required />
-                </div>
-                <div className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-2">
-                        <Checkbox id="remember-me" />
-                        <Label htmlFor="remember-me" className="text-muted-foreground">Remember me</Label>
+                    <div className="absolute inset-0 flex items-center">
+                        <span className="w-full border-t" />
                     </div>
-                    <Link href="#" className="underline underline-offset-2 text-muted-foreground hover:text-primary">
-                        Forgot your password?
-                    </Link>
+                    <div className="relative flex justify-center text-xs uppercase">
+                        <span className="bg-card px-2 text-muted-foreground">
+                        Or continue with
+                        </span>
+                    </div>
                 </div>
-              </CardContent>
-              <CardFooter className="p-0 pt-6">
-                <Button className="w-full font-bold" type="submit">Login</Button>
-              </CardFooter>
-            </form>
+
+                <form onSubmit={handleLogin} className="grid gap-6">
+                    <div className="relative">
+                    <CircleUser className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <Input id="email" type="email" placeholder="Email" className="pl-10" required />
+                    </div>
+                    <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <Input id="password" type="password" placeholder="Password" className="pl-10" required />
+                    </div>
+                    <div className="flex items-center justify-between text-xs">
+                        <div className="flex items-center gap-2">
+                            <Checkbox id="remember-me" />
+                            <Label htmlFor="remember-me" className="text-muted-foreground">Remember me</Label>
+                        </div>
+                        <Link href="#" className="underline underline-offset-2 text-muted-foreground hover:text-primary">
+                            Forgot your password?
+                        </Link>
+                    </div>
+                    <Button className="w-full font-bold" type="submit">Login</Button>
+                </form>
+            </div>
           </div>
 
           {/* Right Side: Welcome Message */}
