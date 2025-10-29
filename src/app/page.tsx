@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -17,7 +16,7 @@ import {
 import { getCategories, getBattles } from "@/lib/mock-data";
 import Image from "next/image";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useTranslations } from 'next-intl';
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -35,6 +34,8 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function WelcomePage() {
   const categories = getCategories();
   const battles = getBattles();
+  const t = useTranslations('WelcomePage');
+
 
   const gameModes = [
       { name: "Tournaments", href: "/battles" },
@@ -49,10 +50,10 @@ export default function WelcomePage() {
         <div className="container grid lg:grid-cols-2 gap-12 items-center">
             <div className="flex flex-col items-start text-left">
                 <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
-                    Your Skill, Your Fortune
+                    {t('title')}
                 </h1>
                 <p className="mt-6 text-lg max-w-xl text-muted-foreground">
-                    Join the ultimate skill-based gaming arena. Compete in challenges, win big, and prove you're the best.
+                    {t('subtitle')}
                 </p>
                 <div className="mt-10 flex flex-col sm:flex-row items-center justify-start gap-4 w-full">
                     <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>

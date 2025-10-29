@@ -12,7 +12,6 @@ export const SIDEBAR_LINKS = [
   { name: "Forum", href: "/forum", icon: Users },
   { name: "Sponsorships", href: "/sponsorships", icon: Trophy },
   { name: "Live Support", href: "/support", icon: LifeBuoy },
-  { name: "Language", href: "/language", icon: Globe },
 ]
 
 

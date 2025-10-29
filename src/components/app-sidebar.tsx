@@ -13,10 +13,49 @@ import {
 import { SIDEBAR_LINKS } from '@/lib/constants';
 import Link from 'next/link';
 import { useAuth, useUser } from '@/firebase';
-import { LogOut } from 'lucide-react';
+import { Globe, LogOut } from 'lucide-react';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { Button } from './ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from './ui/dropdown-menu';
+import { useLocale } from 'next-intl';
+import { useTransition } from 'react';
+
+export function LanguageSwitcher() {
+  const [isPending, startTransition] = useTransition();
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const onSelectChange = (nextLocale: string) => {
+    // URL without the locale
+    const newPath = pathname.startsWith(`/${locale}`) ? pathname.substring(`/${locale}`.length) : pathname;
+    startTransition(() => {
+      router.replace(`/${nextLocale}${newPath}`);
+    });
+  };
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <SidebarMenuButton
+          tooltip="Language"
+          isActive={false} // You might want to adjust this based on your app's logic
+        >
+          <Globe className="w-5 h-5" />
+          <span className='group-data-[collapsible=icon]:hidden'>Language</span>
+        </SidebarMenuButton>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56" side="right">
+        <DropdownMenuRadioGroup value={locale} onValueChange={onSelectChange}>
+          <DropdownMenuRadioItem value="en">English</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="hi">Hindi</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 
 export function AppSidebar() {
   const pathname = usePathname();
@@ -51,7 +90,7 @@ export function AppSidebar() {
             <SidebarMenuItem key={link.name}>
                 <SidebarMenuButton
                   asChild
-                  isActive={pathname.startsWith(link.href)}
+                  isActive={pathname.includes(link.href)}
                   tooltip={link.name}
                 >
                   <Link href={link.href}>
@@ -61,6 +100,9 @@ export function AppSidebar() {
                 </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
+          <SidebarMenuItem>
+             <LanguageSwitcher />
+          </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
 

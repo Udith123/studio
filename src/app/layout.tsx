@@ -9,6 +9,8 @@ import Footer from '@/components/footer';
 import MobileNav from '@/components/mobile-nav';
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
+import {NextIntlClientProvider} from 'next-intl';
+import {getMessages} from 'next-intl/server';
 
 
 export const metadata: Metadata = {
@@ -16,13 +18,17 @@ export const metadata: Metadata = {
   description: 'Show your talent. Win real rewards. Earn respect.',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
+  params: {locale}
 }: Readonly<{
   children: React.ReactNode;
+  params: {locale: string};
 }>) {
+  const messages = await getMessages();
+
   return (
-    <html lang="en" className="dark" style={{colorScheme: "dark"}}>
+    <html lang={locale} className="dark" style={{colorScheme: "dark"}}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -34,20 +40,22 @@ export default function RootLayout({
           'min-h-screen bg-background font-body antialiased'
         )}
       >
-        <FirebaseClientProvider>
-          <SidebarProvider>
-            <div className="relative flex min-h-screen">
-              <AppSidebar />
-              <SidebarInset>
-                <Header />
-                <main className="flex-1">{children}</main>
-                <Footer />
-              </SidebarInset>
-            </div>
-            <MobileNav />
-            <Toaster />
-          </SidebarProvider>
-        </FirebaseClientProvider>
+        <NextIntlClientProvider messages={messages}>
+          <FirebaseClientProvider>
+            <SidebarProvider>
+              <div className="relative flex min-h-screen">
+                <AppSidebar />
+                <SidebarInset>
+                  <Header />
+                  <main className="flex-1">{children}</main>
+                  <Footer />
+                </SidebarInset>
+              </div>
+              <MobileNav />
+              <Toaster />
+            </SidebarProvider>
+          </FirebaseClientProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
