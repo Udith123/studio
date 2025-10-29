@@ -40,7 +40,6 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function WelcomePage() {
   const categories = getCategories();
   const battles = getBattles();
-  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-gaming-illustration');
   const auth = useAuth();
 
 
@@ -67,16 +66,29 @@ export default function WelcomePage() {
             </div>
           </div>
           <div className="hidden lg:flex justify-center">
-            {heroImage && (
-                <Image
-                src={heroImage.imageUrl}
-                alt={heroImage.description}
-                width={500}
-                height={500}
-                className="rounded-xl object-contain"
-                data-ai-hint={heroImage.imageHint}
-                />
-            )}
+            <div className="grid grid-cols-2 gap-4">
+                <div className="col-span-1 row-span-2">
+                    <div className="relative h-full w-full aspect-[2/3] rounded-xl overflow-hidden shadow-lg hover:shadow-primary/20 transition-all group">
+                        <Image src="https://picsum.photos/seed/tourney/400/600" alt="Tournaments" fill className="object-cover group-hover:scale-105 transition-transform" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                        <h3 className="absolute bottom-4 left-4 text-white text-2xl font-bold font-headline">Tournaments</h3>
+                    </div>
+                </div>
+                 <div className="col-span-1">
+                    <div className="relative h-full w-full aspect-video rounded-xl overflow-hidden shadow-lg hover:shadow-primary/20 transition-all group">
+                       <Image src="https://picsum.photos/seed/1v1/400/225" alt="1 v 1 Knockouts" fill className="object-cover group-hover:scale-105 transition-transform" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                       <h3 className="absolute bottom-4 left-4 text-white text-lg font-bold font-headline">1 v 1 Knockouts</h3>
+                    </div>
+                </div>
+                 <div className="col-span-1">
+                    <div className="relative h-full w-full aspect-video rounded-xl overflow-hidden shadow-lg hover:shadow-primary/20 transition-all group">
+                        <Image src="https://picsum.photos/seed/challenge/400/225" alt="Challenges" fill className="object-cover group-hover:scale-105 transition-transform" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                        <h3 className="absolute bottom-4 left-4 text-white text-lg font-bold font-headline">Challenges</h3>
+                    </div>
+                </div>
+            </div>
           </div>
         </div>
       </section>

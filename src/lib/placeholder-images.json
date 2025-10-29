@@ -83,12 +83,6 @@
       "description": "Submission thumbnail 3",
       "imageUrl": "https://images.unsplash.com/photo-1514575110897-1253ff7b2ccb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb2JpbGUlMjBhcHB8ZW58MHx8fHwxNzYwOTU3Mzc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "mobile app"
-    },
-    {
-      "id": "hero-gaming-illustration",
-      "description": "3D gaming illustration for hero section",
-      "imageUrl": "https://images.unsplash.com/photo-1678996569798-2662baf6d452?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxnYW1pbmclMjBpbGx1c3RyYXRpb258ZW58MHx8fHwxNzYxNzUwMDIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "gaming illustration"
     }
   ]
 }
