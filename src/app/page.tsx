@@ -71,15 +71,16 @@ export default function WelcomePage() {
               <div className="flex flex-col gap-4">
                   {grandLeagueImage && (
                     <Link href="/battles" className="group">
-                      <div className="relative">
+                      <div className="relative overflow-hidden rounded-lg">
                         <Image 
                           src={grandLeagueImage.imageUrl}
                           alt={grandLeagueImage.description}
                           width={240} 
                           height={170} 
-                          className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
+                          className="shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
                           data-ai-hint={grandLeagueImage.imageHint}
                         />
+                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                          <div className="absolute bottom-4 left-4">
                             <h3 className="font-bold text-2xl text-white font-headline">Grand League</h3>
                          </div>
@@ -88,15 +89,16 @@ export default function WelcomePage() {
                   )}
                   {tournamentImage && (
                     <Link href="/battles" className="group">
-                      <div className="relative">
+                      <div className="relative overflow-hidden rounded-lg">
                         <Image 
                           src={tournamentImage.imageUrl}
                           alt={tournamentImage.description}
                           width={240} 
                           height={170} 
-                          className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
+                          className="shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
                           data-ai-hint={tournamentImage.imageHint}
                         />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                          <div className="absolute bottom-4 left-4">
                             <h3 className="font-bold text-2xl text-white font-headline">Tournaments</h3>
                          </div>
@@ -106,30 +108,32 @@ export default function WelcomePage() {
               </div>
                <div className="flex flex-col gap-4">
                     <Link href="/battles" className="group">
-                      <div className="relative">
+                      <div className="relative overflow-hidden rounded-lg">
                         {knockoutImage && <Image 
                           src={knockoutImage.imageUrl}
                           alt={knockoutImage.description}
                           width={240} 
                           height={170} 
-                          className="rounded-lg shadow-2xl shadow-red-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-destructive object-cover"
+                          className="shadow-2xl shadow-red-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-destructive object-cover"
                           data-ai-hint={knockoutImage.imageHint}
                         />}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                         <div className="absolute bottom-4 left-4">
                             <h3 className="font-bold text-2xl text-white font-headline">1v1 Knockouts</h3>
                         </div>
                       </div>
                     </Link>
                     <Link href="/battles" className="group">
-                      <div className="relative">
+                      <div className="relative overflow-hidden rounded-lg">
                         {challengesImage && <Image 
                           src={challengesImage.imageUrl}
                           alt={challengesImage.description}
                           width={240} 
                           height={170} 
-                          className="rounded-lg shadow-2xl shadow-green-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-accent object-cover"
+                          className="shadow-2xl shadow-green-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-accent object-cover"
                           data-ai-hint={challengesImage.imageHint}
                         />}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                         <div className="absolute bottom-4 left-4">
                             <h3 className="font-bold text-2xl text-white font-headline">Challenges</h3>
                          </div>
