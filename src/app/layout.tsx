@@ -7,7 +7,7 @@ import { FirebaseClientProvider } from '@/firebase';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import MobileNav from '@/components/mobile-nav';
-import { SidebarProvider } from '@/components/ui/sidebar';
+import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 
 
@@ -38,11 +38,11 @@ export default function RootLayout({
           <SidebarProvider>
             <div className="relative flex min-h-screen">
               <AppSidebar />
-              <div className="flex-1 flex flex-col">
+              <SidebarInset>
                 <Header />
                 <main className="flex-1">{children}</main>
                 <Footer />
-              </div>
+              </SidebarInset>
             </div>
             <MobileNav />
             <Toaster />
