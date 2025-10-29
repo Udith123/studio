@@ -14,7 +14,7 @@ import { CircleUser, Lock } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth, useUser } from "@/firebase";
-import { initiateEmailSignIn } from "@/firebase/non-blocking-login";
+import { initiateEmailSignIn, initiateGoogleSignIn } from "@/firebase/non-blocking-login";
 import React, { useEffect, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -103,7 +103,7 @@ function WelcomePageContent() {
                     </div>
                     <Button className="w-full font-bold" type="submit">Login</Button>
                      {error && (
-                      <p className="text-sm text-destructive text-center">{error}</p>
+                      <p className="text-sm text-white text-center">{error}</p>
                     )}
                 </form>
             </div>
