@@ -1,7 +1,9 @@
+
 import { getBattles } from '@/lib/mock-data';
 import BattleCard from '@/components/battle-card';
 import {
   Card,
+  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
