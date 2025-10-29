@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "User": {
@@ -13,9 +14,16 @@
         "wins": { "type": "number", "description": "The number of battles the user has won." },
         "level": { "type": "string", "description": "The user's level (e.g., Bronze, Silver, Gold)." },
         "badges": { "type": "array", "description": "An array of badge IDs the user has earned.", "items": { "type": "string" } },
-        "joinedDate": { "type": "string", "description": "The date and time the user joined the platform.", "format": "date-time" }
+        "joinedDate": { "type": "string", "description": "The date and time the user joined the platform.", "format": "date-time" },
+        "onboardingCompleted": { "type": "boolean", "description": "Whether the user has completed the onboarding flow." },
+        "location": { "type": "string", "description": "The user's city and state." },
+        "country": { "type": "string", "description": "The user's country code." },
+        "panCard": { "type": "string", "description": "The user's PAN card number (if in India)." },
+        "age": { "type": "number", "description": "The user's age." },
+        "gender": { "type": "string", "description": "The user's gender." },
+        "pincode": { "type": "string", "description": "The user's postal code." }
       },
-      "required": ["id", "name", "email", "xp", "wins", "level", "joinedDate"]
+      "required": ["id", "name", "email", "xp", "wins", "level", "joinedDate", "onboardingCompleted"]
     },
     "Wallet": {
       "$schema": "http://json-schema.org/draft-07/schema#",

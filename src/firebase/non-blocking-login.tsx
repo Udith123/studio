@@ -1,3 +1,4 @@
+
 'use client';
 import {
   Auth,
@@ -43,7 +44,10 @@ export async function initiateEmailSignUp(authInstance: Auth, name: string, emai
         onboardingCompleted: false,
         location: '',
         country: '',
-        panCard: ''
+        panCard: '',
+        age: null,
+        gender: 'prefer-not-to-say',
+        pincode: '',
     });
 
     // Create wallet document in 'users/{userId}/wallet' subcollection
@@ -115,7 +119,10 @@ export function initiateGoogleSignIn(authInstance: Auth): void {
                 onboardingCompleted: false,
                 location: '',
                 country: '',
-                panCard: ''
+                panCard: '',
+                age: null,
+                gender: 'prefer-not-to-say',
+                pincode: '',
             });
 
             // Create wallet document in 'users/{userId}/wallet' subcollection
