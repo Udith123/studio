@@ -118,7 +118,7 @@ export default function Header() {
                     <Link href="/">Login</Link>
                   </Button>
                   <Button asChild>
-                    <Link href="/signup">Sign Up</Link>
+                    <Link href="/signup">Register</Link>
                   </Button>
                 </div>
               )

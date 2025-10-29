@@ -128,7 +128,7 @@ function WelcomePageContent() {
                 <p className="text-sm mt-8 text-white/70">
                     Not a member?{" "}
                     <Link href="/signup" className="underline underline-offset-2 font-bold text-accent hover:text-white">
-                        Sign up now
+                        Register now
                     </Link>
                 </p>
             </div>
