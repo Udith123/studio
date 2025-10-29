@@ -81,8 +81,8 @@ export default function WelcomePage() {
                     <Image 
                       src={tournamentImage.imageUrl} 
                       alt={tournamentImage.description} 
-                      width={280} 
-                      height={416} 
+                      width={240} 
+                      height={356} 
                       className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
                       data-ai-hint={tournamentImage.imageHint}
                     />
@@ -99,8 +99,8 @@ export default function WelcomePage() {
                         <Image 
                           src={knockoutImage.imageUrl} 
                           alt={knockoutImage.description} 
-                          width={280} 
-                          height={200} 
+                          width={240} 
+                          height={170} 
                           className="rounded-lg shadow-2xl shadow-red-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-destructive object-cover"
                           data-ai-hint={knockoutImage.imageHint}
                         />
@@ -116,8 +116,8 @@ export default function WelcomePage() {
                         <Image 
                           src={challengesImage.imageUrl} 
                           alt={challengesImage.description} 
-                          width={280} 
-                          height={200} 
+                          width={240} 
+                          height={170} 
                           className="rounded-lg shadow-2xl shadow-green-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-accent object-cover"
                           data-ai-hint={challengesImage.imageHint}
                         />
