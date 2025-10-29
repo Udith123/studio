@@ -4,12 +4,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MOBILE_NAV_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { useUser } from "@/firebase";
 
 export default function MobileNav() {
   const pathname = usePathname();
+  const { user, isUserLoading } = useUser();
 
-  // Hide on auth pages
-  if (pathname.startsWith("/login") || pathname.startsWith("/signup")) {
+  // Hide on auth pages if user is not logged in
+  if (!user && !isUserLoading && (pathname === "/" || pathname.startsWith("/signup") || pathname.startsWith("/onboarding"))) {
+    return null;
+  }
+
+  // Hide nav if user is not authenticated on any page except the login/signup
+  if (!user) {
     return null;
   }
 
@@ -17,7 +24,7 @@ export default function MobileNav() {
     <nav className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-background border-t z-50">
       <div className="flex justify-around items-center h-full">
         {MOBILE_NAV_LINKS.map((link) => {
-          const isActive = (pathname === "/" && link.href === "/") || (pathname.startsWith(link.href) && link.href !== "/");
+          const isActive = pathname.startsWith(link.href);
           return (
             <Link
               key={link.name}

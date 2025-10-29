@@ -48,37 +48,37 @@ export default function Header() {
   }
 
   const isAuthenticated = !isUserLoading && !!user;
-  const links = isAuthenticated ? NAV_LINKS : [];
+  const navLinks = NAV_LINKS;
 
-  // Hide header on auth pages like /login and /signup
-  if (pathname === "/" || pathname.startsWith("/signup") || pathname.startsWith("/onboarding")) {
-    return null;
-  }
+  // Hide nav links on auth pages, but show the header
+  const hideNav = pathname === "/" || pathname.startsWith("/signup") || pathname.startsWith("/onboarding");
 
-  const showCompletionBanner = isAuthenticated && userProfile && !userProfile.onboardingCompleted;
+  const showCompletionBanner = isAuthenticated && userProfile && profileCompletion < 100;
 
   return (
     <>
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center">
           <Logo />
-          <nav className="hidden md:flex items-center space-x-6 ml-10">
-            {links.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={cn(
-                  "relative text-sm font-medium transition-colors hover:text-primary",
-                  pathname === link.href ? "text-primary" : "text-muted-foreground"
-                )}
-              >
-                {link.name}
-                {pathname === link.href && (
-                    <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-accent rounded-full" />
-                )}
-              </Link>
-            ))}
-          </nav>
+          {!hideNav && (
+            <nav className="hidden md:flex items-center space-x-6 ml-10">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={cn(
+                    "relative text-sm font-medium transition-colors hover:text-primary",
+                    pathname === link.href ? "text-primary" : "text-muted-foreground"
+                  )}
+                >
+                  {link.name}
+                  {pathname === link.href && (
+                      <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-accent rounded-full" />
+                  )}
+                </Link>
+              ))}
+            </nav>
+          )}
 
           <div className="flex flex-1 items-center justify-end space-x-4">
             {isAuthenticated ? (
@@ -134,7 +134,7 @@ export default function Header() {
                   <SheetContent side="right">
                       <nav className="grid gap-6 text-lg font-medium mt-8">
                           <Logo />
-                          {links.map((link) => (
+                          {navLinks.map((link) => (
                               <Link key={link.href} href={link.href} className="text-muted-foreground hover:text-foreground">
                                   {link.name}
                               </Link>
@@ -173,5 +173,3 @@ export default function Header() {
     </>
   );
 }
-
-    
