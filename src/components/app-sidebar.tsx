@@ -35,22 +35,24 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader className="flex items-center justify-between p-2 gap-2">
+      <SidebarHeader className="flex items-center p-2 gap-2">
         {/* Mobile trigger - shown only on mobile */}
         <SidebarTrigger className="md:hidden" />
         
-        {/* Container for Trending/Win Big, hidden when sidebar is collapsed */}
-        <div className="flex-1 flex items-center gap-2 group-data-[collapsible=icon]:hidden">
-            <Button variant="outline" asChild className="justify-center flex-1">
-                <Link href="#">Trending</Link>
-            </Button>
-            <Button variant="outline" asChild className="justify-center flex-1">
-                <Link href="#">Win Big</Link>
-            </Button>
-        </div>
+        <div className="flex-1 items-center gap-2 hidden md:flex group-data-[collapsible=icon]:justify-center">
+            {/* Desktop toggle button */}
+            <SidebarTrigger className="hidden md:flex" />
 
-        {/* Desktop toggle button, hidden on mobile */}
-        <SidebarTrigger className="hidden md:flex" />
+            {/* Container for Trending/Win Big, hidden when sidebar is collapsed */}
+            <div className="flex-1 flex items-center gap-2 group-data-[collapsible=icon]:hidden">
+                <Button variant="outline" asChild className="justify-center flex-1">
+                    <Link href="#">Trending</Link>
+                </Button>
+                <Button variant="outline" asChild className="justify-center flex-1">
+                    <Link href="#">Win Big</Link>
+                </Button>
+            </div>
+        </div>
       </SidebarHeader>
       <SidebarContent className="mt-8">
         <SidebarMenu>
