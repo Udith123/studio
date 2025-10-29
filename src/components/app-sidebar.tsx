@@ -9,7 +9,6 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { SIDEBAR_LINKS } from '@/lib/constants';
 import Link from 'next/link';
@@ -36,11 +35,8 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="flex items-center p-2 gap-2">
-        {/* Mobile trigger - shown only on mobile */}
-        <SidebarTrigger className="md:hidden" />
-        
         {/* Container for Trending/Win Big, hidden when sidebar is collapsed */}
-        <div className="flex-1 flex items-center gap-2 group-data-[collapsible=icon]:hidden">
+        <div className="flex items-center gap-2 group-data-[collapsible=icon]:hidden">
             <Button variant="outline" asChild className="justify-center flex-1">
                 <Link href="#">Trending</Link>
             </Button>
