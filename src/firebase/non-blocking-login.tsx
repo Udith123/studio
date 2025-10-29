@@ -7,6 +7,7 @@ import {
   signInWithPopup,
   GoogleAuthProvider,
   getAdditionalUserInfo,
+  updateProfile,
 } from 'firebase/auth';
 import { getFirestore, doc, setDoc, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { initializeFirebase } from '@/firebase';
@@ -20,6 +21,9 @@ export function initiateAnonymousSignIn(authInstance: Auth): void {
 export async function initiateEmailSignUp(authInstance: Auth, name: string, email: string, password: string) {
     const userCredential = await createUserWithEmailAndPassword(authInstance, email, password);
     const user = userCredential.user;
+
+    // Update Firebase Auth profile
+    await updateProfile(user, { displayName: name });
     
     const { firestore } = initializeFirebase();
     const batch = writeBatch(firestore);
@@ -35,6 +39,7 @@ export async function initiateEmailSignUp(authInstance: Auth, name: string, emai
         level: 'Bronze',
         badges: [],
         joinedDate: serverTimestamp(),
+        onboardingCompleted: false, // New field
     });
 
     // Create wallet document in 'users/{userId}/wallet' subcollection
@@ -77,6 +82,7 @@ export function initiateGoogleSignIn(authInstance: Auth): void {
                 level: 'Bronze',
                 badges: [],
                 joinedDate: serverTimestamp(),
+                onboardingCompleted: false, // New field
             });
 
             // Create wallet document in 'users/{userId}/wallet' subcollection
