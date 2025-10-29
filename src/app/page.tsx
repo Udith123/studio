@@ -16,6 +16,7 @@ import { useRouter } from "next/navigation";
 import { useAuth, useUser } from "@/firebase";
 import { initiateEmailSignIn, initiateGoogleSignIn } from "@/firebase/non-blocking-login";
 import React, { useEffect } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -28,15 +29,25 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
 function WelcomePageContent() {
   const router = useRouter();
   const auth = useAuth();
+  const { toast } = useToast();
  
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     const form = e.target as HTMLFormElement;
     const email = (form.elements.namedItem("email") as HTMLInputElement).value;
     const password = (form.elements.namedItem("password") as HTMLInputElement).value;
 
     if (auth) {
-      initiateEmailSignIn(auth, email, password);
+      try {
+        await initiateEmailSignIn(auth, email, password);
+        // Successful login is handled by the useUser hook redirect
+      } catch (error: any) {
+        toast({
+          variant: "destructive",
+          title: "Login Failed",
+          description: error.message || "An unexpected error occurred.",
+        });
+      }
     }
   };
 
@@ -127,28 +138,18 @@ function WelcomePageContent() {
   );
 }
 
-function AuthRedirector() {
-  const { user } = useUser();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (user) {
-      router.push('/dashboard');
-    }
-  }, [user, router]);
-
-  return (
-    <div className="flex justify-center items-center h-screen">
-      <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-primary"></div>
-    </div>
-  );
-}
-
 
 export default function WelcomePage() {
   const { user, isUserLoading } = useUser();
+  const router = useRouter();
 
-  if (isUserLoading) {
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading || user) {
      return (
       <div className="flex justify-center items-center h-screen">
         <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-primary"></div>
@@ -156,11 +157,6 @@ export default function WelcomePage() {
     );
   }
 
-  if (user) {
-    // User is logged in, let the redirector handle the logic
-    return <AuthRedirector />;
-  }
-
-  // No user, show the login/signup page
+  // No user, and not loading, show the login page
   return <WelcomePageContent />;
 }

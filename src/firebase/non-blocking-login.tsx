@@ -8,6 +8,7 @@ import {
   GoogleAuthProvider,
   getAdditionalUserInfo,
   updateProfile,
+  type UserCredential
 } from 'firebase/auth';
 import { getFirestore, doc, setDoc, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { initializeFirebase } from '@/firebase';
@@ -39,6 +40,10 @@ export async function initiateEmailSignUp(authInstance: Auth, name: string, emai
         level: 'Bronze',
         badges: [],
         joinedDate: serverTimestamp(),
+        onboardingCompleted: false,
+        location: '',
+        country: '',
+        panCard: ''
     });
 
     // Create wallet document in 'users/{userId}/wallet' subcollection
@@ -54,9 +59,35 @@ export async function initiateEmailSignUp(authInstance: Auth, name: string, emai
 }
 
 
-/** Initiate email/password sign-in (non-blocking). */
-export function initiateEmailSignIn(authInstance: Auth, email: string, password: string): void {
-  signInWithEmailAndPassword(authInstance, email, password);
+/** Initiate email/password sign-in (blocking to allow for error handling). */
+export async function initiateEmailSignIn(authInstance: Auth, email: string, password: string): Promise<UserCredential> {
+  try {
+    return await signInWithEmailAndPassword(authInstance, email, password);
+  } catch (error: any) {
+    let userFriendlyMessage = "An unexpected error occurred. Please try again.";
+    switch (error.code) {
+      case 'auth/user-not-found':
+        userFriendlyMessage = "No account found with this email address.";
+        break;
+      case 'auth/wrong-password':
+        userFriendlyMessage = "Incorrect password. Please try again.";
+        break;
+      case 'auth/invalid-email':
+        userFriendlyMessage = "The email address is not valid.";
+        break;
+       case 'auth/invalid-credential':
+        userFriendlyMessage = "Incorrect email or password. Please try again.";
+        break;
+      case 'auth/user-disabled':
+        userFriendlyMessage = "This account has been disabled.";
+        break;
+      default:
+        // Keep the generic message for other errors
+        break;
+    }
+    // Re-throw a new error with a user-friendly message
+    throw new Error(userFriendlyMessage);
+  }
 }
 
 /** Initiate Google sign-in and create user profile if new. */
@@ -81,6 +112,10 @@ export function initiateGoogleSignIn(authInstance: Auth): void {
                 level: 'Bronze',
                 badges: [],
                 joinedDate: serverTimestamp(),
+                onboardingCompleted: false,
+                location: '',
+                country: '',
+                panCard: ''
             });
 
             // Create wallet document in 'users/{userId}/wallet' subcollection
