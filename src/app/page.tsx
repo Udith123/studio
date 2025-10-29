@@ -70,9 +70,9 @@ export default function WelcomePage() {
                     href={mode.href}
                     className="group"
                   >
-                    <div className="bg-card rounded-lg flex items-center justify-center p-4 h-24 border-2 border-border group-hover:border-primary transition-colors">
+                    <div className="relative bg-card rounded-lg flex items-center justify-center p-4 h-24 border-2 border-border group-hover:border-primary transition-colors overflow-hidden">
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                      <h3 className="font-bold text-2xl text-center text-white font-headline relative z-10">
+                      <h3 className="font-bold text-2xl text-center text-white font-headline relative z-10 transition-colors group-hover:text-primary">
                         {mode.name}
                       </h3>
                     </div>
