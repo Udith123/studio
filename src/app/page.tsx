@@ -17,6 +17,8 @@ import { getCategories, getBattles } from "@/lib/mock-data";
 import Image from "next/image";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useAuth } from "@/firebase";
+import { initiateGoogleSignIn } from "@/firebase/non-blocking-login";
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -34,29 +36,13 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
   )
 }
 
-function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-        </svg>
-    )
-}
-
-function TwitterIcon(props: React.SVGProps<SVGSVGElement>) {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-             <path d="M22 4s-.7 2.1-2 3.4c1.6 1.4 2.8 3.2 3 5.2-1.4 1-2.8.5-3.8-.5-1.4-.4-3.4-1.2-5.1-1.2-1.6 0-3.2.3-4.6.8-2.6.9-4.9 2.9-6.3 5.7.8-1.1 1.3-2.5 1.3-4 0-1.2-.4-2.3-1.1-3.2-1-.9-2.7-.4-4.2-1.2.9-.6 1.6-1.5 1.9-2.8.2-1-1.1-1.8-1.1-3.1 0-1.1.7-2.2 1.8-2.7.8.2 1.5.7 2 1.4.3.4.7.7 1.1.9.4.2.9.3 1.3.3.5 0 1-.1 1.5-.2C6.6 4.3 9.4 4 12.1 4c2.8 0 5.4.3 7.8.8 1.1.2 2.1.4 3.1.2z"/>
-        </svg>
-    )
-}
-
-
 export default function WelcomePage() {
   const categories = getCategories();
   const battles = getBattles();
   const tournamentImage = PlaceHolderImages.find(p => p.id === 'hero-image-tournaments');
   const challengesImage = PlaceHolderImages.find(p => p.id === 'hero-image-challenges');
   const knockoutImage = PlaceHolderImages.find(p => p.id === 'hero-image-knockout');
+  const auth = useAuth();
 
 
   return (
@@ -75,24 +61,10 @@ export default function WelcomePage() {
               <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>
                 <Link href="/signup">Register</Link>
               </Button>
-              <Button variant="outline" size="lg" className="w-full sm:w-auto">
+              <Button variant="outline" size="lg" className="w-full sm:w-auto" onClick={() => auth && initiateGoogleSignIn(auth)}>
                 <GoogleIcon className="mr-2 h-5 w-5" />
                 Sign in with Google
               </Button>
-            </div>
-            <div className="mt-6 flex items-center justify-center lg:justify-start gap-3">
-                <p className="text-sm text-muted-foreground">Or sign up with</p>
-                <div className="flex items-center gap-3">
-                    <Button variant="outline" size="icon" className="rounded-full">
-                        <GoogleIcon className="h-5 w-5" />
-                    </Button>
-                    <Button variant="outline" size="icon" className="rounded-full">
-                        <FacebookIcon className="h-5 w-5" />
-                    </Button>
-                    <Button variant="outline" size="icon" className="rounded-full">
-                        <TwitterIcon className="h-5 w-5" />
-                    </Button>
-                </div>
             </div>
           </div>
           <div className="hidden lg:grid grid-cols-2 gap-4">
