@@ -11,17 +11,18 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 import Logo from '@/components/logo';
-import { NAV_LINKS } from '@/lib/constants';
+import { SIDEBAR_LINKS } from '@/lib/constants';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useUser } from '@/firebase';
+import { Button } from './ui/button';
+import { LogOut } from 'lucide-react';
 
 export function AppSidebar() {
   const pathname = usePathname();
   const { user, isUserLoading } = useUser();
 
-  // Hide sidebar on auth pages OR if user is not logged in
-  const hideSidebar = !user || isUserLoading || pathname === "/" || pathname.startsWith("/signup") || pathname.startsWith("/onboarding");
+  const hideSidebar = pathname === "/" || pathname.startsWith("/signup");
   
   if (hideSidebar) return null;
 
@@ -29,14 +30,13 @@ export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader className="flex items-center justify-between">
-        <Logo />
-        <div className="hidden md:block">
+        <div className="md:hidden">
             <SidebarTrigger />
         </div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
-          {NAV_LINKS.map((link) => (
+          {SIDEBAR_LINKS.map((link) => (
             <SidebarMenuItem key={link.name}>
               <Link href={link.href} passHref legacyBehavior>
                 <SidebarMenuButton
@@ -52,6 +52,18 @@ export function AppSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
+      { user && (
+        <SidebarContent className="!flex-initial mt-auto">
+            <SidebarMenu>
+                 <SidebarMenuItem>
+                    <SidebarMenuButton tooltip="Logout">
+                        <LogOut className="w-5 h-5" />
+                        <span className="group-data-[collapsible=icon]:hidden">Logout</span>
+                    </SidebarMenuButton>
+                 </SidebarMenuItem>
+            </SidebarMenu>
+        </SidebarContent>
+      )}
     </Sidebar>
   );
 }

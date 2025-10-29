@@ -2,40 +2,18 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { cn, calculateProfileCompletion } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { LogOut, AlertCircle, ArrowRight } from "lucide-react";
-import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from "@/firebase";
+import { useAuth, useUser } from "@/firebase";
 import { signOut } from "firebase/auth";
-import { doc } from 'firebase/firestore';
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Progress } from "@/components/ui/progress";
-import { SidebarTrigger } from "./ui/sidebar";
+import Logo from "./logo";
+import { NAV_LINKS } from "@/lib/constants";
 
 export default function Header() {
   const pathname = usePathname();
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
   const router = useRouter();
-  const firestore = useFirestore();
-
-  const userDocRef = useMemoFirebase(() => {
-    if (!firestore || !user) return null;
-    return doc(firestore, 'users', user.uid);
-  }, [firestore, user]);
-
-  const { data: userProfile } = useDoc(userDocRef);
-
-  const profileCompletion = userProfile ? calculateProfileCompletion(userProfile) : 0;
 
   const handleLogout = () => {
     if (auth) {
@@ -46,85 +24,35 @@ export default function Header() {
   }
 
   const isAuthenticated = !isUserLoading && !!user;
-  const showCompletionBanner = isAuthenticated && userProfile && profileCompletion < 100;
 
   return (
-    <>
-      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-14 items-center">
-          <div className="md:hidden">
-            <SidebarTrigger />
-          </div>
-          <div className="flex flex-1 items-center justify-end space-x-4">
-            {isAuthenticated ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                    <Avatar className="h-9 w-9">
-                      {user.photoURL && <AvatarImage src={user.photoURL} alt={user.displayName || 'User'} />}
-                      <AvatarFallback>{user.displayName?.charAt(0).toUpperCase() || 'U'}</AvatarFallback>
-                    </Avatar>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56" align="end" forceMount>
-                  <DropdownMenuLabel className="font-normal">
-                    <div className="flex flex-col space-y-1">
-                      <p className="text-sm font-medium leading-none">{user.displayName}</p>
-                      <p className="text-xs leading-none text-muted-foreground">
-                        {user.email}
-                      </p>
-                    </div>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem asChild><Link href="/profile">Profile</Link></DropdownMenuItem>
-                  <DropdownMenuItem asChild><Link href="/wallet">Wallet</Link></DropdownMenuItem>
-                  <DropdownMenuItem asChild><Link href="/admin">Admin</Link></DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleLogout}>
-                    <LogOut className="mr-2 h-4 w-4" />
-                    <span>Log out</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              !isUserLoading && (
-                <div className="flex items-center space-x-2">
-                  <Button asChild variant="ghost">
-                    <Link href="/">Login</Link>
-                  </Button>
-                  <Button asChild>
-                    <Link href="/signup">Register</Link>
-                  </Button>
-                </div>
-              )
-            )}
-          </div>
+    <header className="sticky top-0 z-40 w-full border-b border-border/50 bg-background/80 backdrop-blur-sm">
+      <div className="container flex h-16 items-center">
+        <Logo />
+        <nav className="hidden md:flex flex-1 items-center justify-center gap-4">
+          {NAV_LINKS.map(link => (
+            <Button key={link.name} variant={pathname.startsWith(link.href) ? "secondary" : "ghost"} asChild>
+                <Link href={link.href}>{link.name}</Link>
+            </Button>
+          ))}
+        </nav>
+        <div className="flex flex-1 items-center justify-end space-x-2">
+          {isAuthenticated ? (
+            <Button onClick={handleLogout} variant="outline" className="shadow-[0_0_10px_theme(colors.primary)] hover:shadow-[0_0_20px_theme(colors.primary)] transition-shadow">Logout</Button>
+          ) : (
+            !isUserLoading && (
+              <>
+                <Button asChild variant="ghost">
+                  <Link href="/">Login</Link>
+                </Button>
+                <Button asChild className="shadow-[0_0_10px_theme(colors.primary)] hover:shadow-[0_0_20px_theme(colors.primary)] transition-shadow">
+                  <Link href="/signup">Register</Link>
+                </Button>
+              </>
+            )
+          )}
         </div>
-      </header>
-      {showCompletionBanner && (
-        <Alert className="container mx-auto my-4 max-w-4xl border-accent">
-            <AlertCircle className="h-4 w-4 text-accent" />
-            <div className="flex items-center justify-between">
-                <div>
-                    <AlertTitle className="font-bold">Complete Your Profile!</AlertTitle>
-                    <AlertDescription>
-                        You're almost there. Finish your profile to get the full Skiller experience.
-                    </AlertDescription>
-                </div>
-                <div className="flex items-center gap-4">
-                    <div className="w-32">
-                        <Progress value={profileCompletion} className="h-2" />
-                        <p className="text-xs text-right text-muted-foreground mt-1">{profileCompletion}% complete</p>
-                    </div>
-                    <Button asChild size="sm">
-                        <Link href="/onboarding">
-                            Continue <ArrowRight className="w-4 h-4 ml-2" />
-                        </Link>
-                    </Button>
-                </div>
-            </div>
-        </Alert>
-      )}
-    </>
+      </div>
+    </header>
   );
 }
