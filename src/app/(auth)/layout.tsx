@@ -13,7 +13,6 @@ export default function AuthLayout({
         ></div>
       <div className="relative z-10 w-full max-w-sm">
         <div className="mb-8 text-center">
-            <Logo className="text-white" />
         </div>
         {children}
       </div>
