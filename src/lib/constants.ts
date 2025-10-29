@@ -1,10 +1,7 @@
 
 import { Home, Compass, Trophy, Wallet, User, Swords, LayoutDashboard, Gift, Users, Star, MessageSquare, Globe, LifeBuoy } from "lucide-react";
 
-export const NAV_LINKS = [
-  { name: "Tournaments", href: "/battles", icon: Trophy },
-  { name: "Challenges", href: "/challenges", icon: Swords },
-];
+export const NAV_LINKS: { name: string; href: string; icon: any; }[] = [];
 
 export const SIDEBAR_LINKS = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
