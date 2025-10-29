@@ -48,6 +48,8 @@ export default function WelcomePage() {
   const battles = getBattles();
   const tournamentImage = PlaceHolderImages.find(p => p.id === 'hero-image-tournaments');
   const challengesImage = PlaceHolderImages.find(p => p.id === 'hero-image-challenges');
+  const knockoutImage = PlaceHolderImages.find(p => p.id === 'hero-image-knockout');
+
 
   return (
     <div className="w-full">
@@ -80,8 +82,8 @@ export default function WelcomePage() {
                       src={tournamentImage.imageUrl} 
                       alt={tournamentImage.description} 
                       width={280} 
-                      height={280} 
-                      className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary"
+                      height={428} 
+                      className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
                       data-ai-hint={tournamentImage.imageHint}
                     />
                      <div className="absolute bottom-4 left-4">
@@ -90,23 +92,42 @@ export default function WelcomePage() {
                   </div>
                 </Link>
               )}
-              {challengesImage && (
-                <Link href="/battles" className="group">
-                  <div className="relative">
-                    <Image 
-                      src={challengesImage.imageUrl} 
-                      alt={challengesImage.description} 
-                      width={280} 
-                      height={280} 
-                      className="rounded-lg shadow-2xl shadow-green-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-accent"
-                      data-ai-hint={challengesImage.imageHint}
-                    />
-                    <div className="absolute bottom-4 left-4">
-                        <h3 className="font-bold text-2xl text-white font-headline">Challenges</h3>
-                     </div>
-                  </div>
-                </Link>
-              )}
+               <div className="flex flex-col gap-4">
+                 {knockoutImage && (
+                    <Link href="/battles" className="group">
+                      <div className="relative">
+                        <Image 
+                          src={knockoutImage.imageUrl} 
+                          alt={knockoutImage.description} 
+                          width={280} 
+                          height={200} 
+                          className="rounded-lg shadow-2xl shadow-red-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-destructive object-cover"
+                          data-ai-hint={knockoutImage.imageHint}
+                        />
+                        <div className="absolute bottom-4 left-4">
+                            <h3 className="font-bold text-2xl text-white font-headline">1v1 Knockouts</h3>
+                        </div>
+                      </div>
+                    </Link>
+                  )}
+                  {challengesImage && (
+                    <Link href="/battles" className="group">
+                      <div className="relative">
+                        <Image 
+                          src={challengesImage.imageUrl} 
+                          alt={challengesImage.description} 
+                          width={280} 
+                          height={200} 
+                          className="rounded-lg shadow-2xl shadow-green-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-accent object-cover"
+                          data-ai-hint={challengesImage.imageHint}
+                        />
+                        <div className="absolute bottom-4 left-4">
+                            <h3 className="font-bold text-2xl text-white font-headline">Challenges</h3>
+                         </div>
+                      </div>
+                    </Link>
+                  )}
+              </div>
             </div>
         </div>
       </section>

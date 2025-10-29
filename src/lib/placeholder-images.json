@@ -95,6 +95,12 @@
       "description": "Challenges hero image",
       "imageUrl": "https://images.unsplash.com/photo-1696482157021-d8ce299fcb39?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaGFsbGVuZ2UlMjBvYnN0YWNsZXxlbnwwfHx8fDE3NjE3NTA3MDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "challenge obstacle"
+    },
+    {
+      "id": "hero-image-knockout",
+      "description": "1v1 Knockouts hero image",
+      "imageUrl": "https://images.unsplash.com/photo-1542751371-adc38448a05e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlc3BvcnRzJTIwY29tcGV0aXRpb258ZW58MHx8fHwxNzYxNzU5MzIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "esports competition"
     }
   ]
 }
