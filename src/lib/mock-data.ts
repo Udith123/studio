@@ -13,6 +13,7 @@ const users: User[] = [
     level: 'Gold',
     badges: ['Top Designer', 'Creative Mind'],
     joinedDate: '2024-01-10',
+    cashEarned: 15000,
   },
   {
     id: 'user-2',
@@ -25,6 +26,7 @@ const users: User[] = [
     level: 'Gold',
     badges: ['Pixel Perfect', 'Prolific Coder'],
     joinedDate: '2024-02-20',
+    cashEarned: 12500,
   },
   {
     id: 'user-3',
@@ -37,6 +39,7 @@ const users: User[] = [
     level: 'Silver',
     badges: ['Rhythm King'],
     joinedDate: '2024-03-05',
+    cashEarned: 7800,
   },
   {
     id: 'user-4',
@@ -49,6 +52,7 @@ const users: User[] = [
     level: 'Silver',
     badges: ['Video Virtuoso'],
     joinedDate: '2024-04-15',
+    cashEarned: 5200,
   },
    {
     id: 'user-5',
@@ -61,6 +65,7 @@ const users: User[] = [
     level: 'Bronze',
     badges: ['Wordsworth'],
     joinedDate: '2024-05-01',
+    cashEarned: 2300,
   },
 ];
 

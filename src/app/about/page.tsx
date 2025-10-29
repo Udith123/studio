@@ -60,6 +60,7 @@ export default function AboutPage() {
                         <TableHead className="w-[80px]">Rank</TableHead>
                         <TableHead>User</TableHead>
                         <TableHead className="text-right">XP</TableHead>
+                        <TableHead className="text-right">Cash Earned</TableHead>
                         <TableHead>Level</TableHead>
                     </TableRow>
                 </TableHeader>
@@ -81,6 +82,9 @@ export default function AboutPage() {
                     <TableCell className="text-right font-medium flex items-center justify-end gap-1">
                         <Gem className="w-4 h-4 text-blue-400"/>
                         {user.xp.toLocaleString()}
+                    </TableCell>
+                     <TableCell className="text-right font-medium">
+                       ₹{user.cashEarned.toLocaleString()}
                     </TableCell>
                     <TableCell>
                       <Badge variant="secondary">{user.level}</Badge>

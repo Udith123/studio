@@ -67,6 +67,7 @@ export default function LeaderboardPage() {
                     <TableHead>User</TableHead>
                     <TableHead className="text-right">XP</TableHead>
                     <TableHead className="text-right">Wins</TableHead>
+                    <TableHead className="text-right">Cash Earned</TableHead>
                     <TableHead>Badges</TableHead>
                 </TableRow>
                 </TableHeader>
@@ -93,6 +94,9 @@ export default function LeaderboardPage() {
                     <TableCell className="text-right font-medium flex items-center justify-end gap-1">
                         <Trophy className="w-4 h-4 text-amber-400"/>
                         {user.wins}
+                    </TableCell>
+                    <TableCell className="text-right font-medium">
+                        ₹{user.cashEarned.toLocaleString()}
                     </TableCell>
                     <TableCell>
                         <div className="flex flex-wrap gap-1">

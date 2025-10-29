@@ -9,6 +9,7 @@ export type User = {
   level: string;
   badges: string[];
   joinedDate: string;
+  cashEarned: number;
 };
 
 export type Wallet = {
