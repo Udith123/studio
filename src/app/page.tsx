@@ -4,7 +4,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Search, Users, Trophy, ChevronRight, ChevronLeft } from "lucide-react";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import {
   Select,
@@ -16,6 +16,7 @@ import {
 import { getCategories, getBattles } from "@/lib/mock-data";
 import Image from "next/image";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -45,35 +46,50 @@ function TwitterIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function WelcomePage() {
   const categories = getCategories();
   const battles = getBattles();
+  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-image-1');
 
   return (
     <div className="flex flex-col items-center w-full">
       {/* Main Hero Section */}
-      <section className="text-center py-16 md:py-24 w-full px-4 md:px-6 flex justify-center">
-        <div className="container">
-          <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
-            Your Skill, Your Fortune
-          </h1>
-          <p className="mt-6 text-lg max-w-2xl mx-auto text-muted-foreground">
-            Join the ultimate skill-based gaming arena. Compete in challenges, win big, and prove you're the best.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>
-                <Link href="/signup">Register</Link>
-              </Button>
-              <div className="flex items-center gap-3">
-                <Button variant="outline" size="icon" className="rounded-full"><FacebookIcon /></Button>
-                <Button variant="outline" size="icon" className="rounded-full"><GoogleIcon /></Button>
-                <Button variant="outline" size="icon" className="rounded-full"><TwitterIcon /></Button>
+      <section className="w-full py-16 md:py-24">
+        <div className="container grid lg:grid-cols-2 gap-12 items-center">
+            <div className="flex flex-col items-start text-left">
+                <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
+                    Your Skill, Your Fortune
+                </h1>
+                <p className="mt-6 text-lg max-w-xl text-muted-foreground">
+                    Join the ultimate skill-based gaming arena. Compete in challenges, win big, and prove you're the best.
+                </p>
+                <div className="mt-10 flex flex-col sm:flex-row items-center justify-start gap-4 w-full">
+                    <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>
+                        <Link href="/signup">Register</Link>
+                    </Button>
+                    <div className="flex items-center gap-3">
+                        <Button variant="outline" size="icon" className="rounded-full"><FacebookIcon /></Button>
+                        <Button variant="outline" size="icon" className="rounded-full"><GoogleIcon /></Button>
+                        <Button variant="outline" size="icon" className="rounded-full"><TwitterIcon /></Button>
+                    </div>
+                </div>
+            </div>
+            {heroImage && (
+              <div className="flex items-center justify-center">
+                <Image 
+                  src={heroImage.imageUrl} 
+                  alt={heroImage.description} 
+                  width={600} 
+                  height={600} 
+                  className="rounded-full shadow-2xl shadow-blue-500/20"
+                  data-ai-hint={heroImage.imageHint}
+                />
               </div>
-          </div>
+            )}
         </div>
       </section>
 
       {/* Search Bar Section */}
       <section className="w-full mb-24 px-4 md:px-6">
-        <div className="container">
-          <div className="flex flex-col md:flex-row gap-2 bg-card p-2 rounded-lg border border-border">
+        <div className="container max-w-3xl">
+          <div className="flex flex-col md:flex-row gap-2 bg-card p-2 rounded-lg border border-border shadow-lg shadow-black/20">
                <Select>
                   <SelectTrigger className="md:w-[200px] bg-muted border-0">
                       <SelectValue placeholder="All Categories" />
