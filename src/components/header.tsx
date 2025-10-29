@@ -2,9 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { NAV_LINKS } from "@/lib/constants";
 import { cn, calculateProfileCompletion } from "@/lib/utils";
-import Logo from "./logo";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import {
@@ -15,8 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
-import { Menu, LogOut, AlertCircle, ArrowRight } from "lucide-react";
+import { LogOut, AlertCircle, ArrowRight } from "lucide-react";
 import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from "@/firebase";
 import { signOut } from "firebase/auth";
 import { doc } from 'firebase/firestore';
@@ -49,22 +46,15 @@ export default function Header() {
   }
 
   const isAuthenticated = !isUserLoading && !!user;
-  const navLinks = NAV_LINKS;
-
   const showCompletionBanner = isAuthenticated && userProfile && profileCompletion < 100;
-
-  const hideHeader = !isAuthenticated && (pathname === "/" || pathname.startsWith("/signup"));
-
-  if (hideHeader) return null;
 
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 items-center">
-            <div className="md:hidden">
-              <SidebarTrigger />
-            </div>
-
+          <div className="md:hidden">
+            <SidebarTrigger />
+          </div>
           <div className="flex flex-1 items-center justify-end space-x-4">
             {isAuthenticated ? (
               <DropdownMenu>
