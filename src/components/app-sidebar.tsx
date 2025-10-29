@@ -36,10 +36,11 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="flex items-center justify-between p-2 gap-2">
-        {/* Mobile trigger - hidden on desktop */}
+        {/* Mobile trigger - shown only on mobile */}
         <SidebarTrigger className="md:hidden" />
         
-        <div className="flex-1 flex justify-end items-center gap-2 group-data-[collapsible=icon]:hidden">
+        {/* Container for Trending/Win Big, hidden when sidebar is collapsed */}
+        <div className="flex-1 flex items-center gap-2 group-data-[collapsible=icon]:hidden">
             <Button variant="outline" asChild className="justify-center flex-1">
                 <Link href="#">Trending</Link>
             </Button>
@@ -48,10 +49,7 @@ export function AppSidebar() {
             </Button>
         </div>
 
-        {/* This container will be visible only when expanded */}
-        <div className="group-data-[collapsible=icon]:hidden w-7" />
-
-        {/* This is the desktop toggle button */}
+        {/* Desktop toggle button, hidden on mobile */}
         <SidebarTrigger className="hidden md:flex" />
       </SidebarHeader>
       <SidebarContent className="mt-8">
