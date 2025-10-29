@@ -27,7 +27,7 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
       <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657
         C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path>
       <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36
-        c-5.216,0-9.559-3.463-11.186-8.192l-6.571,4.819C9.656,39.663,16.318,44,24,44z"></path>
+        c-5.216,0,-9.559-3.463-11.186-8.192l-6.571,4.819C9.656,39.663,16.318,44,24,44z"></path>
       <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571
         c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path>
     </svg>
@@ -54,24 +54,24 @@ function TwitterIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function WelcomePage() {
   const categories = getCategories();
   const battles = getBattles();
-  const tournamentImage = PlaceHolderImages.find(p => p.id === 'hero-image-tournaments-square');
-  const challengesImage = PlaceHolderImages.find(p => p.id === 'hero-image-challenges-square');
-  const knockoutImage = PlaceHolderImages.find(p => p.id === 'hero-image-knockout-square');
+  const tournamentImage = PlaceHolderImages.find(p => p.id === 'hero-image-tournaments');
+  const challengesImage = PlaceHolderImages.find(p => p.id === 'hero-image-challenges');
+  const knockoutImage = PlaceHolderImages.find(p => p.id === 'hero-image-knockout');
 
 
   return (
     <div className="w-full">
       {/* Main Hero Section */}
       <section className="w-full py-16 md:py-24 flex justify-center">
-        <div className="container grid lg:grid-cols-2 gap-12 items-center">
-            <div className="flex flex-col items-start text-left">
+        <div className="container grid lg:grid-cols-1 gap-12 items-center">
+            <div className="flex flex-col items-center text-center">
                 <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
                     Your Skill, Your Fortune
                 </h1>
                 <p className="mt-6 text-lg max-w-xl text-muted-foreground">
                     Join the ultimate skill-based gaming arena. Compete in challenges, win big, and prove you're the best.
                 </p>
-                <div className="mt-10 flex flex-col sm:flex-row items-center justify-start gap-4 w-full">
+                <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
                     <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>
                         <Link href="/signup">Register</Link>
                     </Button>
@@ -80,61 +80,6 @@ export default function WelcomePage() {
                         Sign in with Google
                     </Button>
                 </div>
-            </div>
-            <div className="flex items-center justify-center gap-4">
-              {tournamentImage && (
-                <Link href="/battles" className="group">
-                  <div className="relative">
-                    <Image 
-                      src={tournamentImage.imageUrl} 
-                      alt={tournamentImage.description} 
-                      width={240} 
-                      height={356} 
-                      className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
-                      data-ai-hint={tournamentImage.imageHint}
-                    />
-                     <div className="absolute bottom-4 left-4">
-                        <h3 className="font-bold text-2xl text-white font-headline">Tournaments</h3>
-                     </div>
-                  </div>
-                </Link>
-              )}
-               <div className="flex flex-col gap-4">
-                 {knockoutImage && (
-                    <Link href="/battles" className="group">
-                      <div className="relative">
-                        <Image 
-                          src={knockoutImage.imageUrl} 
-                          alt={knockoutImage.description} 
-                          width={240} 
-                          height={170} 
-                          className="rounded-lg shadow-2xl shadow-red-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-destructive object-cover"
-                          data-ai-hint={knockoutImage.imageHint}
-                        />
-                        <div className="absolute bottom-4 left-4">
-                            <h3 className="font-bold text-2xl text-white font-headline">1v1 Knockouts</h3>
-                        </div>
-                      </div>
-                    </Link>
-                  )}
-                  {challengesImage && (
-                    <Link href="/battles" className="group">
-                      <div className="relative">
-                        <Image 
-                          src={challengesImage.imageUrl} 
-                          alt={challengesImage.description} 
-                          width={240} 
-                          height={170} 
-                          className="rounded-lg shadow-2xl shadow-green-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-accent object-cover"
-                          data-ai-hint={challengesImage.imageHint}
-                        />
-                        <div className="absolute bottom-4 left-4">
-                            <h3 className="font-bold text-2xl text-white font-headline">Challenges</h3>
-                         </div>
-                      </div>
-                    </Link>
-                  )}
-              </div>
             </div>
         </div>
       </section>
