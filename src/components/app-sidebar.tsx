@@ -34,7 +34,7 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader className="p-0">
+      <SidebarHeader className="p-0 mt-4">
         <div className="flex items-center justify-start gap-2">
             <Button variant="outline" asChild className="justify-center flex-1">
                 <Link href="/battles">Trending</Link>
