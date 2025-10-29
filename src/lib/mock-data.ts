@@ -79,18 +79,22 @@ const wallets = [
 ]
 
 const categories: Category[] = [
-    { id: 'cat-1', name: 'Design' },
-    { id: 'cat-2', name: 'Music' },
-    { id: 'cat-3', name: 'Coding' },
-    { id: 'cat-4', name: 'Video' },
-    { id: 'cat-5', name: 'Writing' },
+    { id: 'cat-1', name: '🎨 Creative Arts' },
+    { id: 'cat-2', name: '🎧 Music & Audio' },
+    { id: 'cat-3', name: '🎥 Video & Content Creation' },
+    { id: 'cat-4', name: '💻 Tech & Coding' },
+    { id: 'cat-5', name: '🧠 Knowledge & Logic' },
+    { id: 'cat-6', name: '💪 Fitness & Lifestyle' },
+    { id: 'cat-7', name: '🎭 Entertainment & Talent' },
+    { id: 'cat-8', name: '💬 Social & Communication' },
+    { id: 'cat-9', name: '💼 Professional Skills' },
 ];
 
 const battles: Battle[] = [
   {
     id: 'battle-1',
     title: 'Logo Design Showdown',
-    category: 'Design',
+    category: '🎨 Creative Arts',
     entryFee: 20,
     prizePool: 2000,
     maxParticipants: 100,
@@ -107,7 +111,7 @@ const battles: Battle[] = [
   {
     id: 'battle-2',
     title: 'Summer Anthem Challenge',
-    category: 'Music',
+    category: '🎧 Music & Audio',
     entryFee: 50,
     prizePool: 5000,
     maxParticipants: 50,
@@ -124,7 +128,7 @@ const battles: Battle[] = [
   {
     id: 'battle-3',
     title: 'React Component Contest',
-    category: 'Coding',
+    category: '💻 Tech & Coding',
     entryFee: 10,
     prizePool: 1000,
     maxParticipants: 200,
@@ -141,7 +145,7 @@ const battles: Battle[] = [
   {
     id: 'battle-4',
     title: 'Short Film Festival',
-    category: 'Video',
+    category: '🎥 Video & Content Creation',
     entryFee: 100,
     prizePool: 10000,
     maxParticipants: 30,
@@ -158,7 +162,7 @@ const battles: Battle[] = [
    {
     id: 'battle-5',
     title: 'Sci-Fi Flash Fiction',
-    category: 'Writing',
+    category: '🧠 Knowledge & Logic',
     entryFee: 0,
     prizePool: 500,
     maxParticipants: 500,

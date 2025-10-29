@@ -57,7 +57,7 @@ export type Submission = {
 
 export type Category = {
     id: string;
-    name: "Design" | "Music" | "Coding" | "Video" | "Writing";
+    name: string;
 };
 
 export type Transaction = {
