@@ -14,22 +14,30 @@ import Logo from '@/components/logo';
 import { SIDEBAR_LINKS } from '@/lib/constants';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { useUser } from '@/firebase';
+import { useAuth, useUser } from '@/firebase';
 import { Button } from './ui/button';
 import { LogOut } from 'lucide-react';
+import { signOut } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const { user, isUserLoading } = useUser();
+  const { user } = useUser();
+  const auth = useAuth();
+  const router = useRouter();
 
-  const hideSidebar = pathname === "/" || pathname.startsWith("/signup");
-  
-  if (hideSidebar) return null;
-
+  const handleLogout = () => {
+    if (auth) {
+      signOut(auth).then(() => {
+        router.push('/');
+      });
+    }
+  }
 
   return (
     <Sidebar>
       <SidebarHeader className="flex items-center justify-between">
+         <Logo />
         <div className="md:hidden">
             <SidebarTrigger />
         </div>
@@ -56,7 +64,7 @@ export function AppSidebar() {
         <SidebarContent className="!flex-initial mt-auto">
             <SidebarMenu>
                  <SidebarMenuItem>
-                    <SidebarMenuButton tooltip="Logout">
+                    <SidebarMenuButton tooltip="Logout" onClick={handleLogout}>
                         <LogOut className="w-5 h-5" />
                         <span className="group-data-[collapsible=icon]:hidden">Logout</span>
                     </SidebarMenuButton>
