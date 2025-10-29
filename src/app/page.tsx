@@ -20,19 +20,20 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.85 3.18-1.73 4.1-1.02 1.02-2.62 2.04-4.88 2.04-5.87 0-10.6-4.85-10.6-10.8s4.73-10.8 10.6-10.8c3.38 0 5.6 1.45 6.98 2.72l2.44-2.44C20.44 1.25 17.02 0 12.48 0 5.6 0 0 5.6 0 12.5S5.6 25 12.48 25c6.9 0 10.92-4.75 10.92-11.08 0-.8-.08-1.56-.2-2.32H12.48z" />
-    </svg>
-  )
-}
-
-function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-        </svg>
-    )
+      <svg
+        role="img"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+        {...props}
+      >
+        <title>Google</title>
+        <path
+          d="M12.48 10.92v3.28h7.84c-.24 1.84-.85 3.18-1.73 4.1-1.02 1.02-2.62 2.04-4.88 2.04-5.87 0-10.6-4.85-10.6-10.8s4.73-10.8 10.6-10.8c3.38 0 5.6 1.45 6.98 2.72l2.44-2.44C20.44 1.25 17.02 0 12.48 0 5.6 0 0 5.6 0 12.5S5.6 25 12.48 25c6.9 0 10.92-4.75 10.92-11.08 0-.8-.08-1.56-.2-2.32H12.48z"
+          fill="currentColor"
+        />
+      </svg>
+    );
 }
 
 
@@ -60,6 +61,10 @@ export default function WelcomePage() {
                     <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>
                         <Link href="/signup">Register</Link>
                     </Button>
+                    <Button variant="outline" size="lg" className="w-full sm:w-auto">
+                      <GoogleIcon className="mr-2 h-5 w-5" />
+                      Sign in with Google
+                    </Button>
                 </div>
             </div>
             <div className="flex items-center justify-center gap-4">
@@ -68,7 +73,7 @@ export default function WelcomePage() {
                   <div className="relative">
                     <Image 
                       src={tournamentImage.imageUrl} 
-                      alt={tournamentImage.description} 
+                      alt="Tournaments" 
                       width={240} 
                       height={356} 
                       className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
@@ -85,8 +90,8 @@ export default function WelcomePage() {
                     <Link href="/battles" className="group">
                       <div className="relative">
                         <Image 
-                          src={knockoutImage.imageUrl} 
-                          alt={knockoutImage.description} 
+                          src={knockoutImage.imageUrl}
+                          alt="1v1 Knockouts" 
                           width={240} 
                           height={170} 
                           className="rounded-lg shadow-2xl shadow-red-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-destructive object-cover"
@@ -102,8 +107,8 @@ export default function WelcomePage() {
                     <Link href="/battles" className="group">
                       <div className="relative">
                         <Image 
-                          src={challengesImage.imageUrl} 
-                          alt={challengesImage.description} 
+                          src={challengesImage.imageUrl}
+                          alt="Challenges"
                           width={240} 
                           height={170} 
                           className="rounded-lg shadow-2xl shadow-green-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-accent object-cover"
@@ -181,3 +186,5 @@ export default function WelcomePage() {
     </div>
   );
 }
+
+    
