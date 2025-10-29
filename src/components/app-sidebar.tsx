@@ -33,10 +33,10 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar>
+    <Sidebar collapsible="icon">
       <SidebarHeader className="flex flex-col items-stretch justify-start p-2 gap-2">
         <div className="flex justify-between items-center">
-            <div className="md:flex flex-row gap-2 hidden group-data-[collapsible=icon]:hidden">
+            <div className="flex flex-row gap-2 group-data-[collapsible=icon]:hidden">
                  <Button variant="outline" asChild className="justify-center flex-1">
                     <Link href="#">Trending</Link>
                 </Button>
