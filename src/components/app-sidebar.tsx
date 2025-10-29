@@ -1,3 +1,4 @@
+
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -13,7 +14,7 @@ import {
 import { SIDEBAR_LINKS } from '@/lib/constants';
 import Link from 'next/link';
 import { useAuth, useUser } from '@/firebase';
-import { Award, LogOut, TrendingUp } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { Button } from './ui/button';
@@ -35,7 +36,7 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="flex flex-col items-stretch justify-start p-2 gap-2">
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-center group-data-[collapsible=icon]:justify-end">
             <div className="flex flex-row gap-2 group-data-[collapsible=icon]:hidden">
                  <Button variant="outline" asChild className="justify-center flex-1">
                     <Link href="#">Trending</Link>
