@@ -29,9 +29,11 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
     );
 }
 
+
 export default function WelcomePage() {
   const categories = getCategories();
   const battles = getBattles();
+
 
   const gameModes = [
     { name: 'Tournaments', href: '/battles' },
