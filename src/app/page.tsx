@@ -1,8 +1,8 @@
 
+
 'use client';
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import Link from "next/link";
@@ -16,6 +16,7 @@ import {
 import { getCategories, getBattles } from "@/lib/mock-data";
 import Image from "next/image";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Card, CardContent } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useAuth } from "@/firebase";
 import { initiateGoogleSignIn } from "@/firebase/non-blocking-login";
@@ -39,16 +40,14 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function WelcomePage() {
   const categories = getCategories();
   const battles = getBattles();
-  const tournamentImage = PlaceHolderImages.find(p => p.id === 'hero-image-tournaments');
-  const challengesImage = PlaceHolderImages.find(p => p.id === 'hero-image-challenges');
-  const knockoutImage = PlaceHolderImages.find(p => p.id === 'hero-image-knockout');
+  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-gaming-illustration');
   const auth = useAuth();
 
 
   return (
     <div className="w-full">
       {/* Main Hero Section */}
-      <section className="w-full py-16 md:py-24 flex justify-center">
+      <section className="w-full py-16 md:py-24 flex items-center justify-center">
         <div className="container grid lg:grid-cols-2 gap-12 items-center">
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
             <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
@@ -67,46 +66,24 @@ export default function WelcomePage() {
               </Button>
             </div>
           </div>
-          <div className="hidden lg:grid grid-cols-2 gap-4">
-            {tournamentImage && (
+          <div className="hidden lg:flex justify-center">
+            {heroImage && (
                 <Image
-                src={tournamentImage.imageUrl}
-                alt="Tournaments"
-                width={240}
-                height={356}
-                className="rounded-xl object-cover w-full h-full"
-                data-ai-hint={tournamentImage.imageHint}
+                src={heroImage.imageUrl}
+                alt={heroImage.description}
+                width={500}
+                height={500}
+                className="rounded-xl object-contain"
+                data-ai-hint={heroImage.imageHint}
                 />
             )}
-            <div className="grid gap-4">
-                {knockoutImage && (
-                    <Image
-                    src={knockoutImage.imageUrl}
-                    alt="1v1 Knockouts"
-                    width={240}
-                    height={170}
-                    className="rounded-xl object-cover w-full h-full"
-                    data-ai-hint={knockoutImage.imageHint}
-                    />
-                )}
-                {challengesImage && (
-                    <Image
-                    src={challengesImage.imageUrl}
-                    alt="Challenges"
-                    width={240}
-                    height={170}
-                    className="rounded-xl object-cover w-full h-full"
-                    data-ai-hint={challengesImage.imageHint}
-                    />
-                )}
-            </div>
           </div>
         </div>
       </section>
 
       {/* Search Bar Section */}
       <section className="w-full mb-24 px-4 md:px-6">
-        <div className="container">
+        <div className="container max-w-4xl">
           <div className="flex flex-col md:flex-row gap-2 bg-card p-2 rounded-lg border border-border shadow-lg shadow-black/20">
                <Select>
                   <SelectTrigger className="md:w-[200px] bg-muted border-0">
