@@ -39,11 +39,11 @@ export function AppSidebar() {
             <SidebarTrigger />
         </div>
         <div className="hidden md:flex flex-row gap-2 group-data-[collapsible=icon]:hidden">
-             <Button variant="outline" asChild className="justify-start flex-1">
-                <Link href="#"><TrendingUp className="w-4 h-4 mr-2"/>Trending</Link>
+             <Button variant="outline" asChild className="justify-center flex-1">
+                <Link href="#">Trending</Link>
             </Button>
-            <Button variant="outline" asChild className="justify-start flex-1">
-                <Link href="#"><Award className="w-4 h-4 mr-2"/>Win Big</Link>
+            <Button variant="outline" asChild className="justify-center flex-1">
+                <Link href="#">Win Big</Link>
             </Button>
         </div>
         <div className="hidden md:flex flex-col gap-2 group-data-[collapsible=icon]:flex">
