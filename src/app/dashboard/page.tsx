@@ -12,7 +12,6 @@ import { Button } from '@/components/ui/button';
 import { Swords, Trophy, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { DashboardStats } from '@/components/dashboard-stats';
-import { WalletCard } from '@/components/wallet-card';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -68,10 +67,6 @@ export default function DashboardPage() {
         <div className="space-y-6">
           <Suspense fallback={<Skeleton className="h-[200px] w-full rounded-lg" />}>
             <DashboardStats />
-          </Suspense>
-
-          <Suspense fallback={<Skeleton className="h-[200px] w-full rounded-lg" />}>
-            <WalletCard />
           </Suspense>
 
           <Card className="flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-card to-muted hover:border-accent transition-all">
