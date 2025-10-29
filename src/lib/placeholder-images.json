@@ -27,7 +27,7 @@
     {
       "id": "user-5",
       "description": "User avatar 5",
-      "imageUrl": "https://images.unsplash.com/photo-1622825312265-5d5caaed05b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjcmVhdGl2ZSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MDk4NjYzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1622825312265-5d5caaed05b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjcmVhdGl2ZSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MDk4NjYzM3ww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "creative portrait"
     },
     {
@@ -51,7 +51,7 @@
     {
       "id": "battle-video-1",
       "description": "Battle thumbnail for video",
-      "imageUrl": "https://images.unsplash.com/photo-1574717025058-2f8737d2e2b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2aWRlbyUyMGVkaXRpbmd8ZW58MHx8fHwxNzYwOTkwMjgwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1574717025058-2f8737d2e2b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2aWRlbyUyMGVkaXRpbmd8ZW58MHx8fHwxNzYwOTkwMjgwfDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "video editing"
     },
     {
@@ -63,43 +63,43 @@
     {
       "id": "profile-cover-1",
       "description": "Profile cover banner",
-      "imageUrl": "https://images.unsplash.com/photo-1684139517679-032b7213ad2e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhYnN0cmFjdCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzYwOTYzMTc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1684139517679-032b7213ad2e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhYnN0cmFjdCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzYwOTYzMTc4fDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "abstract background"
     },
     {
       "id": "submission-1",
       "description": "Submission thumbnail 1",
-      "imageUrl": "https://images.unsplash.com/photo-1498075702571-ecb018f3752d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsb2dvJTIwZGVzaWdufGVufDB8fHx8MTc2MDkzMzg4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1498075702571-ecb018f3752d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsb2dvJTIwZGVzaWdufGVufDB8fHx8MTc2MDkzMzg4MHww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "logo design"
     },
     {
       "id": "submission-2",
       "description": "Submission thumbnail 2",
-      "imageUrl": "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWIlMjBkZXNpZ258ZW58MHx8fHwxNzYwOTgxOTIwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWIlMjBkZXNpZ258ZW58MHx8fHwxNzYwOTgxOTIwfDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "web design"
     },
     {
       "id": "submission-3",
       "description": "Submission thumbnail 3",
-      "imageUrl": "https://images.unsplash.com/photo-1514575110897-1253ff7b2ccb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb2JpbGUlMjBhcHB8ZW58MHx8fHwxNzYwOTU3Mzc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1514575110897-1253ff7b2ccb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb2JpbGUlMjBhcHB8ZW58MHx8fHwxNzYwOTU3Mzc0fDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "mobile app"
     },
     {
       "id": "hero-image-tournaments",
       "description": "Tournaments image",
-      "imageUrl": "https://images.unsplash.com/photo-1560201316-d4e3a0c64835?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzk5MDR8MHwxfHNlYXJjaHwxfHx0b3VybmFtZW50JTIwYnJhY2tldHxlbnwwfDB8fHwxNzIxMjUzNTI2fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "/images/tournament.png",
       "imageHint": "tournament bracket"
     },
     {
       "id": "hero-image-knockout",
       "description": "1v1 Knockouts image",
-      "imageUrl": "https://images.unsplash.com/photo-1516633630671-52de02455852?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzk5MDR8MHwxfHNlYXJjaHwxfHxib3hpbmclMjBnbG92ZXN8ZW58MHwwfHx8MTcyMTI1MzU2N3ww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "/images/knockout.png",
       "imageHint": "boxing gloves"
     },
     {
       "id": "hero-image-challenges",
       "description": "Challenges image",
-      "imageUrl": "https://images.unsplash.com/photo-1559136656-3db4bf6c35f8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzk5MDR8MHwxfHNlYXJjaHwxfHxjaGFsbGVuZ2UlMjBhY2NlcHRlZHxlbnwwfDB8fHwxNzIxMjUzNjA1fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "/images/challenges.png",
       "imageHint": "challenge accepted"
     }
   ]
