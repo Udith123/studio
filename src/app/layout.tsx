@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
@@ -35,9 +36,9 @@ export default function RootLayout({
       >
         <FirebaseClientProvider>
           <SidebarProvider>
-            <div className="flex">
+            <div className="relative flex">
               <AppSidebar />
-              <div className="flex-1 flex flex-col min-h-screen">
+              <div className="flex-1 md:ml-[56px] flex flex-col min-h-screen">
                 <Header />
                 <main className="flex-1">{children}</main>
                 <Footer />
