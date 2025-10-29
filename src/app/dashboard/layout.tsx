@@ -1,4 +1,10 @@
 
+import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
+import Logo from "@/components/logo";
+import { NAV_LINKS } from "@/lib/constants";
+import Link from "next/link";
+import Header from "@/components/header";
+
 export default function DashboardLayout({
   children,
 }: {

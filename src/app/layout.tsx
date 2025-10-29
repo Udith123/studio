@@ -6,10 +6,12 @@ import { FirebaseClientProvider } from '@/firebase';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import MobileNav from '@/components/mobile-nav';
+import { SidebarProvider } from '@/components/ui/sidebar';
+import { AppSidebar } from '@/components/app-sidebar';
 
 
 export const metadata: Metadata = {
-  title: 'Skiller - India\'s Skill Battle Arena',
+  title: 'SKILLER - India\'s Skill Battle Arena',
   description: 'Show your talent. Win real rewards. Earn respect.',
 };
 
@@ -32,6 +34,8 @@ export default function RootLayout({
         )}
       >
         <FirebaseClientProvider>
+          <SidebarProvider>
+            <AppSidebar />
             <div className="relative flex min-h-screen flex-col">
               <Header />
               <main className="flex-1">{children}</main>
@@ -39,6 +43,7 @@ export default function RootLayout({
             </div>
             <MobileNav />
             <Toaster />
+          </SidebarProvider>
         </FirebaseClientProvider>
       </body>
     </html>
