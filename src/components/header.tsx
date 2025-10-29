@@ -99,7 +99,7 @@ export default function Header() {
               </DropdownMenu>
             ) : (
               !isUserLoading && (
-                <div className="hidden md:flex items-center space-x-2">
+                <div className="flex items-center space-x-2">
                   <Button asChild variant="ghost">
                     <Link href="/">Login</Link>
                   </Button>
