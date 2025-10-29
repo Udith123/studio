@@ -49,7 +49,7 @@ export default function WelcomePage() {
   return (
     <div className="container mx-auto px-4 md:px-6 py-8 flex flex-col items-center">
       {/* Main Hero Section */}
-      <section className="text-center py-16 md:py-24">
+      <section className="text-center py-16 md:py-24 w-full">
         <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
           Your Skill, Your Fortune
         </h1>
@@ -57,7 +57,7 @@ export default function WelcomePage() {
           Join the ultimate skill-based gaming arena. Compete in challenges, win big, and prove you're the best.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow">
+            <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>
               <Link href="/signup">Register</Link>
             </Button>
             <div className="flex items-center gap-3">
