@@ -49,7 +49,7 @@ export default function WelcomePage() {
   return (
     <div className="flex flex-col items-center w-full">
       {/* Main Hero Section */}
-      <section className="text-center py-16 md:py-24 w-full">
+      <section className="text-center py-16 md:py-24 w-full px-4 md:px-6 flex justify-center">
         <div className="container">
           <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
             Your Skill, Your Fortune
