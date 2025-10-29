@@ -10,13 +10,6 @@ export type User = {
   badges: string[];
   joinedDate: string;
   cashEarned: number;
-  onboardingCompleted?: boolean;
-  location?: string;
-  country?: string;
-  panCard?: string;
-  age?: number;
-  gender?: string;
-  pincode?: string;
 };
 
 export type Wallet = {

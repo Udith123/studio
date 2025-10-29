@@ -34,26 +34,14 @@ function LoginPage() {
   const auth = useAuth();
   const { toast } = useToast();
   
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     const form = e.target as HTMLFormElement;
     const email = (form.elements.namedItem("email") as HTMLInputElement).value;
     const password = (form.elements.namedItem("password") as HTMLInputElement).value;
 
     if (auth) {
-      try {
-        await initiateEmailSignIn(auth, email, password);
-        toast({
-          title: "Login Successful",
-          description: "Welcome back!",
-        });
-      } catch (error: any) {
-        toast({
-          variant: "destructive",
-          title: "Login Failed",
-          description: error.message || "An unexpected error occurred.",
-        });
-      }
+      initiateEmailSignIn(auth, email, password);
     }
   };
 
@@ -118,38 +106,15 @@ function SignupPage() {
   const auth = useAuth();
   const { toast } = useToast();
   
-  const handleSignup = async (e: React.FormEvent) => {
+  const handleSignup = (e: React.FormEvent) => {
     e.preventDefault();
     const form = e.target as HTMLFormElement;
     const name = (form.elements.namedItem("name") as HTMLInputElement).value;
     const email = (form.elements.namedItem("email") as HTMLInputElement).value;
     const password = (form.elements.namedItem("password") as HTMLInputElement).value;
-    const confirmPassword = (form.elements.namedItem("confirmPassword") as HTMLInputElement).value;
-
-    if (password !== confirmPassword) {
-      toast({
-        variant: "destructive",
-        title: "Signup Failed",
-        description: "Passwords do not match.",
-      });
-      return;
-    }
 
     if (auth) {
-      try {
-        await initiateEmailSignUp(auth, name, email, password);
-        toast({
-          title: "Account Created!",
-          description: "Please log in to continue.",
-        });
-        // In a real app you might automatically log them in and redirect
-      } catch (error: any) {
-        toast({
-          variant: "destructive",
-          title: "Signup Failed",
-          description: error.message || "Could not create account.",
-        });
-      }
+      initiateEmailSignUp(auth, name, email, password);
     }
   };
 
@@ -173,10 +138,6 @@ function SignupPage() {
                     <div className="relative">
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                         <Input id="password" type="password" placeholder="Password" className="pl-10" required />
-                    </div>
-                     <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                        <Input id="confirmPassword" type="password" placeholder="Confirm Password" className="pl-10" required />
                     </div>
                     <Button className="w-full font-bold" type="submit">Create Account</Button>
                 </form>
