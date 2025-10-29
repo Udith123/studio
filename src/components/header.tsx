@@ -31,10 +31,14 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/50 bg-background/80 backdrop-blur-sm">
       <div className="container flex h-16 items-center">
-        <div className="flex items-center gap-2 md:hidden">
-          <SidebarTrigger />
+        <div className="flex items-center gap-2">
+          <SidebarTrigger className="md:hidden" />
         </div>
         
+        <div className="hidden md:flex items-center gap-2">
+           <SidebarTrigger />
+        </div>
+
         <nav className="hidden md:flex flex-1 items-center justify-center gap-4">
           {NAV_LINKS.map(link => (
             <Button key={link.name} variant={pathname.startsWith(link.href) ? "secondary" : "ghost"} asChild>
