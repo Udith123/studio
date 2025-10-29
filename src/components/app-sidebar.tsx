@@ -34,12 +34,12 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader className="p-0 mt-4">
-        <div className="flex items-center justify-start gap-2">
-            <Button variant="outline" asChild className="justify-center flex-1 px-2 py-1 text-xs h-auto">
+      <SidebarHeader className="p-2 mt-4">
+        <div className="flex flex-col items-center justify-center gap-2">
+            <Button variant="outline" asChild className="justify-center w-full">
                 <Link href="/battles">Trending</Link>
             </Button>
-            <Button variant="outline" asChild className="justify-center flex-1 px-2 py-1 text-xs h-auto">
+            <Button variant="outline" asChild className="justify-center w-full">
                 <Link href="/battles">Win Big</Link>
             </Button>
         </div>
