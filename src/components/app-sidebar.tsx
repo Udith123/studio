@@ -14,7 +14,7 @@ import {
 import { SIDEBAR_LINKS } from '@/lib/constants';
 import Link from 'next/link';
 import { useAuth, useUser } from '@/firebase';
-import { LogOut } from 'lucide-react';
+import { LogOut, TrendingUp, Award } from 'lucide-react';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { Button } from './ui/button';
@@ -36,7 +36,8 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="flex flex-col items-stretch justify-start p-2 gap-2">
-        <div className="flex justify-between items-center group-data-[collapsible=icon]:justify-center">
+        <div className="flex flex-row-reverse justify-between items-center">
+            <SidebarTrigger className="hidden md:flex" />
             <div className="flex flex-row gap-2 group-data-[collapsible=icon]:hidden">
                  <Button variant="outline" asChild className="justify-center flex-1">
                     <Link href="#">Trending</Link>
@@ -45,7 +46,7 @@ export function AppSidebar() {
                     <Link href="#">Win Big</Link>
                 </Button>
             </div>
-            <SidebarTrigger className="hidden md:flex" />
+            {/* Mobile trigger - hidden on desktop */}
             <SidebarTrigger className="md:hidden" />
         </div>
       </SidebarHeader>
