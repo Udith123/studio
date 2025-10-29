@@ -1,4 +1,5 @@
 
+
 import { getBattles } from '@/lib/mock-data';
 import BattleCard from '@/components/battle-card';
 import {

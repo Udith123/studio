@@ -1,3 +1,4 @@
+
 import { getBattleById, getSubmissionsForBattle, getUserById } from "@/lib/mock-data";
 import { notFound } from "next/navigation";
 import SubmissionCard from "@/components/submission-card";

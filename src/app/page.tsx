@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from "react";
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -17,7 +17,7 @@ import {
 import { getCategories, getBattles } from "@/lib/mock-data";
 import Image from "next/image";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { useRouter } from "next/navigation";
+import { useRouter } from 'next/navigation';
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -30,7 +30,6 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
         </svg>
     );
 }
-
 
 export default function WelcomePage() {
   const allBattles = getBattles();
@@ -167,5 +166,3 @@ export default function WelcomePage() {
     </div>
   );
 }
-
-    
