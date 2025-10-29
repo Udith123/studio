@@ -87,7 +87,7 @@
     {
       "id": "hero-image-tournaments",
       "description": "Tournaments image",
-      "imageUrl": "/images/tournaments.png",
+      "imageUrl": "/images/tournament.png",
       "imageHint": "tournament bracket"
     },
     {
