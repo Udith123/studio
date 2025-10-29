@@ -1,8 +1,28 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Logo from "@/components/logo";
-import { Trophy, Users, Star } from "lucide-react";
+import { Trophy, Users, Star, Gem } from "lucide-react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { getTopUsers } from "@/lib/mock-data";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+
 
 export default function AboutPage() {
+  const topUsers = getTopUsers(3);
+   const rankColors = [
+    "text-amber-400", // 1st
+    "text-slate-400", // 2nd
+    "text-amber-600", // 3rd
+  ];
+
   return (
     <div className="container mx-auto px-4 md:px-6 py-12">
       <div className="text-center mb-16">
@@ -29,6 +49,47 @@ export default function AboutPage() {
           <h3 className="text-xl font-bold font-headline">Showcase Your Talent</h3>
           <p className="text-muted-foreground mt-2">Build your profile, showcase your best work, and get recognized for your unique talents and creativity.</p>
         </div>
+      </div>
+      
+      <div className="mb-20">
+        <h2 className="text-3xl font-bold font-headline text-center mb-8">Climb the Ranks</h2>
+        <Card className="max-w-4xl mx-auto">
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead className="w-[80px]">Rank</TableHead>
+                        <TableHead>User</TableHead>
+                        <TableHead className="text-right">XP</TableHead>
+                        <TableHead>Level</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                {topUsers.map((user, index) => (
+                    <TableRow key={user.id}>
+                    <TableCell className={`font-bold text-lg ${rankColors[index] || ''}`}>{index + 1}</TableCell>
+                    <TableCell>
+                        <div className="flex items-center gap-3">
+                            <Avatar>
+                                <AvatarImage src={user.avatarUrl} alt={user.name} />
+                                <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div>
+                                <p className="font-medium">{user.name}</p>
+                            </div>
+                        </div>
+                    </TableCell>
+                    <TableCell className="text-right font-medium flex items-center justify-end gap-1">
+                        <Gem className="w-4 h-4 text-blue-400"/>
+                        {user.xp.toLocaleString()}
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="secondary">{user.level}</Badge>
+                    </TableCell>
+                    </TableRow>
+                ))}
+                </TableBody>
+            </Table>
+        </Card>
       </div>
 
       <Card className="bg-primary/5">
