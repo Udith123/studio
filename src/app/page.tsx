@@ -53,9 +53,7 @@ function WelcomePageContent() {
         <Card className="grid md:grid-cols-2 overflow-hidden border-border/20 bg-card/80 backdrop-blur-sm">
           {/* Left Side: Login Form */}
           <div className="p-8 md:p-12 flex flex-col justify-center">
-            <div className="mb-8">
-              <Logo className="text-white" />
-            </div>
+            
             <div className="mb-6 space-y-4">
                 <CardTitle className="text-3xl font-headline">Welcome to Skiller</CardTitle>
                 <CardDescription>Login or create an account to start.</CardDescription>
@@ -141,8 +139,18 @@ export default function WelcomePage() {
     }
   }, [user, isUserLoading, router]);
 
-  if (isUserLoading || user) {
+  if (isUserLoading) {
      return (
+      <div className="flex justify-center items-center h-screen">
+        <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
+  if (user) {
+    // This state is temporary while router.push is in flight.
+    // You can show a loader or nothing at all.
+    return (
       <div className="flex justify-center items-center h-screen">
         <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-primary"></div>
       </div>
