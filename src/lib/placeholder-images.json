@@ -89,18 +89,6 @@
       "description": "Gaming hero image",
       "imageUrl": "https://images.unsplash.com/photo-1687977686478-13b75f82225e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxnYW1pbmclMjBpbGx1c3RyYXRpb258ZW58MHx8fHwxNzYxNzUwMDIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "gaming illustration"
-    },
-    {
-      "id": "tournament-image",
-      "description": "Image for tournaments link",
-      "imageUrl": "https://images.unsplash.com/photo-1760456014926-7da3809ed9ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0cm9waHklMjBjaGFtcGlvbnNoaXB8ZW58MHx8fHwxNzYxNzUwMjYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "trophy championship"
-    },
-    {
-      "id": "challenges-image",
-      "description": "Image for challenges link",
-      "imageUrl": "https://images.unsplash.com/photo-1603459856974-39d6aa3cf6ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtb3VudGFpbiUyMGNoYWxsZW5nZXxlbnwwfHx8fDE3NjE3NTAyNjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "mountain challenge"
     }
   ]
 }

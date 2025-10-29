@@ -16,8 +16,7 @@ import { useAuth, useUser } from '@/firebase';
 import { LogOut } from 'lucide-react';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Button } from './ui/button';
 
 export function AppSidebar() {
   const pathname = usePathname();
@@ -33,42 +32,16 @@ export function AppSidebar() {
     }
   };
 
-  const tournamentImage = PlaceHolderImages.find(p => p.id === 'tournament-image');
-  const challengesImage = PlaceHolderImages.find(p => p.id === 'challenges-image');
-
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="p-0">
-        {/* Container for images, hidden when sidebar is collapsed */}
-        <div className="flex flex-col items-center gap-2 p-2 group-data-[collapsible=icon]:hidden">
-          {tournamentImage && (
-            <Link href="/battles" className="w-full block relative rounded-md overflow-hidden group/image">
-                <Image
-                    src={tournamentImage.imageUrl}
-                    alt={tournamentImage.description}
-                    width={200}
-                    height={100}
-                    className="w-full object-cover transition-transform duration-300 group-hover/image:scale-105"
-                />
-                <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                    <h3 className="font-bold text-white text-lg">Tournaments</h3>
-                </div>
-            </Link>
-          )}
-          {challengesImage && (
-            <Link href="/battles" className="w-full block relative rounded-md overflow-hidden group/image">
-                <Image
-                    src={challengesImage.imageUrl}
-                    alt={challengesImage.description}
-                    width={200}
-                    height={100}
-                    className="w-full object-cover transition-transform duration-300 group-hover/image:scale-105"
-                />
-                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                    <h3 className="font-bold text-white text-lg">Challenges</h3>
-                </div>
-            </Link>
-          )}
+        <div className="flex items-center justify-start gap-2">
+            <Button variant="outline" asChild className="justify-center flex-1">
+                <Link href="/battles">Trending</Link>
+            </Button>
+            <Button variant="outline" asChild className="justify-center flex-1">
+                <Link href="/battles">Win Big</Link>
+            </Button>
         </div>
 
       </SidebarHeader>
