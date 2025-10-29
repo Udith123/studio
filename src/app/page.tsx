@@ -47,9 +47,9 @@ export default function WelcomePage() {
   const battles = getBattles();
 
   return (
-    <div className="container mx-auto px-4 md:px-6 py-8 flex flex-col items-center">
+    <div className="flex flex-col items-center w-full">
       {/* Main Hero Section */}
-      <section className="text-center py-16 md:py-24 w-full">
+      <section className="text-center py-16 md:py-24 w-full px-4 md:px-6">
         <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
           Your Skill, Your Fortune
         </h1>
@@ -69,7 +69,7 @@ export default function WelcomePage() {
       </section>
 
       {/* Search Bar Section */}
-      <section className="w-full max-w-3xl mb-24">
+      <section className="w-full max-w-3xl mb-24 px-4 md:px-6">
           <div className="flex flex-col md:flex-row gap-2 bg-card p-2 rounded-lg border border-border">
                <Select>
                   <SelectTrigger className="md:w-[200px] bg-muted border-0">
@@ -95,26 +95,28 @@ export default function WelcomePage() {
               align: "start",
               loop: true,
             }}
-            className="w-full max-w-6xl"
+            className="w-full"
           >
             <CarouselContent>
               {battles.map((battle) => (
                 <CarouselItem key={battle.id} className="md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
-                  <Card className="overflow-hidden group">
-                     <Link href={`/battles/${battle.id}`}>
-                      <div className="relative aspect-square">
-                        <Image src={battle.thumbnailUrl} alt={battle.title} fill className="object-cover group-hover:scale-105 transition-transform" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                      </div>
-                      </Link>
-                      <CardContent className="p-4 absolute bottom-0 w-full">
-                        <h3 className="font-bold text-white truncate">{battle.title}</h3>
-                      </CardContent>
-                  </Card>
+                  <div className="p-2">
+                    <Card className="overflow-hidden group">
+                      <Link href={`/battles/${battle.id}`}>
+                        <div className="relative aspect-square">
+                          <Image src={battle.thumbnailUrl} alt={battle.title} fill className="object-cover group-hover:scale-105 transition-transform" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                        </div>
+                        </Link>
+                        <CardContent className="p-4 absolute bottom-0 w-full">
+                          <h3 className="font-bold text-white truncate">{battle.title}</h3>
+                        </CardContent>
+                    </Card>
+                  </div>
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <div className="absolute -top-16 right-0 flex gap-2">
+            <div className="absolute -top-16 right-0 flex gap-2 container">
                 <CarouselPrevious className="static translate-y-0" />
                 <CarouselNext className="static translate-y-0"/>
             </div>
