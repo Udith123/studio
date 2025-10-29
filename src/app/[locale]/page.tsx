@@ -38,10 +38,10 @@ export default function WelcomePage() {
 
 
   const gameModes = [
-      { name: "Tournaments", href: "/battles" },
-      { name: "1v1 Knockouts", href: "/battles" },
-      { name: "Challenges", href: "/battles" },
-  ]
+    { name: 'Tournaments', href: '/battles' },
+    { name: '1v1 Knockouts', href: '/battles' },
+    { name: 'Challenges', href: '/battles' },
+  ];
 
   return (
     <div className="w-full">
@@ -67,13 +67,20 @@ export default function WelcomePage() {
             </div>
              <div className="flex flex-col gap-4">
                 {gameModes.map((mode) => (
-                    <Link key={mode.name} href={mode.href} className="group">
-                        <div className="bg-card rounded-lg flex items-center justify-center p-4 h-24 border-2 border-border group-hover:border-primary transition-colors">
-                            <h3 className="font-bold text-2xl text-center text-white font-headline">{mode.name}</h3>
-                        </div>
-                    </Link>
+                  <Link
+                    key={mode.name}
+                    href={mode.href}
+                    className="group"
+                  >
+                    <div className="bg-card rounded-lg flex items-center justify-center p-4 h-24 border-2 border-border group-hover:border-primary transition-colors">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                      <h3 className="font-bold text-2xl text-center text-white font-headline relative z-10">
+                        {mode.name}
+                      </h3>
+                    </div>
+                  </Link>
                 ))}
-            </div>
+              </div>
         </div>
       </section>
 

@@ -31,7 +31,7 @@ export function LanguageSwitcher() {
     // URL without the locale
     const newPath = pathname.startsWith(`/${locale}`) ? pathname.substring(`/${locale}`.length) : pathname;
     startTransition(() => {
-      router.replace(`/${nextLocale}${newPath}`);
+      router.replace(`/${nextLocale}${newPath || '/'}`);
     });
   };
 
