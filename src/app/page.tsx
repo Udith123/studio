@@ -32,7 +32,6 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
 }
 
 export default function WelcomePage() {
-  const allBattles = getBattles();
   const categories = getCategories();
   const router = useRouter();
   
@@ -56,6 +55,11 @@ export default function WelcomePage() {
     { name: '1v1 Knockouts', href: '/battles' },
     { name: 'Challenges', href: '/battles' },
   ];
+
+ const allBattles = getBattles({
+    query: searchTerm,
+    category: selectedCategory === "All" ? undefined : selectedCategory,
+  });
 
   return (
     <div className="w-full">
