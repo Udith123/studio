@@ -34,10 +34,6 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <SidebarTrigger className="md:hidden" />
         </div>
-        
-        <div className="hidden md:flex items-center gap-2">
-           <SidebarTrigger />
-        </div>
 
         <nav className="hidden md:flex flex-1 items-center justify-center gap-4">
           {NAV_LINKS.map(link => (
