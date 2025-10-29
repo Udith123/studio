@@ -68,7 +68,7 @@ export default function WelcomePage() {
                         <Link href="/signup">Register</Link>
                     </Button>
                     <div className="flex items-center gap-3">
-                        <Button variant="outline" size="icon" className="rounded-full"><FacebookIcon /></Button>
+                        <Button variant="outline" size="icon" className="rounded-full"><GoogleIcon /></Button>
                         <Button variant="outline" size="icon" className="rounded-full"><GoogleIcon /></Button>
                         <Button variant="outline" size="icon" className="rounded-full"><TwitterIcon /></Button>
                     </div>
