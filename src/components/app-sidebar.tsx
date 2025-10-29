@@ -44,14 +44,6 @@ export function AppSidebar() {
                     <Link href="#">Win Big</Link>
                 </Button>
             </div>
-             <div className="hidden md:flex group-data-[collapsible=icon]:flex">
-                <SidebarMenuButton tooltip="Trending" asChild>
-                    <Link href="#"><TrendingUp className="w-5 h-5"/></Link>
-                </SidebarMenuButton>
-                <SidebarMenuButton tooltip="Win Big" asChild>
-                    <Link href="#"><Award className="w-5 h-5"/></Link>
-                </SidebarMenuButton>
-            </div>
             <SidebarTrigger className="hidden md:flex" />
             <SidebarTrigger className="md:hidden" />
         </div>
