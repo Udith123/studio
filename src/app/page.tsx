@@ -68,34 +68,6 @@ export default function WelcomePage() {
         </div>
       </section>
 
-      {/* Large Cards Section */}
-      <section className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-8 mb-24">
-          <Card className="p-8 bg-card/50 backdrop-blur-sm border-primary/20 hover:border-primary/50 transition-all group relative overflow-hidden">
-              <div className="flex flex-col items-center text-center">
-                  <h2 className="text-4xl font-bold font-headline text-primary">Trending</h2>
-                  <p className="mt-2 text-muted-foreground">See what's hot right now</p>
-                  <div className="mt-4 flex items-center gap-2 text-green-400">
-                      <Users className="w-5 h-5"/>
-                      <span className="font-semibold">2,456 Players Online</span>
-                  </div>
-                   <Image src="https://picsum.photos/seed/trending/600/400" alt="Trending" width={600} height={400} className="rounded-lg mt-6 w-full h-auto aspect-video object-cover" data-ai-hint="trending games" />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent group-hover:from-background/50 transition-all"></div>
-          </Card>
-           <Card className="p-8 bg-card/50 backdrop-blur-sm border-secondary/20 hover:border-secondary/50 transition-all group relative overflow-hidden">
-              <div className="flex flex-col items-center text-center">
-                  <h2 className="text-4xl font-bold font-headline text-secondary">Win Big</h2>
-                  <p className="mt-2 text-muted-foreground">High stakes, high rewards</p>
-                  <div className="mt-4 flex items-center gap-2 text-blue-400">
-                      <Trophy className="w-5 h-5"/>
-                      <span className="font-semibold">₹1,00,000 Prize Pool</span>
-                  </div>
-                   <Image src="https://picsum.photos/seed/winbig/600/400" alt="Win Big" width={600} height={400} className="rounded-lg mt-6 w-full h-auto aspect-video object-cover" data-ai-hint="prize trophy" />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent group-hover:from-background/50 transition-all"></div>
-          </Card>
-      </section>
-
       {/* Search Bar Section */}
       <section className="w-full max-w-3xl mb-24">
           <div className="flex flex-col md:flex-row gap-2 bg-card p-2 rounded-lg border border-border">
