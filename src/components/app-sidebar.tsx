@@ -49,7 +49,7 @@ export function AppSidebar() {
             <SidebarTrigger className="md:hidden" />
         </div>
       </SidebarHeader>
-      <SidebarContent className="mt-4">
+      <SidebarContent className="mt-8">
         <SidebarMenu>
           {SIDEBAR_LINKS.map((link) => (
             <SidebarMenuItem key={link.name}>
