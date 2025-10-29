@@ -40,6 +40,7 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function WelcomePage() {
   const categories = getCategories();
   const battles = getBattles();
+  const grandLeagueImage = PlaceHolderImages.find(p => p.id === 'hero-image-grand-league');
   const tournamentImage = PlaceHolderImages.find(p => p.id === 'hero-image-tournaments');
   const knockoutImage = PlaceHolderImages.find(p => p.id === 'hero-image-knockout');
   const challengesImage = PlaceHolderImages.find(p => p.id === 'hero-image-challenges');
@@ -67,25 +68,43 @@ export default function WelcomePage() {
                 </div>
             </div>
             <div className="flex items-center justify-center gap-4">
-              
-                <Link href="/battles" className="group">
-                  <div className="relative">
-                    {tournamentImage && <Image 
-                      src={tournamentImage.imageUrl}
-                      alt={tournamentImage.description}
-                      width={240} 
-                      height={356} 
-                      className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
-                      data-ai-hint={tournamentImage.imageHint}
-                    />}
-                     <div className="absolute bottom-4 left-4">
-                        <h3 className="font-bold text-2xl text-white font-headline">Tournaments</h3>
-                     </div>
-                  </div>
-                </Link>
-              
+              <div className="flex flex-col gap-4">
+                  {grandLeagueImage && (
+                    <Link href="/battles" className="group">
+                      <div className="relative">
+                        <Image 
+                          src={grandLeagueImage.imageUrl}
+                          alt={grandLeagueImage.description}
+                          width={240} 
+                          height={170} 
+                          className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
+                          data-ai-hint={grandLeagueImage.imageHint}
+                        />
+                         <div className="absolute bottom-4 left-4">
+                            <h3 className="font-bold text-2xl text-white font-headline">Grand League</h3>
+                         </div>
+                      </div>
+                    </Link>
+                  )}
+                  {tournamentImage && (
+                    <Link href="/battles" className="group">
+                      <div className="relative">
+                        <Image 
+                          src={tournamentImage.imageUrl}
+                          alt={tournamentImage.description}
+                          width={240} 
+                          height={170} 
+                          className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
+                          data-ai-hint={tournamentImage.imageHint}
+                        />
+                         <div className="absolute bottom-4 left-4">
+                            <h3 className="font-bold text-2xl text-white font-headline">Tournaments</h3>
+                         </div>
+                      </div>
+                    </Link>
+                  )}
+              </div>
                <div className="flex flex-col gap-4">
-                 
                     <Link href="/battles" className="group">
                       <div className="relative">
                         {knockoutImage && <Image 
@@ -101,8 +120,6 @@ export default function WelcomePage() {
                         </div>
                       </div>
                     </Link>
-                  
-                  
                     <Link href="/battles" className="group">
                       <div className="relative">
                         {challengesImage && <Image 
@@ -118,7 +135,6 @@ export default function WelcomePage() {
                          </div>
                       </div>
                     </Link>
-                  
               </div>
             </div>
         </div>
