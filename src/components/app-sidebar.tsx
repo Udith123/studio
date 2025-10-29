@@ -39,11 +39,6 @@ export function AppSidebar() {
         {/* Mobile trigger - shown only on mobile */}
         <SidebarTrigger className="md:hidden" />
         
-        {/* Desktop toggle button - aligned to the left */}
-        <div className="hidden md:flex">
-             <SidebarTrigger />
-        </div>
-        
         {/* Container for Trending/Win Big, hidden when sidebar is collapsed */}
         <div className="flex-1 flex items-center gap-2 group-data-[collapsible=icon]:hidden">
             <Button variant="outline" asChild className="justify-center flex-1">
