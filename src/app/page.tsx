@@ -14,8 +14,8 @@ import { CircleUser, Lock } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth, useUser } from "@/firebase";
-import { initiateEmailSignIn, initiateGoogleSignIn } from "@/firebase/non-blocking-login";
-import React, { useEffect } from "react";
+import { initiateEmailSignIn } from "@/firebase/non-blocking-login";
+import React, { useEffect, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -30,9 +30,11 @@ function WelcomePageContent() {
   const router = useRouter();
   const auth = useAuth();
   const { toast } = useToast();
+  const [error, setError] = useState<string | null>(null);
  
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null); // Clear previous errors
     const form = e.target as HTMLFormElement;
     const email = (form.elements.namedItem("email") as HTMLInputElement).value;
     const password = (form.elements.namedItem("password") as HTMLInputElement).value;
@@ -42,11 +44,7 @@ function WelcomePageContent() {
         await initiateEmailSignIn(auth, email, password);
         // Successful login is handled by the useUser hook redirect
       } catch (error: any) {
-        toast({
-          variant: "destructive",
-          title: "Login Failed",
-          description: error.message || "An unexpected error occurred.",
-        });
+        setError(error.message || "An unexpected error occurred.");
       }
     }
   };
@@ -104,6 +102,9 @@ function WelcomePageContent() {
                         </Link>
                     </div>
                     <Button className="w-full font-bold" type="submit">Login</Button>
+                     {error && (
+                      <p className="text-sm text-destructive text-center">{error}</p>
+                    )}
                 </form>
             </div>
           </div>
