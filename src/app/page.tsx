@@ -67,10 +67,10 @@ export default function WelcomePage() {
                     <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>
                         <Link href="/signup">Register</Link>
                     </Button>
-                    <div className="flex items-center gap-3">
-                        <Button variant="outline" size="icon" className="rounded-full"><GoogleIcon /></Button>
-                        <Button variant="outline" size="icon" className="rounded-full"><FacebookIcon /></Button>
-                    </div>
+                    <Button variant="outline" size="lg" className="w-full sm:w-auto">
+                        <GoogleIcon className="mr-2 h-5 w-5" />
+                        Sign in with Google
+                    </Button>
                 </div>
             </div>
             <div className="flex items-center justify-center gap-4">
