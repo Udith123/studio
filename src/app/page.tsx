@@ -63,7 +63,7 @@ export default function WelcomePage() {
                     <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>
                         <Link href="/signup">Register</Link>
                     </Button>
-                    <Button variant="outline" size="lg" className="w-full sm:w-auto">
+                    <Button variant="outline" size="lg" className="w-full sm:w-auto bg-white text-black border-slate-200 hover:bg-slate-50 hover:shadow-md transition-shadow">
                       <GoogleIcon className="mr-2 h-5 w-5" />
                       Sign in with Google
                     </Button>
@@ -72,7 +72,7 @@ export default function WelcomePage() {
              <div className="flex flex-col gap-4">
                 {gameModes.map((mode) => (
                     <Link key={mode.name} href={mode.href} className="group">
-                        <div className="bg-card rounded-lg flex items-center justify-center p-4 h-24 border-2 border-transparent group-hover:border-primary transition-colors">
+                        <div className="bg-card rounded-lg flex items-center justify-center p-4 h-24 border-2 border-border group-hover:border-primary transition-colors">
                             <h3 className="font-bold text-2xl text-center text-white font-headline">{mode.name}</h3>
                         </div>
                     </Link>
@@ -121,7 +121,7 @@ export default function WelcomePage() {
                       <Link href={`/battles/${battle.id}`}>
                         <div className="relative aspect-video">
                           <Image src={battle.thumbnailUrl} alt={battle.title} fill className="object-cover group-hover:scale-105 transition-transform" />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                         </div>
                         </Link>
                         <CardContent className="p-4 absolute bottom-0 w-full">
