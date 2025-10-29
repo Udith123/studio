@@ -14,7 +14,7 @@ import {
 import { SIDEBAR_LINKS } from '@/lib/constants';
 import Link from 'next/link';
 import { useAuth, useUser } from '@/firebase';
-import { LogOut, TrendingUp, Award } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { Button } from './ui/button';
@@ -35,25 +35,24 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader className="flex flex-col items-stretch justify-start p-2 gap-2">
-        <div className="flex flex-row justify-between items-center">
-            {/* Mobile trigger - hidden on desktop */}
-            <SidebarTrigger className="md:hidden" />
-            <div className="flex-1 flex justify-end group-data-[collapsible=icon]:hidden">
-                <div className="flex flex-row gap-2">
-                    <Button variant="outline" asChild className="justify-center flex-1">
-                        <Link href="#">Trending</Link>
-                    </Button>
-                    <Button variant="outline" asChild className="justify-center flex-1">
-                        <Link href="#">Win Big</Link>
-                    </Button>
-                </div>
-            </div>
-            <div className="w-7"/>
+      <SidebarHeader className="flex items-center justify-between p-2 gap-2">
+        {/* Mobile trigger - hidden on desktop */}
+        <SidebarTrigger className="md:hidden" />
+        
+        <div className="flex-1 flex justify-end items-center gap-2 group-data-[collapsible=icon]:hidden">
+            <Button variant="outline" asChild className="justify-center flex-1">
+                <Link href="#">Trending</Link>
+            </Button>
+            <Button variant="outline" asChild className="justify-center flex-1">
+                <Link href="#">Win Big</Link>
+            </Button>
         </div>
-         <div className="flex justify-end group-data-[collapsible=expanded]:-mt-9">
-            <SidebarTrigger className="hidden md:flex" />
-        </div>
+
+        {/* This container will be visible only when expanded */}
+        <div className="group-data-[collapsible=icon]:hidden w-7" />
+
+        {/* This is the desktop toggle button */}
+        <SidebarTrigger className="hidden md:flex" />
       </SidebarHeader>
       <SidebarContent className="mt-8">
         <SidebarMenu>
