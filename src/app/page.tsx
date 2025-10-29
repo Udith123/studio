@@ -40,10 +40,13 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function WelcomePage() {
   const categories = getCategories();
   const battles = getBattles();
-  const grandLeagueImage = PlaceHolderImages.find(p => p.id === 'hero-image-grand-league');
-  const tournamentImage = PlaceHolderImages.find(p => p.id === 'hero-image-tournaments');
-  const knockoutImage = PlaceHolderImages.find(p => p.id === 'hero-image-knockout');
-  const challengesImage = PlaceHolderImages.find(p => p.id === 'hero-image-challenges');
+
+  const gameModes = [
+      { name: "Grand League", href: "/battles" },
+      { name: "Tournaments", href: "/battles" },
+      { name: "1v1 Knockouts", href: "/battles" },
+      { name: "Challenges", href: "/battles" },
+  ]
 
   return (
     <div className="w-full">
@@ -67,79 +70,14 @@ export default function WelcomePage() {
                     </Button>
                 </div>
             </div>
-            <div className="flex items-center justify-center gap-4">
-              <div className="flex flex-col gap-4">
-                  {grandLeagueImage && (
-                    <Link href="/battles" className="group">
-                      <div className="relative overflow-hidden rounded-lg">
-                        <Image 
-                          src={grandLeagueImage.imageUrl}
-                          alt={grandLeagueImage.description}
-                          width={240} 
-                          height={170} 
-                          className="shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
-                          data-ai-hint={grandLeagueImage.imageHint}
-                        />
-                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                         <div className="absolute bottom-4 left-4">
-                            <h3 className="font-bold text-2xl text-white font-headline">Grand League</h3>
-                         </div>
-                      </div>
-                    </Link>
-                  )}
-                  {tournamentImage && (
-                    <Link href="/battles" className="group">
-                      <div className="relative overflow-hidden rounded-lg">
-                        <Image 
-                          src={tournamentImage.imageUrl}
-                          alt={tournamentImage.description}
-                          width={240} 
-                          height={170} 
-                          className="shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
-                          data-ai-hint={tournamentImage.imageHint}
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                         <div className="absolute bottom-4 left-4">
-                            <h3 className="font-bold text-2xl text-white font-headline">Tournaments</h3>
-                         </div>
-                      </div>
-                    </Link>
-                  )}
-              </div>
-               <div className="flex flex-col gap-4">
-                    <Link href="/battles" className="group">
-                      <div className="relative overflow-hidden rounded-lg">
-                        {knockoutImage && <Image 
-                          src={knockoutImage.imageUrl}
-                          alt={knockoutImage.description}
-                          width={240} 
-                          height={170} 
-                          className="shadow-2xl shadow-red-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-destructive object-cover"
-                          data-ai-hint={knockoutImage.imageHint}
-                        />}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                        <div className="absolute bottom-4 left-4">
-                            <h3 className="font-bold text-2xl text-white font-headline">1v1 Knockouts</h3>
+            <div className="grid grid-cols-2 gap-4">
+                {gameModes.map((mode) => (
+                    <Link key={mode.name} href={mode.href} className="group">
+                        <div className="aspect-square bg-card rounded-lg flex items-center justify-center p-4 border-2 border-transparent group-hover:border-primary transition-colors">
+                            <h3 className="font-bold text-2xl text-center text-white font-headline">{mode.name}</h3>
                         </div>
-                      </div>
                     </Link>
-                    <Link href="/battles" className="group">
-                      <div className="relative overflow-hidden rounded-lg">
-                        {challengesImage && <Image 
-                          src={challengesImage.imageUrl}
-                          alt={challengesImage.description}
-                          width={240} 
-                          height={170} 
-                          className="shadow-2xl shadow-green-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-accent object-cover"
-                          data-ai-hint={challengesImage.imageHint}
-                        />}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                        <div className="absolute bottom-4 left-4">
-                            <h3 className="font-bold text-2xl text-white font-headline">Challenges</h3>
-                         </div>
-                      </div>
-                    </Link>
-              </div>
+                ))}
             </div>
         </div>
       </section>

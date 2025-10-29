@@ -83,30 +83,6 @@
       "description": "Submission thumbnail 3",
       "imageUrl": "https://images.unsplash.com/photo-1514575110897-1253ff7b2ccb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb2JpbGUlMjBhcHB8ZW58MHx8fHwxNzYwOTU3Mzc0fDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "mobile app"
-    },
-    {
-      "id": "hero-image-tournaments",
-      "description": "Tournaments image",
-      "imageUrl": "https://images.unsplash.com/photo-1578269174936-2709b6aeb913?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0b3VybmFtZW50fGVufDB8fHx8MTc2MTc2MDYwMHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "tournament bracket"
-    },
-    {
-      "id": "hero-image-knockout",
-      "description": "1v1 Knockouts image",
-      "imageUrl": "https://images.unsplash.com/photo-1525680996651-0222228be6f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyMHx8ZmlnaHR8ZW58MHx8fHwxNzYxNzYwNjk0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "boxing gloves"
-    },
-    {
-      "id": "hero-image-challenges",
-      "description": "Challenges image",
-      "imageUrl": "https://images.unsplash.com/photo-1633158834806-766387547d2c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjaGFsbGVuZ2VzfGVufDB8fHx8MTc2MTc2MDc3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "challenge accepted"
-    },
-    {
-      "id": "hero-image-grand-league",
-      "description": "Grand League image",
-      "imageUrl": "https://images.unsplash.com/photo-1494888427482-242d32babc0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxOHx8bWlsbGlvbmFpcmV8ZW58MHx8fHwxNzYxNzYxMTk4fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "stadium lights"
     }
   ]
 }
