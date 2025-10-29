@@ -34,6 +34,12 @@ export function AppSidebar() {
     }
   }
 
+  const hideSidebar = !user && (pathname === '/' || pathname === '/signup' || pathname === '/login');
+  
+  if (hideSidebar) {
+    return null;
+  }
+
   return (
     <Sidebar>
       <SidebarHeader className="flex items-center justify-between">
@@ -46,16 +52,16 @@ export function AppSidebar() {
         <SidebarMenu>
           {SIDEBAR_LINKS.map((link) => (
             <SidebarMenuItem key={link.name}>
-              <Link href={link.href} passHref legacyBehavior>
-                <SidebarMenuButton
-                  isActive={pathname.startsWith(link.href)}
-                  as="a"
-                  tooltip={link.name}
-                >
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith(link.href)}
+                tooltip={link.name}
+              >
+                <Link href={link.href}>
                   <link.icon className="w-5 h-5" />
                   <span className='group-data-[collapsible=icon]:hidden'>{link.name}</span>
-                </SidebarMenuButton>
-              </Link>
+                </Link>
+              </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
