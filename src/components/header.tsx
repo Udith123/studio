@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { NAV_LINKS, LOGGED_OUT_NAV_LINKS } from "@/lib/constants";
+import { NAV_LINKS } from "@/lib/constants";
 import { cn, calculateProfileCompletion } from "@/lib/utils";
 import Logo from "./logo";
 import { Button } from "./ui/button";
@@ -77,12 +77,12 @@ export default function Header() {
   }
 
   const isAuthenticated = !isUserLoading && !!user;
-  const links = isAuthenticated ? NAV_LINKS : LOGGED_OUT_NAV_LINKS;
+  const links = isAuthenticated ? NAV_LINKS : [];
 
   const profileCompletion = userProfile ? calculateProfileCompletion(userProfile) : 0;
 
   // Hide header on auth pages like /login and /signup
-  if (pathname === "/") {
+  if (pathname === "/" || pathname.startsWith("/signup")) {
     return null;
   }
 
@@ -150,7 +150,7 @@ export default function Header() {
                     <Link href="/">Login</Link>
                   </Button>
                   <Button asChild>
-                    <Link href="/">Sign Up</Link>
+                    <Link href="/signup">Sign Up</Link>
                   </Button>
                 </div>
               )
