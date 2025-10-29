@@ -36,18 +36,23 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="flex flex-col items-stretch justify-start p-2 gap-2">
-        <div className="flex flex-row-reverse justify-between items-center">
-            <SidebarTrigger className="hidden md:flex" />
-            <div className="flex flex-row gap-2 group-data-[collapsible=icon]:hidden">
-                 <Button variant="outline" asChild className="justify-center flex-1">
-                    <Link href="#">Trending</Link>
-                </Button>
-                <Button variant="outline" asChild className="justify-center flex-1">
-                    <Link href="#">Win Big</Link>
-                </Button>
-            </div>
+        <div className="flex flex-row justify-between items-center">
             {/* Mobile trigger - hidden on desktop */}
             <SidebarTrigger className="md:hidden" />
+            <div className="flex-1 flex justify-end group-data-[collapsible=icon]:hidden">
+                <div className="flex flex-row gap-2">
+                    <Button variant="outline" asChild className="justify-center flex-1">
+                        <Link href="#">Trending</Link>
+                    </Button>
+                    <Button variant="outline" asChild className="justify-center flex-1">
+                        <Link href="#">Win Big</Link>
+                    </Button>
+                </div>
+            </div>
+            <div className="w-7"/>
+        </div>
+         <div className="flex justify-end group-data-[collapsible=expanded]:-mt-9">
+            <SidebarTrigger className="hidden md:flex" />
         </div>
       </SidebarHeader>
       <SidebarContent className="mt-8">
