@@ -13,10 +13,9 @@ import { Label } from "@/components/ui/label";
 import { CircleUser, Lock } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useAuth, useUser, useFirestore, useMemoFirebase, useDoc } from "@/firebase";
+import { useAuth, useUser } from "@/firebase";
 import { initiateEmailSignIn, initiateGoogleSignIn } from "@/firebase/non-blocking-login";
 import React, { useEffect } from "react";
-import { doc } from "firebase/firestore";
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -129,33 +128,15 @@ function WelcomePageContent() {
 }
 
 function AuthRedirector() {
-  const { user, isUserLoading } = useUser();
-  const firestore = useFirestore();
+  const { user } = useUser();
   const router = useRouter();
 
-  const userDocRef = useMemoFirebase(() => {
-    if (!firestore || !user) return null;
-    return doc(firestore, 'users', user.uid);
-  }, [firestore, user]);
-
-  const { data: userProfile, isLoading: isUserDocLoading } = useDoc(userDocRef);
-
   useEffect(() => {
-    if (isUserLoading || isUserDocLoading) {
-      // Still waiting for auth or user data to load
-      return;
+    if (user) {
+      router.push('/dashboard');
     }
+  }, [user, router]);
 
-    if (user && userProfile) {
-      if (userProfile.onboardingCompleted === false) {
-        router.push('/onboarding');
-      } else {
-        router.push('/dashboard');
-      }
-    }
-  }, [user, userProfile, isUserLoading, isUserDocLoading, router]);
-
-  // Render a loader while we determine where to redirect
   return (
     <div className="flex justify-center items-center h-screen">
       <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-primary"></div>

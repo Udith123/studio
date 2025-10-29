@@ -13,13 +13,9 @@
         "wins": { "type": "number", "description": "The number of battles the user has won." },
         "level": { "type": "string", "description": "The user's level (e.g., Bronze, Silver, Gold)." },
         "badges": { "type": "array", "description": "An array of badge IDs the user has earned.", "items": { "type": "string" } },
-        "joinedDate": { "type": "string", "description": "The date and time the user joined the platform.", "format": "date-time" },
-        "location": { "type": "string", "description": "The user's city or location." },
-        "country": { "type": "string", "description": "The user's country." },
-        "panCard": { "type": "string", "description": "The user's PAN card number, if applicable." },
-        "onboardingCompleted": { "type": "boolean", "description": "Flag to indicate if the user has completed the onboarding process." }
+        "joinedDate": { "type": "string", "description": "The date and time the user joined the platform.", "format": "date-time" }
       },
-      "required": ["id", "name", "email", "xp", "wins", "level", "joinedDate", "onboardingCompleted"]
+      "required": ["id", "name", "email", "xp", "wins", "level", "joinedDate"]
     },
     "Wallet": {
       "$schema": "http://json-schema.org/draft-07/schema#",

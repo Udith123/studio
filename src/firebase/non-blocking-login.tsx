@@ -39,7 +39,6 @@ export async function initiateEmailSignUp(authInstance: Auth, name: string, emai
         level: 'Bronze',
         badges: [],
         joinedDate: serverTimestamp(),
-        onboardingCompleted: false, // New field
     });
 
     // Create wallet document in 'users/{userId}/wallet' subcollection
@@ -82,7 +81,6 @@ export function initiateGoogleSignIn(authInstance: Auth): void {
                 level: 'Bronze',
                 badges: [],
                 joinedDate: serverTimestamp(),
-                onboardingCompleted: false, // New field
             });
 
             // Create wallet document in 'users/{userId}/wallet' subcollection
