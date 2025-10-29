@@ -8,7 +8,8 @@ import {
   signInWithPopup,
   GoogleAuthProvider,
   getAdditionalUserInfo,
-  updateProfile
+  updateProfile,
+  AuthErrorCodes
 } from 'firebase/auth';
 import { getFirestore, doc, setDoc, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { initializeFirebase } from '@/firebase';
@@ -19,46 +20,64 @@ export function initiateAnonymousSignIn(authInstance: Auth): void {
 }
 
 /** Initiate email/password sign-up and create user profile in Firestore. */
-export function initiateEmailSignUp(authInstance: Auth, name: string, email: string, password: string) {
-  createUserWithEmailAndPassword(authInstance, email, password)
-    .then(async (userCredential) => {
-        const user = userCredential.user;
-        
-        // Update Firebase Auth profile
-        await updateProfile(user, { displayName: name });
-        
-        const { firestore } = initializeFirebase();
-        const batch = writeBatch(firestore);
-        
-        // Create user document in 'users' collection
-        const userRef = doc(firestore, "users", user.uid);
-        batch.set(userRef, {
-            id: user.uid,
-            name: name,
-            email: user.email,
-            xp: 0,
-            wins: 0,
-            level: 'Bronze',
-            badges: [],
-            joinedDate: serverTimestamp(),
-            onboardingCompleted: false
-        });
+export async function initiateEmailSignUp(authInstance: Auth, name: string, email: string, password: string) {
+  const userCredential = await createUserWithEmailAndPassword(authInstance, email, password);
+  const user = userCredential.user;
+  
+  // Update Firebase Auth profile
+  await updateProfile(user, { displayName: name });
+  
+  const { firestore } = initializeFirebase();
+  const batch = writeBatch(firestore);
+  
+  // Create user document in 'users' collection
+  const userRef = doc(firestore, "users", user.uid);
+  batch.set(userRef, {
+      id: user.uid,
+      name: name,
+      email: user.email,
+      xp: 0,
+      wins: 0,
+      level: 'Bronze',
+      badges: [],
+      joinedDate: serverTimestamp(),
+      onboardingCompleted: false, // Set to false to trigger onboarding
+      username: '',
+      age: null,
+      gender: '',
+      country: '',
+      location: '',
+      pincode: '',
+      occupation: '',
+      categories: [],
+  });
 
-        // Create wallet document in 'users/{userId}/wallet' subcollection
-        const walletRef = doc(firestore, "users", user.uid, "wallet", user.uid);
-        batch.set(walletRef, {
-            balance: 0,
-            updatedAt: serverTimestamp(),
-        });
+  // Create wallet document in 'users/{userId}/wallet' subcollection
+  const walletRef = doc(firestore, "users", user.uid, "wallet", user.uid);
+  batch.set(walletRef, {
+      balance: 0,
+      updatedAt: serverTimestamp(),
+  });
 
-        await batch.commit();
-    });
+  await batch.commit();
 }
 
 
 /** Initiate email/password sign-in (non-blocking). */
-export function initiateEmailSignIn(authInstance: Auth, email: string, password: string): void {
-  signInWithEmailAndPassword(authInstance, email, password);
+export async function initiateEmailSignIn(authInstance: Auth, email: string, password: string): Promise<void> {
+  try {
+    await signInWithEmailAndPassword(authInstance, email, password);
+  } catch (error: any) {
+    if (
+      error.code === AuthErrorCodes.INVALID_LOGIN_CREDENTIALS ||
+      error.code === 'auth/wrong-password' ||
+      error.code === 'auth/user-not-found'
+    ) {
+      throw new Error('Incorrect email or password. Please try again.');
+    } else {
+      throw new Error('An unexpected error occurred. Please try again.');
+    }
+  }
 }
 
 /** Initiate Google sign-in and create user profile if new. */
@@ -83,7 +102,15 @@ export function initiateGoogleSignIn(authInstance: Auth): void {
                 level: 'Bronze',
                 badges: [],
                 joinedDate: serverTimestamp(),
-                onboardingCompleted: false,
+                onboardingCompleted: false, // Set to false to trigger onboarding
+                username: '',
+                age: null,
+                gender: '',
+                country: '',
+                location: '',
+                pincode: '',
+                occupation: '',
+                categories: [],
             });
 
             // Create wallet document in 'users/{userId}/wallet' subcollection
@@ -97,3 +124,5 @@ export function initiateGoogleSignIn(authInstance: Auth): void {
         }
     });
 }
+
+    

@@ -29,10 +29,12 @@ export default function RootLayout({
         )}
       >
         <FirebaseClientProvider>
-          {children}
-          <Toaster />
+            {children}
+            <Toaster />
         </FirebaseClientProvider>
       </body>
     </html>
   );
 }
+
+    
