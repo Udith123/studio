@@ -1,4 +1,3 @@
-
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -39,11 +38,11 @@ export function AppSidebar() {
         <div className="md:hidden flex justify-end">
             <SidebarTrigger />
         </div>
-        <div className="hidden md:flex flex-col gap-2 group-data-[collapsible=icon]:hidden">
-             <Button variant="outline" asChild className="justify-start">
+        <div className="hidden md:flex flex-row gap-2 group-data-[collapsible=icon]:hidden">
+             <Button variant="outline" asChild className="justify-start flex-1">
                 <Link href="#"><TrendingUp className="w-4 h-4 mr-2"/>Trending</Link>
             </Button>
-            <Button variant="outline" asChild className="justify-start">
+            <Button variant="outline" asChild className="justify-start flex-1">
                 <Link href="#"><Award className="w-4 h-4 mr-2"/>Win Big</Link>
             </Button>
         </div>
