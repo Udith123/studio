@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -31,9 +32,17 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
 
 
 export default function WelcomePage() {
+  const allBattles = getBattles();
   const categories = getCategories();
-  const battles = getBattles();
+  
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
+  const filteredBattles = allBattles.filter((battle) => {
+    const categoryMatch = selectedCategory === "All" || battle.category === selectedCategory;
+    const searchMatch = battle.title.toLowerCase().includes(searchTerm.toLowerCase());
+    return categoryMatch && searchMatch;
+  });
 
   const gameModes = [
     { name: 'Tournaments', href: '/battles' },
@@ -86,7 +95,7 @@ export default function WelcomePage() {
       <section className="w-full mb-24 px-4 md:px-6">
         <div className="container">
           <div className="flex flex-col md:flex-row gap-2 bg-card p-2 rounded-lg border border-border shadow-lg shadow-black/20">
-               <Select>
+               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
                   <SelectTrigger className="md:w-[200px] bg-muted border-0">
                       <SelectValue placeholder="All Categories" />
                   </SelectTrigger>
@@ -96,7 +105,12 @@ export default function WelcomePage() {
                   </SelectContent>
               </Select>
               <div className="relative flex-1">
-                  <Input placeholder="Search your category..." className="h-full pl-4 pr-10 border-0 bg-card focus-visible:ring-0 focus-visible:ring-offset-0" />
+                  <Input 
+                    placeholder="Search your category..." 
+                    className="h-full pl-4 pr-10 border-0 bg-card focus-visible:ring-0 focus-visible:ring-offset-0" 
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
                   <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               </div>
           </div>
@@ -108,15 +122,16 @@ export default function WelcomePage() {
         <div className="container">
           <h2 className="text-3xl font-bold font-headline mb-8 text-center">Trending Challenges</h2>
         </div>
+        {filteredBattles.length > 0 ? (
           <Carousel
             opts={{
               align: "start",
-              loop: true,
+              loop: filteredBattles.length > 3,
             }}
             className="w-full"
           >
             <CarouselContent className="-ml-2 md:-ml-4">
-              {battles.map((battle) => (
+              {filteredBattles.map((battle) => (
                 <CarouselItem key={battle.id} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
                     <Card className="overflow-hidden group relative">
                       <Link href={`/battles/${battle.id}`}>
@@ -139,6 +154,11 @@ export default function WelcomePage() {
               </div>
             </div>
           </Carousel>
+        ) : (
+            <div className="text-center py-16">
+                <p className="text-xl text-muted-foreground">No challenges found. Try a different search!</p>
+            </div>
+        )}
       </section>
     </div>
   );
