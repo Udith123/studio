@@ -10,8 +10,7 @@ import { NAV_LINKS } from "@/lib/constants";
 import { SidebarTrigger } from "./ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "./ui/dropdown-menu";
-import { User as UserIcon, LogOut, LayoutGrid, Award, TrendingUp } from "lucide-react";
-import Logo from "./logo";
+import { User as UserIcon, LogOut, LayoutGrid } from "lucide-react";
 
 export default function Header() {
   const pathname = usePathname();
@@ -32,18 +31,8 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/50 bg-background/80 backdrop-blur-sm">
       <div className="container flex h-16 items-center">
-        <div className="flex items-center gap-2">
-            <div className="md:hidden">
-                <SidebarTrigger />
-            </div>
-            <div className="hidden md:flex gap-2">
-                 <Button variant="outline" asChild>
-                    <Link href="#"><TrendingUp className="w-4 h-4 mr-2"/>Trending</Link>
-                </Button>
-                <Button variant="outline" asChild>
-                    <Link href="#"><Award className="w-4 h-4 mr-2"/>Win Big</Link>
-                </Button>
-            </div>
+        <div className="flex items-center gap-2 md:hidden">
+          <SidebarTrigger />
         </div>
         
         <nav className="hidden md:flex flex-1 items-center justify-center gap-4">
@@ -90,7 +79,7 @@ export default function Header() {
             </DropdownMenu>
           ) : (
             !isUserLoading && (
-              <div className="hidden md:flex items-center gap-2">
+              <div className="flex items-center gap-2">
                 <Button asChild variant="ghost">
                   <Link href="/">Login</Link>
                 </Button>
