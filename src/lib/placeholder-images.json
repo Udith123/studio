@@ -87,19 +87,19 @@
     {
       "id": "hero-image-tournaments",
       "description": "Tournaments image",
-      "imageUrl": "https://images.unsplash.com/photo-1561640900-21f344dfb058?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0b3VybmFtZW50JTIwYnJhY2tldHxlbnwwfHx8fDE3NjE3NTgyOTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/tournaments.png",
       "imageHint": "tournament bracket"
     },
     {
       "id": "hero-image-challenges",
       "description": "Challenges image",
-      "imageUrl": "https://images.unsplash.com/photo-1759170048910-31f03720f9f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjaGFsbGVuZ2UlMjBhY2NlcHRlZHxlbnwwfHx8fDE3NjE2NzA4ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/placeholder.png",
       "imageHint": "challenge accepted"
     },
     {
       "id": "hero-image-knockout",
       "description": "Knockout image",
-      "imageUrl": "https://images.unsplash.com/photo-1620123449946-30d6efd4b8ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxib3hpbmclMjBnbG92ZXN8ZW58MHx8fHwxNzYxNjc5MDYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/knockout.png",
       "imageHint": "boxing gloves"
     }
   ]
