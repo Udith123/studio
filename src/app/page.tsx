@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,8 @@ import { getCategories, getBattles } from "@/lib/mock-data";
 import Image from "next/image";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { useRouter } from 'next/navigation';
+import { useAuth, useUser } from '@/firebase';
+import { initiateGoogleSignIn } from '@/firebase/non-blocking-login.tsx';
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -34,9 +36,17 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function WelcomePage() {
   const categories = getCategories();
   const router = useRouter();
+  const auth = useAuth();
+  const { user } = useUser();
   
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+
+  useEffect(() => {
+    if (user) {
+      router.push('/dashboard');
+    }
+  }, [user, router]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,10 +66,7 @@ export default function WelcomePage() {
     { name: 'Challenges', href: '/battles' },
   ];
 
- const allBattles = getBattles({
-    query: searchTerm,
-    category: selectedCategory === "All" ? undefined : selectedCategory,
-  });
+ const allBattles = getBattles({query: searchTerm, category: selectedCategory === 'All' ? undefined : selectedCategory});
 
   return (
     <div className="w-full">
@@ -77,7 +84,7 @@ export default function WelcomePage() {
                     <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>
                         <Link href="/signup">Register</Link>
                     </Button>
-                     <Button variant="outline" size="lg" className="w-full sm:w-auto bg-white text-black border-slate-200 hover:bg-slate-50 hover:shadow-md transition-shadow">
+                     <Button variant="outline" size="lg" className="w-full sm:w-auto bg-white text-black border-slate-200 hover:bg-slate-50 hover:shadow-md transition-shadow" onClick={() => auth && initiateGoogleSignIn(auth)}>
                       <GoogleIcon className="mr-2 h-5 w-5" />
                       Sign in with Google
                     </Button>
@@ -169,4 +176,5 @@ export default function WelcomePage() {
       </section>
     </div>
   );
-}
+
+    
