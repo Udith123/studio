@@ -1,3 +1,4 @@
+
 import { Home, Compass, Trophy, Wallet, User, Swords, LayoutDashboard, Gift, Users, Star, MessageSquare, Globe, LifeBuoy } from "lucide-react";
 
 export const NAV_LINKS = [

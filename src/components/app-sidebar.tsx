@@ -1,3 +1,4 @@
+
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -13,9 +14,7 @@ import {
 import Logo from '@/components/logo';
 import { SIDEBAR_LINKS } from '@/lib/constants';
 import Link from 'next/link';
-import { cn } from '@/lib/utils';
 import { useAuth, useUser } from '@/firebase';
-import { Button } from './ui/button';
 import { LogOut } from 'lucide-react';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
@@ -33,13 +32,7 @@ export function AppSidebar() {
       });
     }
   }
-
-  const hideSidebar = !user && (pathname === '/' || pathname === '/signup' || pathname === '/login');
   
-  if (hideSidebar) {
-    return null;
-  }
-
   return (
     <Sidebar>
       <SidebarHeader className="flex items-center justify-between">
