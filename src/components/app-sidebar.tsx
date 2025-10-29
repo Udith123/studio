@@ -34,9 +34,9 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader className="flex items-center justify-start py-2 pr-2 gap-2">
+      <SidebarHeader className="p-0">
         {/* Container for Trending/Win Big, hidden when sidebar is collapsed */}
-        <div className="flex items-center gap-2 group-data-[collapsible=icon]:hidden">
+        <div className="flex items-center gap-2 p-2 group-data-[collapsible=icon]:hidden">
             <Button variant="outline" asChild className="justify-center flex-1">
                 <Link href="#">Trending</Link>
             </Button>
