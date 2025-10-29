@@ -82,7 +82,7 @@ export default function WelcomePage() {
                       src={tournamentImage.imageUrl} 
                       alt={tournamentImage.description} 
                       width={280} 
-                      height={428} 
+                      height={416} 
                       className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
                       data-ai-hint={tournamentImage.imageHint}
                     />
