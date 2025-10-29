@@ -19,7 +19,6 @@ import Image from "next/image";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
-
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
       <svg
@@ -42,9 +41,8 @@ export default function WelcomePage() {
   const categories = getCategories();
   const battles = getBattles();
   const tournamentImage = PlaceHolderImages.find(p => p.id === 'hero-image-tournaments');
-  const challengesImage = PlaceHolderImages.find(p => p.id === 'hero-image-challenges');
   const knockoutImage = PlaceHolderImages.find(p => p.id === 'hero-image-knockout');
-
+  const challengesImage = PlaceHolderImages.find(p => p.id === 'hero-image-challenges');
 
   return (
     <div className="w-full">
@@ -69,58 +67,58 @@ export default function WelcomePage() {
                 </div>
             </div>
             <div className="flex items-center justify-center gap-4">
-              {tournamentImage && (
+              
                 <Link href="/battles" className="group">
                   <div className="relative">
-                    <Image 
-                      src={tournamentImage.imageUrl} 
-                      alt="Tournaments" 
+                    {tournamentImage && <Image 
+                      src={tournamentImage.imageUrl}
+                      alt={tournamentImage.description}
                       width={240} 
                       height={356} 
                       className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary object-cover"
                       data-ai-hint={tournamentImage.imageHint}
-                    />
+                    />}
                      <div className="absolute bottom-4 left-4">
                         <h3 className="font-bold text-2xl text-white font-headline">Tournaments</h3>
                      </div>
                   </div>
                 </Link>
-              )}
+              
                <div className="flex flex-col gap-4">
-                 {knockoutImage && (
+                 
                     <Link href="/battles" className="group">
                       <div className="relative">
-                        <Image 
+                        {knockoutImage && <Image 
                           src={knockoutImage.imageUrl}
-                          alt="1v1 Knockouts" 
+                          alt={knockoutImage.description}
                           width={240} 
                           height={170} 
                           className="rounded-lg shadow-2xl shadow-red-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-destructive object-cover"
                           data-ai-hint={knockoutImage.imageHint}
-                        />
+                        />}
                         <div className="absolute bottom-4 left-4">
                             <h3 className="font-bold text-2xl text-white font-headline">1v1 Knockouts</h3>
                         </div>
                       </div>
                     </Link>
-                  )}
-                  {challengesImage && (
+                  
+                  
                     <Link href="/battles" className="group">
                       <div className="relative">
-                        <Image 
+                        {challengesImage && <Image 
                           src={challengesImage.imageUrl}
-                          alt="Challenges"
+                          alt={challengesImage.description}
                           width={240} 
                           height={170} 
                           className="rounded-lg shadow-2xl shadow-green-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-accent object-cover"
                           data-ai-hint={challengesImage.imageHint}
-                        />
+                        />}
                         <div className="absolute bottom-4 left-4">
                             <h3 className="font-bold text-2xl text-white font-headline">Challenges</h3>
                          </div>
                       </div>
                     </Link>
-                  )}
+                  
               </div>
             </div>
         </div>
@@ -187,7 +185,3 @@ export default function WelcomePage() {
     </div>
   );
 }
-
-    
-
-    
