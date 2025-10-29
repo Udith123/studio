@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Twitter, Instagram, Mail, HelpCircle } from "lucide-react";
+import { Twitter, Instagram, Mail, HelpCircle, Phone } from "lucide-react";
 import Link from "next/link";
 
 export default function ContactPage() {
@@ -10,6 +10,7 @@ export default function ContactPage() {
     { name: "Twitter", href: "#", icon: Twitter },
     { name: "Instagram", href: "#", icon: Instagram },
     { name: "Email", href: "mailto:support@skiller.com", icon: Mail },
+    { name: "Phone", href: "tel:+919876543210", icon: Phone },
   ];
   return (
     <div className="container mx-auto px-4 md:px-6 py-12">
@@ -49,7 +50,7 @@ export default function ContactPage() {
                 <Button key={link.name} variant="outline" className="w-full justify-start" asChild>
                     <Link href={link.href}>
                     <link.icon className="mr-4"/>
-                    {link.name}
+                    {link.name === 'Phone' ? '+91 98765 43210' : link.name}
                     </Link>
                 </Button>
                 ))}
