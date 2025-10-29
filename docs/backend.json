@@ -1,4 +1,3 @@
-
 {
   "entities": {
     "User": {
@@ -7,37 +6,59 @@
       "type": "object",
       "description": "Represents a user of the SkillVerse platform.",
       "properties": {
-        "id": { "type": "string", "description": "Unique identifier for the user." },
-        "username": { "type": "string", "description": "The user's unique username." },
-        "name": { "type": "string", "description": "The user's full name." },
-        "email": { "type": "string", "description": "The user's email address.", "format": "email" },
-        "xp": { "type": "number", "description": "The user's experience points." },
-        "wins": { "type": "number", "description": "The number of battles the user has won." },
-        "level": { "type": "string", "description": "The user's level (e.g., Bronze, Silver, Gold)." },
-        "badges": { "type": "array", "description": "An array of badge IDs the user has earned.", "items": { "type": "string" } },
-        "joinedDate": { "type": "string", "description": "The date and time the user joined the platform.", "format": "date-time" },
-        "onboardingCompleted": { "type": "boolean", "description": "Whether the user has completed the onboarding flow." },
-        "location": { "type": "string", "description": "The user's city and state." },
-        "country": { "type": "string", "description": "The user's country code." },
-        "panCard": { "type": "string", "description": "The user's PAN card number (if in India)." },
-        "age": { "type": "number", "description": "The user's age." },
-        "gender": { "type": "string", "description": "The user's gender." },
-        "pincode": { "type": "string", "description": "The user's postal code." },
-        "occupation": { "type": "string", "description": "The user's occupation." },
-        "categories": { "type": "array", "description": "An array of skill categories the user is interested in.", "items": { "type": "string" } }
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "walletBalance": {
+          "type": "number",
+          "description": "User's wallet balance in Rupees."
+        },
+        "xp": {
+          "type": "number",
+          "description": "User's experience points."
+        },
+        "wins": {
+          "type": "number",
+          "description": "Number of battles won by the user."
+        },
+        "level": {
+          "type": "string",
+          "description": "User's current level."
+        },
+        "badges": {
+          "type": "array",
+          "description": "Array of badges earned by the user.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "joinedDate": {
+          "type": "string",
+          "description": "Date when the user joined the platform.",
+          "format": "date-time"
+        }
       },
-      "required": ["id", "username", "name", "email", "xp", "wins", "level", "joinedDate", "onboardingCompleted"]
-    },
-    "Wallet": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Wallet",
-      "type": "object",
-      "description": "Represents a user's wallet.",
-      "properties": {
-        "balance": { "type": "number", "description": "The current balance of the wallet." },
-        "updatedAt": { "type": "string", "format": "date-time", "description": "The last time the wallet was updated." }
-      },
-      "required": ["balance"]
+      "required": [
+        "id",
+        "name",
+        "email",
+        "walletBalance",
+        "xp",
+        "wins",
+        "level",
+        "badges",
+        "joinedDate"
+      ]
     },
     "Battle": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -45,35 +66,112 @@
       "type": "object",
       "description": "Represents a skill-based battle on the platform.",
       "properties": {
-        "id": { "type": "string", "description": "Unique identifier for the battle." },
-        "title": { "type": "string", "description": "The title of the battle." },
-        "category": { "type": "string", "description": "The category of skill for the battle." },
-        "entryFee": { "type": "number", "description": "The entry fee for the battle." },
-        "prizePool": { "type": "number", "description": "The total prize pool for the battle." },
-        "maxParticipants": { "type": "number", "description": "The maximum number of participants allowed." },
-        "startDate": { "type": "string", "format": "date-time" },
-        "endDate": { "type": "string", "format": "date-time" },
-        "status": { "type": "string", "description": "The status of the battle (e.g., Open, In Progress, Completed)." }
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the battle."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the battle."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the battle (e.g., Design, Coding, Music)."
+        },
+        "entryFee": {
+          "type": "number",
+          "description": "Entry fee for the battle in Rupees."
+        },
+        "prizePool": {
+          "type": "number",
+          "description": "Total prize pool for the battle in Rupees."
+        },
+        "maxParticipants": {
+          "type": "number",
+          "description": "Maximum number of participants allowed in the battle."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Date and time when the battle starts.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "Date and time when the battle ends.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "Current status of the battle (e.g., Open, Closed, Ongoing)."
+        }
       },
-      "required": ["id", "title", "category", "entryFee", "prizePool", "maxParticipants", "startDate", "endDate", "status"]
+      "required": [
+        "id",
+        "title",
+        "category",
+        "entryFee",
+        "prizePool",
+        "maxParticipants",
+        "startDate",
+        "endDate",
+        "status"
+      ]
     },
     "Submission": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Submission",
       "type": "object",
-      "description": "Represents a user's submission to a battle.",
+      "description": "Represents a user's submission for a specific battle.",
       "properties": {
-        "id": { "type": "string" },
-        "userId": { "type": "string" },
-        "battleId": { "type": "string" },
-        "fileURL": { "type": "string" },
-        "description": { "type": "string" },
-        "votes": { "type": "number" },
-        "aiScore": { "type": "number" },
-        "rank": { "type": "number" },
-        "timestamp": { "type": "string", "format": "date-time" }
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the submission."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Submission)"
+        },
+        "battleId": {
+          "type": "string",
+          "description": "Reference to Battle. (Relationship: Battle 1:N Submission)"
+        },
+        "fileURL": {
+          "type": "string",
+          "description": "URL of the submitted file."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the submission."
+        },
+        "votes": {
+          "type": "number",
+          "description": "Number of votes received by the submission."
+        },
+        "aiScore": {
+          "type": "number",
+          "description": "AI-generated score for the submission."
+        },
+        "rank": {
+          "type": "number",
+          "description": "Rank of the submission in the battle."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Timestamp of when the submission was created.",
+          "format": "date-time"
+        }
       },
-      "required": ["id", "userId", "battleId", "fileURL", "description", "votes", "timestamp"]
+      "required": [
+        "id",
+        "userId",
+        "battleId",
+        "fileURL",
+        "description",
+        "votes",
+        "aiScore",
+        "rank",
+        "timestamp"
+      ]
     },
     "Transaction": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -81,67 +179,128 @@
       "type": "object",
       "description": "Represents a transaction in the user's wallet.",
       "properties": {
-        "id": { "type": "string" },
-        "userId": { "type": "string" },
-        "type": { "type": "string" },
-        "amount": { "type": "number" },
-        "reference": { "type": "string" },
-        "date": { "type": "string", "format": "date-time" },
-        "status": { "type": "string" }
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the transaction."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Transaction)"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of transaction (e.g., Deposit, Entry, Prize)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Amount of the transaction in Rupees."
+        },
+        "reference": {
+          "type": "string",
+          "description": "Reference or description of the transaction."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of the transaction.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the transaction (e.g., Pending, Completed, Failed)."
+        }
       },
-      "required": ["id", "userId", "type", "amount", "reference", "date", "status"]
-    },
-     "Participant": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Participant",
-      "type": "object",
-      "description": "Represents a user's participation in a battle.",
-      "properties": {
-        "userId": { "type": "string" },
-        "joinedAt": { "type": "string", "format": "date-time" }
-      },
-      "required": ["userId", "joinedAt"]
+      "required": [
+        "id",
+        "userId",
+        "type",
+        "amount",
+        "reference",
+        "date",
+        "status"
+      ]
     }
   },
-  "auth": { "providers": ["password", "anonymous", "google.com"] },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
   "firestore": {
-    "/users/{userId}": {
-      "schema": { "$ref": "#/entities/User" },
-      "description": "Stores user profiles."
-    },
-    "/users/{userId}/wallet/{walletId}": {
-      "schema": { "$ref": "#/entities/Wallet" },
-      "description": "Stores the user's wallet. There should be only one document per user, with walletId matching userId."
-    },
-    "/users/{userId}/submissions/{submissionId}": {
-      "schema": { "$ref": "#/entities/Submission" },
-      "description": "A user's own copy of their submissions for easy retrieval."
-    },
-    "/battles/{battleId}": {
-      "schema": { "$ref": "#/entities/Battle" },
-      "description": "Stores information about each battle."
-    },
-    "/battles/{battleId}/participants/{userId}": {
-      "schema": { "$ref": "#/entities/Participant" },
-      "description": "Tracks which users have joined a battle."
-    },
-    "/battles/{battleId}/submissions/{submissionId}": {
-      "schema": { "$ref": "#/entities/Submission" },
-      "description": "Stores all submissions for a specific battle for public voting."
-    },
-    "/transactions/{transactionId}": {
-      "schema": { "$ref": "#/entities/Transaction" },
-      "description": "Stores all financial transactions on the platform."
-    },
-    "/leaderboards/{categoryId}": {
-        "schema": {},
-        "description": "Top-level collection for leaderboards, perhaps document per category."
-    },
-    "/roles_admin/{userId}": {
-      "schema": { "type": "object", "properties": { "isAdmin": {"type": "boolean"} } },
-      "description": "Admin role management using document existence. If a document exists at this path for a given `userId`, the user has admin privileges."
-    }
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles.  Access is restricted to the user with matching userId.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/battles/{battleId}",
+        "definition": {
+          "entityName": "Battle",
+          "schema": {
+            "$ref": "#/backend/entities/Battle"
+          },
+          "description": "Stores battle details. Access control to modify battles is assumed to be restricted to admin users.",
+          "params": [
+            {
+              "name": "battleId",
+              "description": "The unique identifier of the battle."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/submissions/{submissionId}",
+        "definition": {
+          "entityName": "Submission",
+          "schema": {
+            "$ref": "#/backend/entities/Submission"
+          },
+          "description": "Stores submissions for a specific user.  Path-based ownership.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who owns the submission."
+            },
+            {
+              "name": "submissionId",
+              "description": "The unique identifier of the submission."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/transactions/{transactionId}",
+        "definition": {
+          "entityName": "Transaction",
+          "schema": {
+            "$ref": "#/backend/entities/Transaction"
+          },
+          "description": "Stores transaction history for a specific user. Path-based ownership.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "transactionId",
+              "description": "The unique identifier of the transaction."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to provide a secure, scalable, and easily maintainable backend for the SkillVerse application. It adheres to the principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters). Authorization independence is achieved through denormalization, specifically by including relevant authorization data directly within documents, avoiding the need for `get()` calls in security rules. Path-based ownership and membership maps are used to clearly define access control for different data entities.\n\nUsers:\nThe `/users/{userId}` collection stores user profiles. Access is restricted to the user themselves, ensuring privacy and data ownership. The `userId` parameter identifies the user, enabling simple path-based security rules.\n\nBattles:\nThe `/battles/{battleId}` collection stores information about skill-based battles. This is a top-level collection to allow listing and querying of all battles. While not explicitly user-owned, access control to modify battles is assumed to be restricted to admin users (details not provided in the entities, but can be implemented using a separate `/roles_admin/{userId}` collection).\n\nSubmissions:\nSubmissions are stored in `/users/{userId}/submissions/{submissionId}` subcollections. This establishes a clear ownership relationship between users and their submissions. The path-based structure simplifies security rules and ensures that only the user can modify their submissions.\n\nTransactions:\nTransactions are stored in `/users/{userId}/transactions/{transactionId}` subcollections. This maintains the relationship between users and their transaction history. The path-based structure enables straightforward security rules for accessing and managing user transactions.\n\nQAPs (Rules Are Not Filters):\nThe structure supports secure `list` operations. The segregation of user-owned data (submissions and transactions) under the `/users/{userId}` path allows listing submissions and transactions for a specific user without needing to filter based on user ID within the rule.\n\nAuthorization Independence:\nAuthorization independence is achieved by avoiding hierarchical authorization dependencies (`get()` calls). For example, a submission's access control depends solely on its path (`/users/{userId}/submissions/{submissionId}`), and not on attributes of the parent user document. This allows atomic operations (transactions/batches) to be performed safely."
   }
 }
-
-    
