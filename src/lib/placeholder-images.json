@@ -85,10 +85,22 @@
       "imageHint": "mobile app"
     },
     {
-      "id": "hero-gaming-1",
-      "description": "Hero image for gaming",
-      "imageUrl": "https://images.unsplash.com/photo-1593305842137-75b75010a3a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHwzZCUyMGdhbWluZ3xlbnwwfHx8fDE3MjE4MzYzMDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "3d gaming"
+      "id": "hero-image-tournaments",
+      "description": "Tournaments image",
+      "imageUrl": "https://images.unsplash.com/photo-1560201316-d4e3a0c64835?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxNnx8dG91cm5hbWVudCUyMGJyYWNrZXR8ZW58MHx8fHwxNzIxODMzMTc1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tournament bracket"
+    },
+    {
+      "id": "hero-image-challenges",
+      "description": "Challenges image",
+      "imageUrl": "https://images.unsplash.com/photo-1522881193457-31ae894a4e4e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGFsbGVuZ2V8ZW58MHx8fHwxNzIxODMzNzA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "challenge accepted"
+    },
+    {
+      "id": "hero-image-knockout",
+      "description": "Knockout image",
+      "imageUrl": "https://images.unsplash.com/photo-1535201112461-8e01083a2a6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxib3hpbmclMjBnbG92ZXN8ZW58MHx8fHwxNzIxODMzODYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "boxing gloves"
     }
   ]
 }
