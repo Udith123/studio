@@ -39,19 +39,19 @@ export function AppSidebar() {
         {/* Mobile trigger - shown only on mobile */}
         <SidebarTrigger className="md:hidden" />
         
-        <div className="flex-1 items-center gap-2 hidden md:flex group-data-[collapsible=icon]:justify-center">
-            {/* Desktop toggle button */}
-            <SidebarTrigger className="hidden md:flex" />
+        {/* Container for Trending/Win Big, hidden when sidebar is collapsed */}
+        <div className="flex-1 flex items-center gap-2 group-data-[collapsible=icon]:hidden">
+            <Button variant="outline" asChild className="justify-center flex-1">
+                <Link href="#">Trending</Link>
+            </Button>
+            <Button variant="outline" asChild className="justify-center flex-1">
+                <Link href="#">Win Big</Link>
+            </Button>
+        </div>
 
-            {/* Container for Trending/Win Big, hidden when sidebar is collapsed */}
-            <div className="flex-1 flex items-center gap-2 group-data-[collapsible=icon]:hidden">
-                <Button variant="outline" asChild className="justify-center flex-1">
-                    <Link href="#">Trending</Link>
-                </Button>
-                <Button variant="outline" asChild className="justify-center flex-1">
-                    <Link href="#">Win Big</Link>
-                </Button>
-            </div>
+        {/* Desktop toggle button - aligned to the right */}
+        <div className="hidden md:flex justify-end group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:flex-1">
+            <SidebarTrigger />
         </div>
       </SidebarHeader>
       <SidebarContent className="mt-8">
