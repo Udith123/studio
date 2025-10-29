@@ -49,27 +49,30 @@ export default function WelcomePage() {
   return (
     <div className="flex flex-col items-center w-full">
       {/* Main Hero Section */}
-      <section className="text-center py-16 md:py-24 w-full px-4 md:px-6">
-        <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
-          Your Skill, Your Fortune
-        </h1>
-        <p className="mt-6 text-lg max-w-2xl mx-auto text-muted-foreground">
-          Join the ultimate skill-based gaming arena. Compete in challenges, win big, and prove you're the best.
-        </p>
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>
-              <Link href="/signup">Register</Link>
-            </Button>
-            <div className="flex items-center gap-3">
-              <Button variant="outline" size="icon" className="rounded-full"><FacebookIcon /></Button>
-              <Button variant="outline" size="icon" className="rounded-full"><GoogleIcon /></Button>
-              <Button variant="outline" size="icon" className="rounded-full"><TwitterIcon /></Button>
-            </div>
+      <section className="text-center py-16 md:py-24 w-full">
+        <div className="container">
+          <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
+            Your Skill, Your Fortune
+          </h1>
+          <p className="mt-6 text-lg max-w-2xl mx-auto text-muted-foreground">
+            Join the ultimate skill-based gaming arena. Compete in challenges, win big, and prove you're the best.
+          </p>
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>
+                <Link href="/signup">Register</Link>
+              </Button>
+              <div className="flex items-center gap-3">
+                <Button variant="outline" size="icon" className="rounded-full"><FacebookIcon /></Button>
+                <Button variant="outline" size="icon" className="rounded-full"><GoogleIcon /></Button>
+                <Button variant="outline" size="icon" className="rounded-full"><TwitterIcon /></Button>
+              </div>
+          </div>
         </div>
       </section>
 
       {/* Search Bar Section */}
-      <section className="w-full max-w-3xl mb-24 px-4 md:px-6">
+      <section className="w-full mb-24 px-4 md:px-6">
+        <div className="container">
           <div className="flex flex-col md:flex-row gap-2 bg-card p-2 rounded-lg border border-border">
                <Select>
                   <SelectTrigger className="md:w-[200px] bg-muted border-0">
@@ -85,11 +88,14 @@ export default function WelcomePage() {
                   <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               </div>
           </div>
+        </div>
       </section>
 
       {/* Trending Games Section */}
       <section className="w-full px-4 md:px-6">
+        <div className="container">
           <h2 className="text-3xl font-bold font-headline mb-8 text-center">Trending Challenges</h2>
+        </div>
           <Carousel
             opts={{
               align: "start",
@@ -97,13 +103,12 @@ export default function WelcomePage() {
             }}
             className="w-full"
           >
-            <CarouselContent>
+            <CarouselContent className="-ml-2 md:-ml-4">
               {battles.map((battle) => (
-                <CarouselItem key={battle.id} className="md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
-                  <div className="p-2">
+                <CarouselItem key={battle.id} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
                     <Card className="overflow-hidden group">
                       <Link href={`/battles/${battle.id}`}>
-                        <div className="relative aspect-square">
+                        <div className="relative aspect-video">
                           <Image src={battle.thumbnailUrl} alt={battle.title} fill className="object-cover group-hover:scale-105 transition-transform" />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                         </div>
@@ -112,13 +117,14 @@ export default function WelcomePage() {
                           <h3 className="font-bold text-white truncate">{battle.title}</h3>
                         </CardContent>
                     </Card>
-                  </div>
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <div className="absolute -top-16 right-0 flex gap-2 container">
-                <CarouselPrevious className="static translate-y-0" />
-                <CarouselNext className="static translate-y-0"/>
+            <div className="container">
+              <div className="absolute -top-16 right-0 flex gap-2 pr-4 md:pr-6">
+                  <CarouselPrevious className="static translate-y-0" />
+                  <CarouselNext className="static translate-y-0"/>
+              </div>
             </div>
           </Carousel>
       </section>
