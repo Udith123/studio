@@ -10,7 +10,7 @@ import { NAV_LINKS } from "@/lib/constants";
 import { SidebarTrigger } from "./ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "./ui/dropdown-menu";
-import { User as UserIcon, LogOut, LayoutGrid } from "lucide-react";
+import { User as UserIcon, LogOut, LayoutGrid, Award, TrendingUp } from "lucide-react";
 import Logo from "./logo";
 
 export default function Header() {
@@ -32,13 +32,20 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/50 bg-background/80 backdrop-blur-sm">
       <div className="container flex h-16 items-center">
-        <div className="md:hidden">
-            <SidebarTrigger />
+        <div className="flex items-center gap-2">
+            <div className="md:hidden">
+                <SidebarTrigger />
+            </div>
+            <div className="hidden md:flex gap-2">
+                 <Button variant="outline" asChild>
+                    <Link href="#"><TrendingUp className="w-4 h-4 mr-2"/>Trending</Link>
+                </Button>
+                <Button variant="outline" asChild>
+                    <Link href="#"><Award className="w-4 h-4 mr-2"/>Win Big</Link>
+                </Button>
+            </div>
         </div>
-        <div className="hidden md:block">
-            <Logo />
-        </div>
-
+        
         <nav className="hidden md:flex flex-1 items-center justify-center gap-4">
           {NAV_LINKS.map(link => (
             <Button key={link.name} variant={pathname.startsWith(link.href) ? "secondary" : "ghost"} asChild>
@@ -46,6 +53,7 @@ export default function Header() {
             </Button>
           ))}
         </nav>
+
         <div className="flex flex-1 items-center justify-end space-x-2">
           {isAuthenticated ? (
             <DropdownMenu>
@@ -82,14 +90,14 @@ export default function Header() {
             </DropdownMenu>
           ) : (
             !isUserLoading && (
-              <>
+              <div className="hidden md:flex items-center gap-2">
                 <Button asChild variant="ghost">
                   <Link href="/">Login</Link>
                 </Button>
                 <Button asChild className="shadow-[0_0_10px_theme(colors.primary)] hover:shadow-[0_0_20px_theme(colors.primary)] transition-shadow">
                   <Link href="/signup">Register</Link>
                 </Button>
-              </>
+              </div>
             )
           )}
         </div>
