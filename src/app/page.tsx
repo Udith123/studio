@@ -81,7 +81,7 @@ export default function WelcomePage() {
                       alt={tournamentImage.description} 
                       width={280} 
                       height={280} 
-                      className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform"
+                      className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-primary"
                       data-ai-hint={tournamentImage.imageHint}
                     />
                      <div className="absolute bottom-4 left-4">
@@ -98,7 +98,7 @@ export default function WelcomePage() {
                       alt={challengesImage.description} 
                       width={280} 
                       height={280} 
-                      className="rounded-lg shadow-2xl shadow-green-500/20 group-hover:scale-105 transition-transform"
+                      className="rounded-lg shadow-2xl shadow-green-500/20 group-hover:scale-105 transition-transform border-2 border-transparent group-hover:border-accent"
                       data-ai-hint={challengesImage.imageHint}
                     />
                     <div className="absolute bottom-4 left-4">
