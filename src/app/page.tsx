@@ -47,7 +47,7 @@ export default function WelcomePage() {
   const battles = getBattles();
 
   return (
-    <div className="container mx-auto px-4 md:px-6 py-8">
+    <div className="container mx-auto px-4 md:px-6 py-8 flex flex-col items-center">
       {/* Main Hero Section */}
       <section className="text-center py-16 md:py-24">
         <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
@@ -58,7 +58,7 @@ export default function WelcomePage() {
         </p>
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow">
-              <Link href="/signup">Register for Free</Link>
+              <Link href="/signup">Register</Link>
             </Button>
             <div className="flex items-center gap-3">
               <Button variant="outline" size="icon" className="rounded-full"><FacebookIcon /></Button>
@@ -69,7 +69,7 @@ export default function WelcomePage() {
       </section>
 
       {/* Large Cards Section */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-24">
+      <section className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-8 mb-24">
           <Card className="p-8 bg-card/50 backdrop-blur-sm border-primary/20 hover:border-primary/50 transition-all group relative overflow-hidden">
               <div className="flex flex-col items-center text-center">
                   <h2 className="text-4xl font-bold font-headline text-primary">Trending</h2>
@@ -97,8 +97,8 @@ export default function WelcomePage() {
       </section>
 
       {/* Search Bar Section */}
-      <section className="mb-24">
-          <div className="flex flex-col md:flex-row gap-2 max-w-3xl mx-auto bg-card p-2 rounded-lg border border-border">
+      <section className="w-full max-w-3xl mb-24">
+          <div className="flex flex-col md:flex-row gap-2 bg-card p-2 rounded-lg border border-border">
                <Select>
                   <SelectTrigger className="md:w-[200px] bg-muted border-0">
                       <SelectValue placeholder="All Categories" />
@@ -116,14 +116,14 @@ export default function WelcomePage() {
       </section>
 
       {/* Trending Games Section */}
-      <section>
+      <section className="w-full">
           <h2 className="text-3xl font-bold font-headline mb-8 text-center">Trending Challenges</h2>
           <Carousel
             opts={{
               align: "start",
               loop: true,
             }}
-            className="w-full"
+            className="w-full max-w-6xl"
           >
             <CarouselContent>
               {battles.map((battle) => (
