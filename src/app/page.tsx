@@ -69,8 +69,7 @@ export default function WelcomePage() {
                     </Button>
                     <div className="flex items-center gap-3">
                         <Button variant="outline" size="icon" className="rounded-full"><GoogleIcon /></Button>
-                        <Button variant="outline" size="icon" className="rounded-full"><GoogleIcon /></Button>
-                        <Button variant="outline" size="icon" className="rounded-full"><TwitterIcon /></Button>
+                        <Button variant="outline" size="icon" className="rounded-full"><FacebookIcon /></Button>
                     </div>
                 </div>
             </div>
