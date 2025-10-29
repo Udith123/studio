@@ -40,7 +40,7 @@ export default async function RootLayout({
           'min-h-screen bg-background font-body antialiased'
         )}
       >
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <FirebaseClientProvider>
             <SidebarProvider>
               <div className="relative flex min-h-screen">
