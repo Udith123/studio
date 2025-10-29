@@ -1,7 +1,12 @@
 
-import { Home, Compass, Trophy, Wallet, User, Swords, LayoutDashboard, Gift, Users, Star, MessageSquare, Globe, LifeBuoy } from "lucide-react";
+import { Home, Compass, Trophy, Wallet, User, Swords, LayoutDashboard, Gift, Users, Star, MessageSquare, Globe, LifeBuoy, Info, Download, HelpCircle, Phone } from "lucide-react";
 
-export const NAV_LINKS: { name: string; href: string; icon: any; }[] = [];
+export const NAV_LINKS = [
+  { name: "About Us", href: "/about", icon: Info },
+  { name: "Download", href: "/download", icon: Download },
+  { name: "FAQ", href: "/docs", icon: HelpCircle },
+  { name: "Contact Us", href: "/contact", icon: Phone },
+];
 
 export const SIDEBAR_LINKS = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
