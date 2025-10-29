@@ -17,6 +17,7 @@ import {
 import { getCategories, getBattles } from "@/lib/mock-data";
 import Image from "next/image";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { useRouter } from "next/navigation";
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -34,15 +35,22 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function WelcomePage() {
   const allBattles = getBattles();
   const categories = getCategories();
+  const router = useRouter();
   
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const filteredBattles = allBattles.filter((battle) => {
-    const categoryMatch = selectedCategory === "All" || battle.category === selectedCategory;
-    const searchMatch = battle.title.toLowerCase().includes(searchTerm.toLowerCase());
-    return categoryMatch && searchMatch;
-  });
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (selectedCategory && selectedCategory !== 'All') {
+      params.set('category', selectedCategory);
+    }
+    if (searchTerm) {
+      params.set('q', searchTerm);
+    }
+    router.push(`/battles?${params.toString()}`);
+  };
 
   const gameModes = [
     { name: 'Tournaments', href: '/battles' },
@@ -94,7 +102,7 @@ export default function WelcomePage() {
       {/* Search Bar Section */}
       <section className="w-full mb-24 px-4 md:px-6">
         <div className="container">
-          <div className="flex flex-col md:flex-row gap-2 bg-card p-2 rounded-lg border border-border shadow-lg shadow-black/20">
+          <form onSubmit={handleSearchSubmit} className="flex flex-col md:flex-row gap-2 bg-card p-2 rounded-lg border border-border shadow-lg shadow-black/20">
                <Select value={selectedCategory} onValueChange={setSelectedCategory}>
                   <SelectTrigger className="md:w-[200px] bg-muted border-0">
                       <SelectValue placeholder="All Categories" />
@@ -113,7 +121,8 @@ export default function WelcomePage() {
                   />
                   <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               </div>
-          </div>
+              <Button type="submit" className="md:w-auto w-full">Search</Button>
+          </form>
         </div>
       </section>
 
@@ -122,16 +131,16 @@ export default function WelcomePage() {
         <div className="container">
           <h2 className="text-3xl font-bold font-headline mb-8 text-center">Trending Challenges</h2>
         </div>
-        {filteredBattles.length > 0 ? (
+        
           <Carousel
             opts={{
               align: "start",
-              loop: filteredBattles.length > 3,
+              loop: allBattles.length > 3,
             }}
             className="w-full"
           >
             <CarouselContent className="-ml-2 md:-ml-4">
-              {filteredBattles.map((battle) => (
+              {allBattles.map((battle) => (
                 <CarouselItem key={battle.id} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
                     <Card className="overflow-hidden group relative">
                       <Link href={`/battles/${battle.id}`}>
@@ -154,12 +163,9 @@ export default function WelcomePage() {
               </div>
             </div>
           </Carousel>
-        ) : (
-            <div className="text-center py-16">
-                <p className="text-xl text-muted-foreground">No challenges found. Try a different search!</p>
-            </div>
-        )}
       </section>
     </div>
   );
 }
+
+    

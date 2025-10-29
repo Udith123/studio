@@ -1,3 +1,4 @@
+
 import type { User, Battle, Submission, Category, Transaction } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -228,8 +229,14 @@ export const getTopUsers = (count: number): User[] => [...users].sort((a, b) => 
 
 export const getCategories = (): Category[] => categories;
 
-export const getBattles = (filters?: { category?: string; sortBy?: string }): Battle[] => {
+export const getBattles = (filters?: { category?: string; sortBy?: string; query?: string }): Battle[] => {
     let filteredBattles = [...battles];
+
+    if (filters?.query) {
+        const lowerCaseQuery = filters.query.toLowerCase();
+        filteredBattles = filteredBattles.filter(b => b.title.toLowerCase().includes(lowerCaseQuery));
+    }
+
     if (filters?.category && filters.category !== 'All') {
         filteredBattles = filteredBattles.filter(b => b.category === filters.category);
     }
@@ -257,3 +264,5 @@ export const getSubmissionsForUser = (userId: string): Submission[] => submissio
 export const getTransactionsForUser = (userId: string): Transaction[] => transactions.filter(t => t.userId === userId);
 
 export const getWalletByUserId = (userId: string) => wallets.find(w => w.userId === userId);
+
+    
