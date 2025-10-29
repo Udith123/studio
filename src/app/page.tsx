@@ -46,12 +46,13 @@ function TwitterIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function WelcomePage() {
   const categories = getCategories();
   const battles = getBattles();
-  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-image-1');
+  const tournamentImage = PlaceHolderImages.find(p => p.id === 'hero-image-tournaments');
+  const challengesImage = PlaceHolderImages.find(p => p.id === 'hero-image-challenges');
 
   return (
-    <div className="flex flex-col items-center w-full">
+    <div className="w-full">
       {/* Main Hero Section */}
-      <section className="w-full py-16 md:py-24">
+      <section className="w-full py-16 md:py-24 flex justify-center">
         <div className="container grid lg:grid-cols-2 gap-12 items-center">
             <div className="flex flex-col items-start text-left">
                 <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
@@ -71,24 +72,48 @@ export default function WelcomePage() {
                     </div>
                 </div>
             </div>
-            {heroImage && (
-              <div className="flex items-center justify-center">
-                <Image 
-                  src={heroImage.imageUrl} 
-                  alt={heroImage.description} 
-                  width={600} 
-                  height={600} 
-                  className="rounded-full shadow-2xl shadow-blue-500/20"
-                  data-ai-hint={heroImage.imageHint}
-                />
-              </div>
-            )}
+            <div className="flex items-center justify-center gap-4">
+              {tournamentImage && (
+                <Link href="/battles" className="group">
+                  <div className="relative">
+                    <Image 
+                      src={tournamentImage.imageUrl} 
+                      alt={tournamentImage.description} 
+                      width={280} 
+                      height={280} 
+                      className="rounded-lg shadow-2xl shadow-blue-500/20 group-hover:scale-105 transition-transform"
+                      data-ai-hint={tournamentImage.imageHint}
+                    />
+                     <div className="absolute bottom-4 left-4">
+                        <h3 className="font-bold text-2xl text-white font-headline">Tournaments</h3>
+                     </div>
+                  </div>
+                </Link>
+              )}
+              {challengesImage && (
+                <Link href="/battles" className="group">
+                  <div className="relative">
+                    <Image 
+                      src={challengesImage.imageUrl} 
+                      alt={challengesImage.description} 
+                      width={280} 
+                      height={280} 
+                      className="rounded-lg shadow-2xl shadow-green-500/20 group-hover:scale-105 transition-transform"
+                      data-ai-hint={challengesImage.imageHint}
+                    />
+                    <div className="absolute bottom-4 left-4">
+                        <h3 className="font-bold text-2xl text-white font-headline">Challenges</h3>
+                     </div>
+                  </div>
+                </Link>
+              )}
+            </div>
         </div>
       </section>
 
       {/* Search Bar Section */}
       <section className="w-full mb-24 px-4 md:px-6">
-        <div className="container max-w-3xl">
+        <div className="container">
           <div className="flex flex-col md:flex-row gap-2 bg-card p-2 rounded-lg border border-border shadow-lg shadow-black/20">
                <Select>
                   <SelectTrigger className="md:w-[200px] bg-muted border-0">

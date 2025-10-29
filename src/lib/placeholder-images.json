@@ -85,10 +85,16 @@
       "imageHint": "mobile app"
     },
     {
-      "id": "hero-image-1",
-      "description": "Gaming hero image",
-      "imageUrl": "https://images.unsplash.com/photo-1687977686478-13b75f82225e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxnYW1pbmclMjBpbGx1c3RyYXRpb258ZW58MHx8fHwxNzYxNzUwMDIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "gaming illustration"
+      "id": "hero-image-tournaments",
+      "description": "Tournaments hero image",
+      "imageUrl": "https://images.unsplash.com/photo-1642104744809-14b986179927?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0b3VybmFtZW50JTIwdHJvcGh5fGVufDB8fHx8MTc2MTc1MDcwNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tournament trophy"
+    },
+    {
+      "id": "hero-image-challenges",
+      "description": "Challenges hero image",
+      "imageUrl": "https://images.unsplash.com/photo-1696482157021-d8ce299fcb39?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaGFsbGVuZ2UlMjBvYnN0YWNsZXxlbnwwfHx8fDE3NjE3NTA3MDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "challenge obstacle"
     }
   ]
 }
