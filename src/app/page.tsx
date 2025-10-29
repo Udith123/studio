@@ -46,9 +46,9 @@ function TwitterIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function WelcomePage() {
   const categories = getCategories();
   const battles = getBattles();
-  const tournamentImage = PlaceHolderImages.find(p => p.id === 'hero-image-tournaments');
-  const challengesImage = PlaceHolderImages.find(p => p.id === 'hero-image-challenges');
-  const knockoutImage = PlaceHolderImages.find(p => p.id === 'hero-image-knockout');
+  const tournamentImage = PlaceHolderImages.find(p => p.id === 'hero-image-tournaments-square');
+  const challengesImage = PlaceHolderImages.find(p => p.id === 'hero-image-challenges-square');
+  const knockoutImage = PlaceHolderImages.find(p => p.id === 'hero-image-knockout-square');
 
 
   return (
