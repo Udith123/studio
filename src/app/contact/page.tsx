@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Twitter, Instagram, Mail } from "lucide-react";
+import { Twitter, Instagram, Mail, HelpCircle } from "lucide-react";
 import Link from "next/link";
 
 export default function ContactPage() {
@@ -40,17 +40,39 @@ export default function ContactPage() {
         </div>
         
         <div className="space-y-6">
-          <h3 className="text-xl font-bold font-headline text-center lg:text-left">Connect with us</h3>
-          <div className="space-y-4">
-            {socialLinks.map((link) => (
-              <Button key={link.name} variant="outline" className="w-full justify-start" asChild>
-                <Link href={link.href}>
-                  <link.icon className="mr-4"/>
-                  {link.name}
-                </Link>
-              </Button>
-            ))}
-          </div>
+          <Card>
+             <CardHeader>
+                <CardTitle className="text-xl font-bold font-headline text-center lg:text-left">Connect with us</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                {socialLinks.map((link) => (
+                <Button key={link.name} variant="outline" className="w-full justify-start" asChild>
+                    <Link href={link.href}>
+                    <link.icon className="mr-4"/>
+                    {link.name}
+                    </Link>
+                </Button>
+                ))}
+            </CardContent>
+          </Card>
+          
+           <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-xl font-bold font-headline">
+                    <HelpCircle />
+                    Helpdesk & FAQ
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground mb-4">
+                    Looking for answers? Check out our FAQ for common questions.
+                </p>
+                <Button asChild className="w-full" variant="secondary">
+                    <Link href="/docs">Go to Helpdesk</Link>
+                </Button>
+            </CardContent>
+          </Card>
+
            <div className="text-sm text-muted-foreground text-center lg:text-left">
              <h4 className="font-semibold text-foreground">Business Hours</h4>
              <p>Monday - Friday</p>
