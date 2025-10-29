@@ -11,6 +11,7 @@ import { SidebarTrigger } from "./ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { User as UserIcon, LogOut, LayoutGrid } from "lucide-react";
+import Logo from "./logo";
 
 export default function Header() {
   const pathname = usePathname();
@@ -31,8 +32,9 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/50 bg-background/80 backdrop-blur-sm">
       <div className="container flex h-16 items-center">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-4">
           <SidebarTrigger className="md:hidden" />
+          <Logo />
         </div>
 
         <nav className="hidden md:flex flex-1 items-center justify-center gap-4">
