@@ -88,7 +88,7 @@ export default function WelcomePage() {
       </section>
 
       {/* Trending Games Section */}
-      <section className="w-full">
+      <section className="w-full px-4 md:px-6">
           <h2 className="text-3xl font-bold font-headline mb-8 text-center">Trending Challenges</h2>
           <Carousel
             opts={{
