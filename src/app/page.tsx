@@ -26,17 +26,10 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
     )
 }
 
-export default function WelcomePage() {
+function WelcomePageContent() {
   const router = useRouter();
   const auth = useAuth();
-  const { user, isUserLoading } = useUser();
-
-  useEffect(() => {
-    if (!isUserLoading && user) {
-      router.push("/dashboard");
-    }
-  }, [user, isUserLoading, router]);
-
+ 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     const form = e.target as HTMLFormElement;
@@ -52,14 +45,6 @@ export default function WelcomePage() {
     if (auth) {
       initiateGoogleSignIn(auth);
     }
-  }
-  
-  if (isUserLoading || user) {
-     return (
-      <div className="flex justify-center items-center h-screen">
-        <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-primary"></div>
-      </div>
-    );
   }
 
   return (
@@ -143,4 +128,26 @@ export default function WelcomePage() {
       </div>
     </div>
   );
+}
+
+
+export default function WelcomePage() {
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      router.push("/dashboard");
+    }
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading || user) {
+     return (
+      <div className="flex justify-center items-center h-screen">
+        <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
+  return <WelcomePageContent />;
 }
