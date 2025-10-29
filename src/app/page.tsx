@@ -63,24 +63,72 @@ export default function WelcomePage() {
     <div className="w-full">
       {/* Main Hero Section */}
       <section className="w-full py-16 md:py-24 flex justify-center">
-        <div className="container grid lg:grid-cols-1 gap-12 items-center">
-            <div className="flex flex-col items-center text-center">
-                <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
-                    Your Skill, Your Fortune
-                </h1>
-                <p className="mt-6 text-lg max-w-xl text-muted-foreground">
-                    Join the ultimate skill-based gaming arena. Compete in challenges, win big, and prove you're the best.
-                </p>
-                <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
-                    <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>
-                        <Link href="/signup">Register</Link>
+        <div className="container grid lg:grid-cols-2 gap-12 items-center">
+          <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+            <h1 className="text-5xl md:text-7xl font-extrabold font-headline tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-green-300">
+              Your Skill, Your Fortune
+            </h1>
+            <p className="mt-6 text-lg max-w-xl text-muted-foreground">
+              Join the ultimate skill-based gaming arena. Compete in challenges, win big, and prove you're the best.
+            </p>
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 w-full">
+              <Button size="lg" className="w-full sm:w-auto text-lg font-bold shadow-[0_0_20px_theme(colors.primary)] hover:shadow-[0_0_30px_theme(colors.primary)] transition-shadow" asChild>
+                <Link href="/signup">Register</Link>
+              </Button>
+              <Button variant="outline" size="lg" className="w-full sm:w-auto">
+                <GoogleIcon className="mr-2 h-5 w-5" />
+                Sign in with Google
+              </Button>
+            </div>
+            <div className="mt-6 flex items-center justify-center lg:justify-start gap-3">
+                <p className="text-sm text-muted-foreground">Or sign up with</p>
+                <div className="flex items-center gap-3">
+                    <Button variant="outline" size="icon" className="rounded-full">
+                        <GoogleIcon className="h-5 w-5" />
                     </Button>
-                    <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                        <GoogleIcon className="mr-2 h-5 w-5" />
-                        Sign in with Google
+                    <Button variant="outline" size="icon" className="rounded-full">
+                        <FacebookIcon className="h-5 w-5" />
+                    </Button>
+                    <Button variant="outline" size="icon" className="rounded-full">
+                        <TwitterIcon className="h-5 w-5" />
                     </Button>
                 </div>
             </div>
+          </div>
+          <div className="hidden lg:grid grid-cols-2 gap-4">
+            {tournamentImage && (
+                <Image
+                src={tournamentImage.imageUrl}
+                alt="Tournaments"
+                width={240}
+                height={356}
+                className="rounded-xl object-cover w-full h-full"
+                data-ai-hint={tournamentImage.imageHint}
+                />
+            )}
+            <div className="grid gap-4">
+                {knockoutImage && (
+                    <Image
+                    src={knockoutImage.imageUrl}
+                    alt="1v1 Knockouts"
+                    width={240}
+                    height={170}
+                    className="rounded-xl object-cover w-full h-full"
+                    data-ai-hint={knockoutImage.imageHint}
+                    />
+                )}
+                {challengesImage && (
+                    <Image
+                    src={challengesImage.imageUrl}
+                    alt="Challenges"
+                    width={240}
+                    height={170}
+                    className="rounded-xl object-cover w-full h-full"
+                    data-ai-hint={challengesImage.imageHint}
+                    />
+                )}
+            </div>
+          </div>
         </div>
       </section>
 
