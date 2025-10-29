@@ -42,7 +42,6 @@ export default function WelcomePage() {
   const battles = getBattles();
 
   const gameModes = [
-      { name: "Grand League", href: "/battles" },
       { name: "Tournaments", href: "/battles" },
       { name: "1v1 Knockouts", href: "/battles" },
       { name: "Challenges", href: "/battles" },
@@ -70,10 +69,10 @@ export default function WelcomePage() {
                     </Button>
                 </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+             <div className="flex flex-col gap-4">
                 {gameModes.map((mode) => (
                     <Link key={mode.name} href={mode.href} className="group">
-                        <div className="aspect-square bg-card rounded-lg flex items-center justify-center p-4 border-2 border-transparent group-hover:border-primary transition-colors">
+                        <div className="bg-card rounded-lg flex items-center justify-center p-4 h-24 border-2 border-transparent group-hover:border-primary transition-colors">
                             <h3 className="font-bold text-2xl text-center text-white font-headline">{mode.name}</h3>
                         </div>
                     </Link>
