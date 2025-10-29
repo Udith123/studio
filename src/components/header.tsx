@@ -53,10 +53,9 @@ export default function Header() {
 
   const showCompletionBanner = isAuthenticated && userProfile && profileCompletion < 100;
 
-  // Hide header on the marketing/auth pages
-  const hideHeader = pathname === "/" || pathname.startsWith("/signup");
-  if (hideHeader) return null;
+  const hideHeader = !isAuthenticated && (pathname === "/" || pathname.startsWith("/signup"));
 
+  if (hideHeader) return null;
 
   return (
     <>

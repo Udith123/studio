@@ -14,12 +14,15 @@ import Logo from '@/components/logo';
 import { NAV_LINKS } from '@/lib/constants';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { useUser } from '@/firebase';
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { user, isUserLoading } = useUser();
 
-  // Hide sidebar on the marketing/auth pages
-  const hideSidebar = pathname === "/" || pathname.startsWith("/signup") || pathname.startsWith("/onboarding");
+  // Hide sidebar on auth pages OR if user is not logged in
+  const hideSidebar = !user || isUserLoading || pathname === "/" || pathname.startsWith("/signup") || pathname.startsWith("/onboarding");
+  
   if (hideSidebar) return null;
 
 
